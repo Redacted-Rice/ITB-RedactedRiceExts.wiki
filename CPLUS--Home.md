@@ -1,0 +1,83 @@
+# Custom Pilot Level Up Skills and More (CPLUS+)
+
+CPLUS+ is an extension that allows customizing the Pilot Level Up Skills (often also called Abilities in the game). It allows players to customize odds and what skills can appear. It allows modders to add custom level up skills to the Game.
+
+## Overview
+
+CPLUS+ manages the assignment of skills to pilots. It uses memhack to modify pilot skill data in memory and then ensuring changes persist correctly in save files and across timelines.
+
+The extension provides a complete API for registering custom skills, configuring their behavior, and tracking which skills are active during gameplay.
+
+CPLUS+ also features a new "Customize Pilot Abilities" option in Mod Options which dynamically generates a UI for controlling all registered Level Up Skills to allow players to easily control the skills and for modders to easily add custom skills
+
+## Key Features
+
+### Players
+
+- Choose what skills are in the Game
+- Modify the odds of individual skills being chosen
+- Define relationships to prevent redundant/useless skills
+
+### Modders
+
+- Create and register custom skills that will automatically be integrated into existing skills
+- Configure default config values for skills
+  - Set default exclusions to prevent bad, redundant, or useless skill assignments
+  - Automatically reads and applies exclusions for skills in the Vanilla "blacklist" field of Pilots
+  - Can also define Skill to Skill exclusions though!
+- Track skill state across the game (enabled, in-run, active on mechs)
+- Hooks for responding to skill state changes
+
+## Table of Contents
+
+### API
+
+- Skill Registration - Register custom skills
+- Skill Configuration - Configure skill behavior
+- Skill State - Check skill status
+
+### Hooks
+
+- Hooks - Events fired when skill states change (i.e. they become active)
+
+## Key Concepts
+
+### Level Up Skill Reusability
+
+Skills can have one of three reusability settings:
+
+- `REUSABLE` (1) - Can be assigned to any pilot any number of times
+- `PER_PILOT` (2) - A pilot can only have this skill once (vanilla behavior)
+- `PER_RUN` (3) - Can only be assigned once per run across all pilots. Use for powerful skills or skills that affect the whole squad
+
+These are incrementally more restrictive. If a skill is registered as PER_PILOT, it cannot be set to RESUABLE. This is because CPLUS+ assumes the resubility registered with reflects the programmed capabilities of the skill - i.e. if the modder implemented the skill such that it only can apply to the pilot once or uses something that only makes sense to apply once, they would use PER_PILOT
+
+### Skill States
+
+Skills can be in different states during gameplay:
+
+- **Enabled** - The skill is available to be selected
+- **In Run** - The skill has been assigned to at least one pilot in the current run. The pilot may be piloting a mech or may be in storage
+- **Active** - The skill is on a pilot currently piloting a mech
+
+Additionally, there is a concept of an "earned" skill. This means the pilot has level-uped enough that the skill is now in effect
+
+### Exclusions and Inclusions
+
+### Exclusions
+
+Exclusion are more or less what you would expect. They define criteria that will prevent skills from being selected. Currently both Pilot to Skill and Skill to Skill exclusions are supported.
+
+The "default" type of Pilot level up skill is available and as such needs to be specifically excluded in certain cases.
+
+Pilot to Skill exclusions are the same as the vanilla "blacklist" field on Pilots. It prevents the Pilot from recieving that skill presumably because it does not make sense, would be useless or is redundant with the pilot's main skill
+
+Skill to Skill exclusions are a new concept but function similarly. 
+
+#### Inclusions
+
+A new concept that allows for skills that are NOT allowed by default. These are the inversion of exclusions as they will only be assigned if the criteria is met.
+
+Pilot level up skills can be registered as type "inclusion" in which case they are excluded by default and are ONLY available based on the defined inclusions. This could be skills that are more specific to subset of pilots or that would be too powerful on most pilots.
+
+Currently only Pilot to Skill inclusions are supported.
