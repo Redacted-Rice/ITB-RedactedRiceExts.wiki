@@ -2,6 +2,17 @@
 
 Memhack is an extension that provides direct memory access to game objects and state that are not normally exposed through the game's Lua API.
 
+## Table of Contents
+
+### Added Functions (to Game objects)
+
+- Game - Functions added to the Game class
+- Pawn - Functions added to Pawn class
+
+### Events/Hooks
+
+- Events/Hooks - Events/Hooks fired when tracked game objects change
+
 ## Overview
 Memhack works by loading a DLL that reads game memory to locate internal C++ structures and can dynamically scan for memory. It then creates Lua wrappers around these structures, allowing you to read and modify game state that would otherwise be inaccessible.
 
@@ -16,17 +27,6 @@ The extension automatically tracks changes to some of these structures and fires
 - Change tracking for Pilots and Pilot Level Up Skills with automatic hook firing
 - Type-safe getters and setters for memory structures
 - Parent tracking to maintain object relationships
-
-## Table of Contents
-
-### Added Functions (to Game objects)
-
-- Game - Functions added to the Game class
-- Pawn - Functions added to Pawn class
-
-### Events/Hooks
-
-- Events/Hooks - Events/Hooks fired when tracked game objects change
 
 ### Added Memhack Objects
 
