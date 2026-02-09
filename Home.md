@@ -12,6 +12,6 @@ Memhack is an extension that provides direct memory access to game objects and s
 
 # Custom Pilot Level Up Skills and More (CPLUS+)
 
-[[CPLUS+ Home]]
+[[CPLUS plus Home]]
 
 CPLUS+ is an extension that allows customizing the Pilot Level Up Skills (often also called Abilities in the game). It allows players to customize odds and what skills can appear. It allows modders to add custom level up skills to the Game.
