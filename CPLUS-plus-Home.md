@@ -2,6 +2,18 @@
 
 CPLUS+ is an extension that allows customizing the Pilot Level Up Skills (often also called Abilities in the game). It allows players to customize odds and what skills can appear. It allows modders to add custom level up skills to the Game.
 
+## Table of Contents
+
+### API
+
+- Skill Registration - Register custom skills
+- Skill Configuration - Configure skill behavior
+- Skill State - Check skill status
+
+### Hooks
+
+- Hooks - Events fired when skill states change (i.e. they become active)
+
 ## Overview
 
 CPLUS+ manages the assignment of skills to pilots. It uses memhack to modify pilot skill data in memory and then ensuring changes persist correctly in save files and across timelines.
@@ -27,18 +39,6 @@ CPLUS+ also features a new "Customize Pilot Abilities" option in Mod Options whi
   - Can also define Skill to Skill exclusions though!
 - Track skill state across the game (enabled, in-run, active on mechs)
 - Hooks for responding to skill state changes
-
-## Table of Contents
-
-### API
-
-- Skill Registration - Register custom skills
-- Skill Configuration - Configure skill behavior
-- Skill State - Check skill status
-
-### Hooks
-
-- Hooks - Events fired when skill states change (i.e. they become active)
 
 ## Key Concepts
 
