@@ -1,0 +1,215 @@
+# Added Game Functions
+
+This page describes functions added to the `Game` class by memhack.
+
+## Table of Contents
+
+- [GetMemhackObj](#GetMemhackObj)
+- [GetReputation](#GetReputation)
+- [SetReputation](#SetReputation)
+- [AddReputation](#AddReputation)
+- [GetScore](#GetScore)
+- [SetScore](#SetScore)
+- [AddScore](#AddScore)
+- [GetStorage](#GetStorage)
+- [GetSquadPilots](#GetSquadPilots)
+- [GetStoragePilots](#GetStoragePilots)
+- [GetAvailablePilots](#GetAvailablePilots)
+- [GetPodRewardPilot](#GetPodRewardPilot)
+- [GetPerfectIslandRewardPilot](#GetPerfectIslandRewardPilot)
+
+## GetMemhackObj
+
+- `GameMap` `Game:GetMemhackObj()`
+
+Returns a memhack GameMap struct for the Game object. This provides access to lower-level game state.
+Generally not needed outside of the GameMap functions implemented here.
+
+Example:
+
+```lua
+local gameMap = Game:GetMemhackObj()
+```
+
+## GetReputation
+
+- `number` `Game:GetReputation()`
+
+Returns the current reputation value.
+
+Example:
+
+```lua
+local reputation = Game:GetReputation()
+LOG("Current reputation: " .. reputation)
+```
+
+## SetReputation
+
+- `void` `Game:SetReputation(reputation)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `reputation` | number | The reputation value to set |
+
+Sets the reputation to the specified value.
+
+Example:
+
+```lua
+Game:SetReputation(5)
+```
+
+## AddReputation
+
+- `void` `Game:AddReputation(amount)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `amount` | number | The amount to add (can be negative) |
+
+Adds the specified amount to the current reputation. Use negative values to decrease reputation.
+
+Example:
+
+```lua
+Game:AddReputation(2)
+Game:AddReputation(-1)
+```
+
+## GetScore
+
+- `number` `Game:GetScore()`
+
+Returns the current score.
+
+Example:
+
+```lua
+local score = Game:GetScore()
+LOG("Current score: " .. score)
+```
+
+## SetScore
+
+- `void` `Game:SetScore(score)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `score` | number | The score value to set |
+
+Sets the score to the specified value.
+
+Example:
+
+```lua
+Game:SetScore(5000)
+```
+
+## AddScore
+
+- `void` `Game:AddScore(amount)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `amount` | number | The amount to add (can be negative) |
+
+Adds the specified amount to the current score. Use negative values to decrease score.
+
+Example:
+
+```lua
+Game:AddScore(500)
+Game:AddScore(-100)
+```
+
+## GetStorage
+
+- `Storage` `Game:GetStorage()`
+
+Returns the Storage struct containing all pilots and weapons currently in storage. Write operations for storage are not currently supported.
+
+Example:
+
+```lua
+local storage = Game:GetStorage()
+```
+
+## GetSquadPilots
+
+- `table` `Game:GetSquadPilots()`
+
+Returns an array of Pilot structs for all pilots currently in the squad (piloting mechs). The array may contain up to 3 pilots. Empty mech slots are not included. The order does not necessarily match pawn IDs.
+
+Returned pilots will never be `nil`.
+
+Example:
+
+```lua
+local squadPilots = Game:GetSquadPilots()
+for _, pilot in ipairs(squadPilots) do
+    LOG("Squad pilot: " .. pilot:getName())
+end
+```
+
+## GetStoragePilots
+
+- `table` `Game:GetStoragePilots()`
+
+Returns an array of Pilot structs for all pilots currently in storage (not piloting mechs).
+
+Returned pilots will never be `nil`.
+
+Example:
+
+```lua
+local storagePilots = Game:GetStoragePilots()
+LOG("Pilots in storage: " .. #storagePilots)
+```
+
+## GetAvailablePilots
+
+- `table` `Game:GetAvailablePilots()`
+
+Returns an array of all available Pilot structs, including both squad pilots and storage pilots. This does not include pod rewards or perfect island rewards that have not yet been claimed.
+
+Returned pilots will never be `nil`.
+
+Example:
+
+```lua
+local allPilots = Game:GetAvailablePilots()
+for _, pilot in ipairs(allPilots) do
+    LOG("Available pilot: " .. pilot:getName())
+end
+```
+
+## GetPodRewardPilot
+
+- `Pilot` `Game:GetPodRewardPilot()`
+
+Returns the Pilot struct for a time pod reward before it is claimed to storage. Returns `nil` if there is no pilot reward or the pod UI is not open.
+
+Example:
+
+```lua
+local podPilot = Game:GetPodRewardPilot()
+if podPilot then
+    LOG("Pod contains pilot: " .. podPilot:getName())
+end
+```
+
+## GetPerfectIslandRewardPilot
+
+- `Pilot` `Game:GetPerfectIslandRewardPilot()`
+
+Returns the Pilot struct for a perfect island reward before it is claimed to storage. Returns `nil` if there is no pilot reward or the perfect reward UI is not open.
+
+Example:
+
+```lua
+local rewardPilot = Game:GetPerfectIslandRewardPilot()
+if rewardPilot then
+    LOG("Perfect island reward pilot: " .. rewardPilot:getName())
+end
+```
