@@ -64,7 +64,7 @@ Additionally, there is a concept of an "earned" skill. This means the pilot has 
 
 ### Exclusions and Inclusions
 
-### Exclusions
+#### Exclusions
 
 Exclusion are more or less what you would expect. They define criteria that will prevent skills from being selected. Currently both Pilot to Skill and Skill to Skill exclusions are supported.
 
