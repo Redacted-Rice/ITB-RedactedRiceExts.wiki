@@ -94,7 +94,7 @@ LOG("Pilot name: " .. pilot:getNameStr())
 
 | Argument name | Type | Description |
 | --- | --- | --- |
-| `name` | string | The new name |
+| `name` | string or ItBString | The new name |
 
 Sets the pilot's display name.
 
@@ -247,7 +247,7 @@ LOG("Pilot's starting skill: " .. skillStr)
 
 | Argument name | Type | Description |
 | --- | --- | --- |
-| `skillId` | string | The skill ID |
+| `skillId` | string or ItBString | The skill ID |
 
 Sets the pilot's starting skill.
 
@@ -289,7 +289,7 @@ LOG("Pilot ID: " .. idStr)
 
 | Argument name | Type | Description |
 | --- | --- | --- |
-| `id` | string | The pilot ID |
+| `id` | string or ItBString | The pilot ID |
 
 Sets the pilot's unique ID.
 
