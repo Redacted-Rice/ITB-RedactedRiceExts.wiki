@@ -6,12 +6,28 @@ Memhack is an extension that provides direct memory access to game objects and s
 
 ### Added Functions (to Game objects)
 
-- Game - Functions added to the Game class
-- Pawn - Functions added to Pawn class
+- [[Game|[memhack] game functions]]
+- [[Pawn|[memhack] pawn functions]]
 
 ### Events/Hooks
 
-- Events/Hooks - Events/Hooks fired when tracked game objects change
+- [[Events/Hooks|[memhack] Events and Hooks]] - Events/Hooks fired when tracked game objects change
+
+### Added Memhack Objects
+
+- [[Pilot|[memhack] pilot]]
+- [[PilotLvlUpSkillsArray|[memhack] PilotLvlUpSkillsArray]]
+- [[PilotLvlUpSkill|[memhack] PilotLvlUpSkill]]
+
+- [[GameMap|[memhack] GameMap]]
+- [[ResearchControl|[memhack] ResearchControl]]
+- [[VictoryScreen|[memhack] VictoryScreen]]
+- [[UnknownObj1|[memhack] UnknownObj1]]
+- [[Storage|[memhack] Storage]]
+- [[StorageObject|[memhack] StorageObject]]
+
+- [[ItBString|[memhack] ItBString]]
+- [[Vector|[memhack] Vector]]
 
 ## Overview
 Memhack works by loading a DLL that reads game memory to locate internal C++ structures and can dynamically scan for memory. It then creates Lua wrappers around these structures, allowing you to read and modify game state that would otherwise be inaccessible.
@@ -27,8 +43,3 @@ The extension automatically tracks changes to some of these structures and fires
 - Change tracking for Pilots and Pilot Level Up Skills with automatic hook firing
 - Type-safe getters and setters for memory structures
 - Parent tracking to maintain object relationships
-
-### Added Memhack Objects
-
-- Pilot - Pilot structure and functions
-- PilotLvlUpSkill - Pilot level-up skill structure
