@@ -14,6 +14,7 @@ Memhack is an extension that provides direct memory access to game objects and s
 - [[Events/Hooks|[memhack] Events and Hooks]] - Events/Hooks fired when tracked game objects change
 
 ### Added Memhack Objects
+- [[Memhack base struct]] - common functions and fields to all memhack structs/objects
 
 - [[Pilot|[memhack] pilot]]
 - [[PilotLvlUpSkillsArray|[memhack] PilotLvlUpSkillsArray]]
