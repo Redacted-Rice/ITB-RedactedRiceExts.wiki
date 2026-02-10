@@ -123,7 +123,7 @@ LOG("Current XP: " .. xp .. "/" .. pilot:getLevelUpXp())
 
 | Argument name | Type | Description |
 | --- | --- | --- |
-| `xp` | number | The new XP value |
+| `xp` | int | The new XP value |
 
 Sets the pilot's current XP. Automatically handles level-ups when XP reaches the required amount, and level-downs when XP becomes negative.
 
@@ -139,7 +139,7 @@ pilot:setXp(75)  -- Set to 75 XP, will level up if >= levelUpXp
 
 | Argument name | Type | Description |
 | --- | --- | --- |
-| `amount` | number | The amount of XP to add |
+| `amount` | int | The amount of XP to add |
 
 Adds the specified amount of XP to the pilot. Automatically handles level-ups.
 
@@ -181,7 +181,7 @@ LOG("Pilot level: " .. level)
 
 | Argument name | Type | Description |
 | --- | --- | --- |
-| `level` | number | The target level (0-2) |
+| `level` | int | The target level (0-2) |
 
 Sets the pilot's level. Automatically adjusts XP and fires appropriate hooks. Calls `levelUp` or `levelDown` as needed to reach the target level.
 
@@ -305,7 +305,7 @@ pilot:setId("Pilot_Custom")
 
 | Argument name | Type | Description |
 | --- | --- | --- |
-| `index` | number | The skill index (1 or 2) |
+| `index` | int | The skill index (1 or 2) |
 
 Returns the pilot's level-up skill at the specified index. Index must be 1 or 2.
 
@@ -351,7 +351,7 @@ LOG(string.format("Skills array pointer: 0x%X", ptr))
 
 | Argument name | Type | Description |
 | --- | --- | --- |
-| `index` | number | The skill index (1 or 2) |
+| `index` | int | The skill index (1 or 2) |
 | `skill` | PilotLvlUpSkill or table | The skill struct or a table of field values |
 
 Sets the pilot's level-up skill at the specified index.
@@ -376,7 +376,7 @@ pilot:setLvlUpSkill(1, {
 
 | Argument name | Type | Description |
 | --- | --- | --- |
-| `ptr` | number | Pointer to skills array |
+| `ptr` | int | Pointer to skills array |
 
 Sets the raw pointer to the skills array. For internal use only - modifying this incorrectly can corrupt memory.
 
@@ -406,7 +406,7 @@ LOG("Previous timelines: " .. timelines)
 
 | Argument name | Type | Description |
 | --- | --- | --- |
-| `timelines` | number | The number of previous timelines |
+| `timelines` | int | The number of previous timelines |
 
 Sets the number of previous timelines for the pilot.
 
@@ -481,7 +481,7 @@ Raw levelUpXp setter. This is typically managed automatically by level changes.
 
 | Argument name | Type | Description |
 | --- | --- | --- |
-| `level` | number | The current level |
+| `level` | int | The current level |
 
 Static function that calculates the XP required to level up from a given level. Formula: `(level + 1) * 25`
 
