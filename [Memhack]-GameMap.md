@@ -12,7 +12,7 @@ It has the standard [[memhack base struct]] functions/fields.
 
 | Field | Type | Offset | Description |
 | --- | --- | --- | --- |
-| researchControl | [[ResearchControl&#124;[memhack] ResearchControl]] | 0x5674 | Research/storage control system (read-only) |
+| researchControl | [[ResearchControl&#124;[memhack] ResearchControl]] | 0x5674 | Research/storage control system |
 | reputation | int | 0x848C | Current corporate reputation |
 | unknownObj1 | pointer ([[UnknownObj1&#124;[memhack] UnknownObj1]]) | 0x90C8 | Unknown object containing perfect island reward pilot |
 | victoryScreen | pointer ([[VictoryScreen&#124;[memhack] VictoryScreen]]) | 0xD650 | Victory screen object containing pod reward pilot |
@@ -28,10 +28,6 @@ These are functions that draw from the data in the struct or set the data in the
 - [getUnknownObj1Ptr](#getUnknownObj1Ptr)
 - [getVictoryScreen](#getVictoryScreen)
 - [getVictoryScreenPtr](#getVictoryScreenPtr)
-
-## Other Functions
-
-There are a number of [private and internal functions](#PrivateInternal-Functions). These should generally be avoided outside of memhack
 
 ## getResearchControl
 
@@ -142,31 +138,3 @@ local ptr = gameMap:getVictoryScreenPtr()
 if ptr ~= 0 then
     LOG(string.format("VictoryScreen at: 0x%X", ptr))
 end
-```
-
-## Private/Internal Functions
-
-These functions are for internal use or advanced manipulation. Most users should use the public functions above instead. These are expected to primarily be used when making changes in memhack itself.
-
-- [_setUnknownObj1Ptr](#_setUnknownObj1Ptr)
-- [_setVictoryScreenPtr](#_setVictoryScreenPtr)
-
-### _setUnknownObj1Ptr
-
-- `void` `GameMap:_setUnknownObj1Ptr(ptr)`
-
-| Argument name | Type | Description |
-| --- | --- | --- |
-| `ptr` | int | Pointer to UnknownObj1 |
-
-Raw setter for the UnknownObj1 pointer. For internal use only. Setting pointers directly can lead to crashes or undefined behavior.
-
-### _setVictoryScreenPtr
-
-- `void` `GameMap:_setVictoryScreenPtr(ptr)`
-
-| Argument name | Type | Description |
-| --- | --- | --- |
-| `ptr` | int | Pointer to VictoryScreen |
-
-Raw setter for the VictoryScreen pointer. For internal use only. Setting pointers directly can lead to crashes or undefined behavior.
