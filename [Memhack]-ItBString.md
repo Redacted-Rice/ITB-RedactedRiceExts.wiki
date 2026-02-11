@@ -2,6 +2,8 @@
 
 The Memhack ItBString struct represents Into the Breach's internal string type in game memory.
 
+It has the standard [[memhack base struct | [memhack] base struct]] functions/fields.
+
 ## Overview
 
 ItBString is a union type that can store strings in two ways:
