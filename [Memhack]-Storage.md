@@ -8,9 +8,9 @@ It has the standard [[memhack base struct]] functions/fields.
 
 ### Data
 
-| Field | Type | Description |
-| --- | --- | --- |
-| vector | [[Vector &#124; [memhack] Vector]] | The underlying Memhack vector (hidden, use public functions instead) |
+| Field | Type | Offset | Description |
+| --- | --- | --- | --- |
+| vector | [[Vector &#124; [memhack] Vector]] | 0x0 | The underlying Memhack vector (hidden, use public functions instead) |
 
 ### Data Functions
 
