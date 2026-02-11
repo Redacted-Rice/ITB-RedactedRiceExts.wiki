@@ -34,7 +34,7 @@ These are functions that draw from the data in the struct or set the data in the
 
 ## Other Functions
 
-There are a number of [private and internal functions](#Private-and-Internal-Functions). These should generally be avoided outside of memhack
+No setters are defined for skill/pilot because they are smart double pointers they need a bit more logic to set both and I currently don't really see a reason to set them.
 
 ## getSkillPtr
 
@@ -155,19 +155,3 @@ Constant representing the pilot type for use with `isType()` and comparisons wit
 - `string` = "Skill"
 
 Constant representing the skill type for use with `isType()` and comparisons with `getType()`.
-
-## Private and Internal Functions
-
-These functions are for internal use or advanced manipulation. Most users should use the public functions above instead. These are expected to primarily be used when making changes in memhack itself.
-
-- [_setPilotPtr](#_setPilotPtr)
-
-### _setPilotPtr
-
-- `void` `StorageObject:_setPilotPtr(ptr)`
-
-| Argument name | Type | Description |
-| --- | --- | --- |
-| `ptr` | int | Pointer to pilot |
-
-Raw setter for the pilot pointer. For internal use only. Hidden because these are smart pointers ("double" references) with additional data structures that need to be managed. Setting the pointer directly without proper setup will cause issues.
