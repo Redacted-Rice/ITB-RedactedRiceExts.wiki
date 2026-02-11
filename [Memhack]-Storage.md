@@ -1,6 +1,6 @@
 # Memhack Storage
 
-The Memhack Storage struct represents the game's pilot/skill storage system. This is a wrapper around a [[memhack vector|[memhack] vector]] that accounts for 3 unusable entries at the beginning.
+The Memhack Storage struct represents the game's [[Pilot | [memhack] Pilot]] and skill storage system. This is a wrapper around a [[memhack vector|[memhack] vector]] that accounts for 3 unusable entries at the beginning.
 
 It has the standard [[memhack base struct]] functions/fields.
 
@@ -10,7 +10,7 @@ It has the standard [[memhack base struct]] functions/fields.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| vector | Vector | The underlying Memhack vector (hidden, use public functions instead) |
+| vector | [[Vector &#124; [memhack] Vector]] | The underlying Memhack vector (hidden, use public functions instead) |
 
 ### Data Functions
 
