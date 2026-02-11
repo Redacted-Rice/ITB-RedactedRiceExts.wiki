@@ -10,17 +10,17 @@ This struct uses parent tracking via the `_parent` field to maintain references 
 
 ### Data
 
-| Field | Type | Description |
-| --- | --- | --- |
-| id | [[ItBString &#124; [memhack] ItBString]] | The main value used to determine skill effect in game. e.g. "move" |
-| shortName | [[ItBString &#124; [memhack] ItBString]] | Short name displayed in the small box in UI. e.g. "move_shortName" |
-| fullName | [[ItBString &#124; [memhack] ItBString]] | Full name displayed when hovering over skill. e.g. "move_fullName"|
-| description | [[ItBString &#124; [memhack] ItBString]] | Description displayed when hovering over skill. e.g. "move_DescName" |
-| healthBonus | int | Health bonus provided by the skill |
-| coresBonus | int | Reactor cores bonus provided by the skill |
-| gridBonus | int | Grid power bonus provided by the skill |
-| moveBonus | int | Movement bonus provided by the skill |
-| saveVal | int | Value used in save file only 0-13 will save correctly |
+| Field | Type | Offset | Description |
+| --- | --- | --- | --- |
+| id | [[ItBString &#124; [memhack] ItBString]] | 0x0 | The main value used to determine skill effect in game. e.g. "move" |
+| shortName | [[ItBString &#124; [memhack] ItBString]] | 0x18 | Short name displayed in the small box in UI. e.g. "move_shortName" |
+| fullName | [[ItBString &#124; [memhack] ItBString]] | 0x30 | Full name displayed when hovering over skill. e.g. "move_fullName"|
+| description | [[ItBString &#124; [memhack] ItBString]] | 0x48 | Description displayed when hovering over skill. e.g. "move_DescName" |
+| healthBonus | int | 0x60 | Health bonus provided by the skill |
+| coresBonus | int | 0x64 | Reactor cores bonus provided by the skill |
+| gridBonus | int | 0x68 | Grid power bonus provided by the skill |
+| moveBonus | int | 0x6C | Movement bonus provided by the skill |
+| saveVal | int | 0x70 | Value used in save file only 0-13 will save correctly |
 
 ### Data Functions
 
