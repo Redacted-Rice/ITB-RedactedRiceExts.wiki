@@ -12,8 +12,8 @@ It has the standard [[memhack base struct]] functions/fields.
 
 | Field | Type | Offset | Description |
 | --- | --- | --- | --- |
-| skill | pointer (untyped) | 0x114 | Pointer to a Skill object (read-only, currently untyped) |
-| pilot | pointer ([[Pilot &#124; [memhack] Pilot]]) | 0x11C | Pointer to a Pilot object (read-only) |
+| skill | pointer (untyped) | 0x114 | Pointer to a Skill object (currently untyped) |
+| pilot | pointer ([[Pilot &#124; [memhack] Pilot]]) | 0x11C | Pointer to a Pilot object |
 
 ### Data Functions
 
@@ -160,18 +160,7 @@ Constant representing the skill type for use with `isType()` and comparisons wit
 
 These functions are for internal use or advanced manipulation. Most users should use the public functions above instead. These are expected to primarily be used when making changes in memhack itself.
 
-- [_setSkillPtr](#_setSkillPtr)
 - [_setPilotPtr](#_setPilotPtr)
-
-### _setSkillPtr
-
-- `void` `StorageObject:_setSkillPtr(ptr)`
-
-| Argument name | Type | Description |
-| --- | --- | --- |
-| `ptr` | int | Pointer to skill |
-
-Raw setter for the skill pointer. For internal use only. Hidden because these are smart pointers ("double" references) with additional data structures that need to be managed. Setting the pointer directly without proper setup will cause issues.
 
 ### _setPilotPtr
 
