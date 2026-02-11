@@ -48,6 +48,7 @@ With the [[Memhack Struct Manager | [Memhack] Struct Manager]], the following st
 - [[Vector|[memhack] Vector]]
 
 ### Other Useful Stuff
+This is some other useful stuff included in Memhack that is probably not particularly relevant for an every day modder
 
 - [[Debug Module | [memhack] debug module]] - for general debugging tools or useful functions
 - [[DLL Functions | [memhack] DLL]] - details on the DLL (except scanner) for general use accessing and writing to memory
