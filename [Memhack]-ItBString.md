@@ -12,12 +12,12 @@ ItBString is a union type that can store strings in two ways:
 
 ### Data
 
-| Field | Type | Description |
-| --- | --- | --- |
-| unionType | int | Type of storage: LOCAL (0x0F) or REMOTE (0x1F) |
-| strLen | int | Length of the string |
-| strLocal | char[16] | Local storage for short strings |
-| strRemotePtr | pointer | Pointer to remote string data |
+| Field | Type | Offset | Description |
+| --- | --- | --- | --- |
+| strLocal | char[16] | 0x0 | Local storage for short strings |
+| strRemotePtr | pointer (C String) | 0x0 | Pointer to remote string data |
+| strLen | int | 0x10 | Length of the string |
+| unionType | int | 0x14 | Type of storage: LOCAL (0x0F) or REMOTE (0x1F) |
 
 ### Data Functions
 
