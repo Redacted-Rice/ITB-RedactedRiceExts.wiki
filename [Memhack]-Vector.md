@@ -12,9 +12,9 @@ It has the standard [[memhack base struct]] functions/fields
 
 | Field | Type | Offset | Description |
 | --- | --- | --- | --- |
-| head | pointer (untyped) | 0x0 | Pointer to the start of the vector data (read-only) |
-| next | pointer (untyped) | 0x4 | Pointer to the next available slot (read-only) |
-| capacity | pointer (untyped) | 0x8 | Pointer to the end of allocated capacity (read-only) |
+| head | pointer (untyped) | 0x0 | Pointer to the start of the vector data |
+| next | pointer (untyped) | 0x4 | Pointer to the next available slot |
+| capacity | pointer (untyped) | 0x8 | Pointer to the end of allocated capacity |
 
 ### Data Functions
 
