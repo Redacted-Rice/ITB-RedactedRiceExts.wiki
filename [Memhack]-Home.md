@@ -3,11 +3,9 @@
 Memhack is an extension that provides direct memory access to game objects and state that are not normally exposed through the game's Lua API.
 
 ## Overview
-Memhack works by loading a DLL that reads game memory to locate internal C++ structures and can dynamically scan for memory. It then creates Lua wrappers around these structures, allowing you to read and modify game state that would otherwise be inaccessible.
+Memhack works by loading a DLL that reads game memory to locate internal C++ structures and can dynamically scan for memory. It then creates Lua wrappers around these structures, allowing you to read and modify game state that would otherwise be inaccessible. Memhack also supports run time scanning via the [[scanner | [memhack] scanner]].
 
-Memhack also supports run time scanning. More about that can be found here ...link...
-
-The extension automatically tracks changes to some of these structures and fires hooks when values change, making it easy to respond to game events.
+The extension automatically tracks changes to some of these structures and fires [[events/hooks | [memhack] events and hooks]] when values change, making it easy to respond to game events.
 
 ## Key Features
 
