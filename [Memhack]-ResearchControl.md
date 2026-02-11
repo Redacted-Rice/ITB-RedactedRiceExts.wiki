@@ -10,7 +10,7 @@ It has the standard [[memhack base struct]] functions/fields.
 
 | Field | Type | Offset | Description |
 | --- | --- | --- | --- |
-| storage | [[Storage \| [Memhack] storage]] | 0x68 | The storage system containing pilots and skills (read-only) |
+| storage | [[Storage \| [Memhack] storage]] | 0x68 | The storage system containing pilots and skills |
 
 ### Data Functions
 
