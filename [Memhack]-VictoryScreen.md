@@ -2,7 +2,7 @@
 
 The Memhack VictoryScreen struct represents the victory screen object that contains the pod reward pilot. I think maybe "Victory" here refers to winning a mission and not the whole game.
 
-It has the standard [[memhack base struct]] functions/fields.
+It has the standard [[memhack base struct | [memhack] base struct]] functions/fields.
 
 ## Table of Contents
 
