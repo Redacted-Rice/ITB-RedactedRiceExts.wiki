@@ -2,9 +2,9 @@
 
 The Memhack PilotLvlUpSkillsArray struct represents an array of two [[PilotLvlUpSkill | [memhack] PilotLvlUpSkill]] structs stored back-to-back in memory.
 
-It has the standard [[memhack base struct]] functions/fields.
+It has the standard [[memhack base struct| [memhack] base struct]] functions/fields.
 
-This struct uses parent tracking via the _parent field to maintain references to its owning Pilot and PilotLvlUpSkillsArray. See [[memhack base struct]] for more info on this.
+This struct uses parent tracking via the _parent field to maintain references to its owning Pilot and PilotLvlUpSkillsArray. See [[memhack base struct| [memhack] base struct]] for more info on this.
 
 ## Table of Contents
 
