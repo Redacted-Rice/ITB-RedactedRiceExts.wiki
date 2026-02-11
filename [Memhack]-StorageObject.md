@@ -1,6 +1,6 @@
 # Memhack StorageObject
 
-The Memhack StorageObject struct represents an item in the game's storage system. Each object can be either a Pilot or a Skill.
+The Memhack StorageObject struct represents an item in the game's storage system. Each object can be either a [[Pilot | [memhack] Pilot]] or a Skill.
 
 It has the standard [[memhack base struct]] functions/fields.
 
