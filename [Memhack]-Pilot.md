@@ -2,7 +2,9 @@
 
 The Memhack Pilot struct represents a pilot in game memory and provides access to pilot data.
 
-It has the standard [[memhack base struct]] functions/fields
+It has the standard [[memhack base struct| [memhack] base struct]] functions/fields
+
+**Note**: Pointers to pilots in the game seem to use smart pointers which are "double" pointers in memory. To properly set a pilot pointer, you would need to changed both. This is possible but not implemented yet so you should see no setters for pointers to pilot in any of the structs. I have not had a reason to need to set pilots yet
 
 ## Table of Contents
 
