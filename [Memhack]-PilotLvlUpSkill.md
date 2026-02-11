@@ -2,9 +2,9 @@
 
 The Memhack PilotLvlUpSkill struct represents a pilot level up skill and provides access to skill properties.
 
-It has the standard [[memhack base struct]] functions/fields
+It has the standard [[memhack base struct| [memhack] base struct]] functions/fields
 
-This struct uses parent tracking via the `_parent` field to maintain references to its owning [[Pilot|[memhack] pilot]] and [[PilotLvlUpSkillsArray|[memhack] PilotLvlUpSkillsArray]]. See [[memhack base struct]] for more info on this
+This struct uses parent tracking via the `_parent` field to maintain references to its owning [[Pilot|[memhack] pilot]] and [[PilotLvlUpSkillsArray|[memhack] PilotLvlUpSkillsArray]]. See [[memhack base struct| [memhack] base struct]] for more info on this
 
 ## Table of Contents
 
