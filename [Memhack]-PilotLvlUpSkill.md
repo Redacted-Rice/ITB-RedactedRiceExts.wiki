@@ -4,7 +4,7 @@ The Memhack PilotLvlUpSkill struct represents a pilot level up skill and provide
 
 It has the standard [[memhack base struct]] functions/fields
 
-This struct uses parent tracking via the `_parent` field to maintain references to its owning Pilot and PilotLvlUpSkillsArray. See [[memhack base struct]] for more info on this
+This struct uses parent tracking via the `_parent` field to maintain references to its owning [[Pilot|[memhack] pilot]] and [[PilotLvlUpSkillsArray|[memhack] PilotLvlUpSkillsArray]]. See [[memhack base struct]] for more info on this
 
 ## Table of Contents
 
@@ -12,10 +12,10 @@ This struct uses parent tracking via the `_parent` field to maintain references 
 
 | Field | Type | Description |
 | --- | --- | --- |
-| id | ItBString | The main value used to determine skill effect in game. e.g. "move" |
-| shortName | ItBString | Short name displayed in the small box in UI. e.g. "move_shortName" |
-| fullName | ItBString | Full name displayed when hovering over skill. e.g. "move_fullName"|
-| description | ItBString | Description displayed when hovering over skill. e.g. "move_DescName" |
+| id | [[ItBString &#124; [memhack] ItBString]] | The main value used to determine skill effect in game. e.g. "move" |
+| shortName | [[ItBString &#124; [memhack] ItBString]] | Short name displayed in the small box in UI. e.g. "move_shortName" |
+| fullName | [[ItBString &#124; [memhack] ItBString]] | Full name displayed when hovering over skill. e.g. "move_fullName"|
+| description | [[ItBString &#124; [memhack] ItBString]] | Description displayed when hovering over skill. e.g. "move_DescName" |
 | healthBonus | int | Health bonus provided by the skill |
 | coresBonus | int | Reactor cores bonus provided by the skill |
 | gridBonus | int | Grid power bonus provided by the skill |
