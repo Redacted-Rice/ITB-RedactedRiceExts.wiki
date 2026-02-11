@@ -2,7 +2,7 @@
 
 The Memhack ResearchControl struct represents the game's research/storage control system. This provides access to pilots and skills in  storage.
 
-It has the standard [[memhack base struct]] functions/fields.
+It has the standard [[memhack base struct | [memhack] base struct]] functions/fields.
 
 ## Table of Contents
 
