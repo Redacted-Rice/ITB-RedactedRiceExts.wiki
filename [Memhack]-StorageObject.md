@@ -13,7 +13,7 @@ It has the standard [[memhack base struct]] functions/fields.
 | Field | Type | Description |
 | --- | --- | --- |
 | skill | pointer | Pointer to a Skill object (read-only, currently untyped) |
-| pilot | pointer | Pointer to a Pilot object (read-only) |
+| pilot | pointer | Pointer to a [[Pilot &#124; [memhack] Pilot]] object (read-only) |
 
 ### Data Functions
 
