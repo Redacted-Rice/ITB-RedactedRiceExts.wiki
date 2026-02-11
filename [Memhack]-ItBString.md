@@ -131,14 +131,14 @@ Constant representing remote (pointer-based) string storage for strings longer t
 
 Static function that generates the getter function name for an ItBString field. Used internally during struct creation.
 
-Returns a function that retrieves the ItBString field and calls `get()` on it.
+Returns the name that will be used for the string getter wrapper. I.e. "get<FieldName>Str"
 
 Example:
 
 ```lua
 -- Used internally like:
-local getterFn = memhack.structs.ItBString.makeItBStringGetterName("name")
--- Creates function that does: return self:getName():get()
+local strGetterName = memhack.structs.ItBString.makeItBStringGetterName("name")
+LOG("Getter for field 'name' is ".. strGetterName)
 ```
 
 ## makeItBStringSetterName
@@ -151,14 +151,14 @@ local getterFn = memhack.structs.ItBString.makeItBStringGetterName("name")
 
 Static function that generates the setter function name for an ItBString field. Used internally during struct creation.
 
-Returns a function that retrieves the ItBString field and calls `set()` on it.
+Returns the name that will be used for the string setter wrapper. I.e. "set<FieldName>"
 
 Example:
 
 ```lua
 -- Used internally like:
-local setterFn = memhack.structs.ItBString.makeItBStringSetterName("name")
--- Creates function that does: self:getName():set(value)
+local strSetterName = memhack.structs.ItBString.makeItBStringSetterName("name")
+LOG("Setter for field 'name' is ".. strSetterName)
 ```
 
 ## makeItBStringGetSetWrappers
@@ -170,7 +170,7 @@ local setterFn = memhack.structs.ItBString.makeItBStringSetterName("name")
 | `structType` | table | The struct type to add wrappers to |
 | `fieldName` | string | Name of the ItBString field |
 
-Static function that creates convenience getter/setter wrappers on a struct for an ItBString field. This allows direct string access without manually calling `get()`/`set()`.
+Static function that creates convenience getter/setter wrappers on a struct for an ItBString field using the getter/setter wrapper names. This allows direct string access without manually calling `get()`/`set()`.
 
 For example, for a field named "name", this creates:
 - `getNameStr()` - Returns the string directly
