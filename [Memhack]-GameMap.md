@@ -2,7 +2,7 @@
 
 The Memhack GameMap struct represents the main [[Game|[memhack] Game functions]] object and provides access to various game systems.
 
-It has the standard [[memhack base struct]] functions/fields.
+It has the standard [[memhack base struct | [memhack] base struct]] functions/fields.
 
 **Note**: Access to Memhack GameMap Object is typically through `Game:GetMemhackObj()` or other game specific methods, not through direct memory address.
 
