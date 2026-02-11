@@ -32,8 +32,8 @@ Returns the Pilot struct for the pilot found in a time pod.
 Example:
 
 ```lua
-local gameMap = Game:GetGameMap()
-local victoryScreen = gameMap:getVictoryScreen()
+local game = Game:GetMemhackObj()
+local victoryScreen = game:getVictoryScreen()
 if victoryScreen then
     local pilot = victoryScreen:getPodRewardPilot()
     if pilot then
