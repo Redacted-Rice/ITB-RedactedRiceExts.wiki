@@ -38,9 +38,8 @@ Returns the ResearchControl struct which provides access to pilot and skill stor
 Example:
 
 ```lua
-local gameMap = Game:GetGameMap()
-local researchControl = gameMap:getResearchControl()
-local storage = researchControl:getStorage()
+local game = Game:GetMemhackObj()
+local storage = game:getResearchControl():getStorage()
 LOG("Storage has " .. storage:getSize() .. " items")
 ```
 
