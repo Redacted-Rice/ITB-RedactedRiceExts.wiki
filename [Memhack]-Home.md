@@ -49,5 +49,5 @@ With the [[Memhack Struct Manager | [Memhack] Struct Manager]], the following st
 This is some other useful stuff included in Memhack that is probably not particularly relevant for an every day modder
 
 - [[Debug Module | [memhack] debug module]] - for general debugging tools or useful functions
-- [[DLL Functions | [memhack] DLL]] - details on the DLL (except scanner) for general use accessing and writing to memory
+- [[DLL Functions | [memhack] DLL Reference]] - details on the DLL (except scanner) for general use accessing and writing to memory
 - [[Memory Scanner | [memhack] Scanner]] - details on the scanner in the DLL to dynamically scan for data while the game is running
