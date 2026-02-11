@@ -10,10 +10,10 @@ It has the standard [[memhack base struct]] functions/fields.
 
 ### Data
 
-| Field | Type | Description |
-| --- | --- | --- |
-| skill | pointer | Pointer to a Skill object (read-only, currently untyped) |
-| pilot | pointer | Pointer to a [[Pilot &#124; [memhack] Pilot]] object (read-only) |
+| Field | Type | Offset | Description |
+| --- | --- | --- | --- |
+| skill | pointer (untyped) | 0x114 | Pointer to a Skill object (read-only, currently untyped) |
+| pilot | pointer ([[Pilot &#124; [memhack] Pilot]]) | 0x11C | Pointer to a Pilot object (read-only) |
 
 ### Data Functions
 
