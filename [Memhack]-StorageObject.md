@@ -2,7 +2,7 @@
 
 The Memhack StorageObject struct represents an item in the game's storage system. Each object can be either a [[Pilot | [memhack] Pilot]] or a Skill.
 
-It has the standard [[memhack base struct]] functions/fields.
+It has the standard [[memhack base struct | [memhack] base struct]] functions/fields.
 
 **Note**: Setters for skill and pilot pointers are not supported. These are smart pointers with additional data that needs to be managed, so they are read-only.
 
@@ -31,10 +31,6 @@ These are functions that draw from the data in the struct or set the data in the
 
 - [TYPE_PILOT](#TYPE_PILOT)
 - [TYPE_SKILL](#TYPE_SKILL)
-
-## Other Functions
-
-No setters are defined for skill/pilot because they are smart double pointers they need a bit more logic to set both and I currently don't really see a reason to set them.
 
 ## getSkillPtr
 
