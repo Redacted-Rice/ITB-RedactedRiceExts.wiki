@@ -39,7 +39,7 @@ Returns the number of usable items in storage (excludes the 3 unusable entries).
 Example:
 
 ```lua
-local storage = Game:GetGameMap():getResearchControl():getStorage()
+local storage = Game:GetMemhackObj():getResearchControl():getStorage()
 LOG("Storage has " .. storage:getSize() .. " items")
 ```
 
@@ -56,7 +56,7 @@ Returns the storage object at the specified index. Index is 1-based and automati
 Example:
 
 ```lua
-local storage = Game:GetGameMap():getResearchControl():getStorage()
+local storage = Game:GetMemhackObj():getResearchControl():getStorage()
 local item = storage:getAt(1)  -- First usable item
 if item:isPilot() then
     LOG("First item is a pilot: " .. item:getPilot():getName())
