@@ -11,13 +11,13 @@ It has the standard [[memhack base struct]] functions/fields
 | Field | Type | Description |
 | --- | --- | --- |
 | vtable | int | Virtual function table pointer for this struct (used for validation) |
-| name | ItBString | The displayed name of the Pilot in game. E.g. "Pilot_Original_Name" or "John Doe" |
+| name | [[ItBString &#124; [memhack] ItBString]] | The displayed name of the Pilot in game. E.g. "Pilot_Original_Name" or "John Doe" |
 | xp | int | The current xp of the pilot |
 | levelUpXp | int | The amount of xp needed to level up |
 | level | int | The current level of the pilot |
-| skill | ItBString | The skill Id of the pilots unique skill. E.g. "Extra_XP" |
-| id | ItBString | The ID of the pilot. E.g. "Pilot_Original" |
-| lvlUpSkills | PilotLvlUpSkillsArray | Selected level up skills of the pilot |
+| skill | [[ItBString &#124; [memhack] ItBString]] | The skill Id of the pilots unique skill. E.g. "Extra_XP" |
+| id | [[ItBString &#124; [memhack] ItBString]] | The ID of the pilot. E.g. "Pilot_Original" |
+| lvlUpSkills | [[PilotLvlUpSkillsArray &#124; [memhack] PilotLvlUpSkillsArray ]] | Selected level up skills of the pilot |
 | prevTimelines | int | How many timelines they have been in |
 
 ### Data Functions
