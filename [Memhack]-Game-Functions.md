@@ -8,9 +8,9 @@ This page describes functions added to the `Game` class by memhack.
 - [GetReputation](#GetReputation)
 - [SetReputation](#SetReputation)
 - [AddReputation](#AddReputation)
-- [GetScore](#GetScore)
-- [SetScore](#SetScore)
-- [AddScore](#AddScore)
+- ~[GetScore](#GetScore)~
+- ~[SetScore](#SetScore)~
+- ~[AddScore](#AddScore)~
 - [GetStorage](#GetStorage)
 - [GetSquadPilots](#GetSquadPilots)
 - [GetStoragePilots](#GetStoragePilots)
@@ -77,7 +77,9 @@ Game:AddReputation(2)
 Game:AddReputation(-1)
 ```
 
-## GetScore
+## ~GetScore~
+
+**TEMPORARILY REMOVED** Only worked for GoG version due to offsets from base exe
 
 - `number` `Game:GetScore()`
 
@@ -90,7 +92,9 @@ local score = Game:GetScore()
 LOG("Current score: " .. score)
 ```
 
-## SetScore
+## ~SetScore~
+
+**TEMPORARILY REMOVED** Only worked for GoG version due to offsets from base exe
 
 - `void` `Game:SetScore(score)`
 
@@ -106,7 +110,9 @@ Example:
 Game:SetScore(5000)
 ```
 
-## AddScore
+## ~AddScore~
+
+**TEMPORARILY REMOVED** Only worked for GoG version due to offsets from base exe
 
 - `void` `Game:AddScore(amount)`
 
