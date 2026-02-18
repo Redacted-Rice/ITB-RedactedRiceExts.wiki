@@ -1,0 +1,171 @@
+# Quick Start Guide: Creating Custom Pilot Skills
+
+Quick start to introduce you to creating your own custom level up skill.
+
+You must register your skill in init() **not load()**. Once you do that, your skill will appear in the UI and can be enabled, disabled and assigned. That's basically it! If you are doing a simple skill that doesn't require any custom logic you are done at this point.
+
+In the likely case you do need skill specific logic, you should tie into the hooks provided by CPLUS+ Ex related to skill states to determine when and who to apply the skills to. For examples, see the Redacted Rice Mod Pack "More+" mod. In that the common pattern is to setup events when the onActive event is fired but other hooks could be used as well depending on your goals.
+
+You can also optionally register exclusions and other default config options but its not required.
+
+The rest of this will walk you through those steps and explain the important information. For more details you can see the specific pages/APIs of the appropriate submodule.
+
+# Table of Contents
+
+TODO...
+
+# Registering Your Skill
+
+Add to `init()` function:
+
+```lua
+function mod:init()
+    cplus_plus:registerSkill("Custom", {
+        id = "MyCustomSkill",
+        shortName = "My Skill", -- You can also use an ID string e.g. "MySkill_ShortName_Id"
+        fullName = "Some Awesome Skill", -- You can also use an ID string e.g. "MySkill_FullName_Id"
+        description = "This skill does some really really cool stuff and totally isn't just Skilled", -- You can also use an ID string e.g. "MySkill_Desc_Id"
+        reusability = cplus_plus.REUSABLILITY.PER_PILOT, -- Currently the lowest allowed reusubility setting
+        bonuses = {
+            health = 2,  -- +2 HP
+            move = 1     -- +1 movement
+        }
+    })
+end
+```
+
+## Skill Properties Explained
+
+### id
+Required. ID used internally to distinguish your skill
+
+### shortName
+Required. Displayed on the UI in the little boxes below the pilot
+
+### fullName
+Required. Often the same as shortName. Displayed in the tool tip when hovering over the skill
+
+### description
+Required. Explains the skill and is displayed in the tool tip when hovering over the skill
+
+### bonuses 
+optional, defaults to 0
+
+Vanilla bonuses to the various stats provided by level up skills
+
+```lua
+bonuses = {
+    health = 2,  -- +2 HP
+    move = 1,    -- +1 movement  
+    grid = 5,    -- +5% grid defense
+    cores = 1    -- +1 reactor core
+}
+```
+
+### skillType
+Optional, defaults to "default"
+
+Determines if the skill is allowed on pilots ("default") unless specifically excluded or if its disallowed on pilots ("inclusion") unless specifically allowed.
+
+### saveVal 
+optional, defaults to -1
+
+The value used in the save file when saving the skill. Generally not needed but can be used to set what skill will be used if the mod is uninstalled in the middle of a run.
+
+- `-1` = Auto-assign 
+- `0-13` = Vanilla skills
+- Anything else is not allowed and will be changed on save to the 0 if < 0 or 13 if > 13
+
+### reusability 
+optional, defaults to PER_PILOT (vanilla behavior)
+
+Defines how skills can be assigned to pilots.
+
+```lua
+-- Can be assigned multiple times to same pilot
+cplus_plus.REUSABLILITY.REUSABLE
+
+-- Once per pilot (vanilla default)
+cplus_plus.REUSABLILITY.PER_PILOT
+
+-- Once per run across all pilots  
+cplus_plus.REUSABLILITY.PER_RUN
+```
+
+### weight
+Optional. Defaults to 1.0
+
+The default weight to use for this skill if you want it to appear more or less often by default.
+
+# Creating Custom Behavior
+
+TODO....
+
+# Testing Your Skill
+
+1. Start a new game
+2. Level up pilots - your skill should appear
+3. Check "Mod Content" → "Modify Pilot Abilities" to see your skill in UI
+4. Adjust weight settings and what is enabled/disabled. Disable all but your skill and another one to guarantee it will be selected
+5. Enter a run and level up your pilots (`~` to open up console, type `xp 50`, `~` again to close)
+
+
+# Adding Exclusions
+
+Prevent redundant or useless skills in `load()`:
+
+```lua
+function mod:load()
+    -- Skill-to-skill exclusion. These don't play nicely or have significant overlap
+    cplus_plus:registerSkillExclusion("FreeShield", "ShieldOnHit")
+    
+    -- Pilot-specific exclusion. These don't play nicely or have significant overlap
+    cplus_plus:registerPilotSkillExclusions("Pilot_Zoltan", "FreeShield")
+end
+```
+
+# Adding Inclusions
+
+TODO...
+
+# Examples
+
+## Simple Replacement Skill
+
+Replace vanilla Health with improved version:
+
+```lua
+function mod:init()
+    cplus_plus:registerSkill("Vanilla+", {
+        id = "HealthPlus",
+        shortName = "Health_Plus_Short",
+        fullName = "Health_Plus_Name",
+        description = "Health_Plus_Desc",
+        saveVal = 0,  -- Use vanilla Health's saveVal
+        reusability = cplus_plus.REUSABLILITY.REUSABLE,
+        bonuses = {health = 3},  -- +3 instead of +2
+        weight = 1.0,
+        enabled = true
+    })
+end
+
+function mod:load()
+    modApi:setText("Health_Plus_Short", "Health+")
+    modApi:setText("Health_Plus_Name", "Health +3")
+    modApi:setText("Health_Plus_Desc", "Piloted Mech health is increased by 3")
+    
+    -- Disable vanilla
+    cplus_plus:disableSkill("Health")
+    
+    -- Copy vanilla exclusions
+    cplus_plus:registerPilotSkillExclusions("Pilot_Zoltan", "HealthPlus")
+    cplus_plus:registerPilotSkillExclusions("Pilot_Rock", "HealthPlus")
+end
+```
+
+## More Complex Custom Skill
+
+TODO...
+
+# Getting Help
+Head over to the [RedactedRice Discord](https://discord.gg/CNjTVrpN4v) and post in any appropriate channel
