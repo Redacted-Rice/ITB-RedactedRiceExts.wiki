@@ -2,25 +2,13 @@
 
 CPLUS+ is an extension that allows customizing the Pilot Level Up Skills (often also called Abilities in the game). It allows players to customize odds and what skills can appear. It allows modders to add custom level up skills to the Game.
 
-## Table of Contents
-
-### API
-
-- Skill Registration - Register custom skills
-- Skill Configuration - Configure skill behavior
-- Skill State - Check skill status
-
-### Hooks
-
-- Hooks - Events fired when skill states change (i.e. they become active)
-
 ## Overview
 
-CPLUS+ manages the assignment of skills to pilots. It uses memhack to modify pilot skill data in memory and then ensuring changes persist correctly in save files and across timelines.
+CPLUS+ manages the assignment of skills to pilots. It uses memhack to modify pilot skill data in memory and ensures changes persist correctly in save files and across timelines.
 
 The extension provides a complete API for registering custom skills, configuring their behavior, and tracking which skills are active during gameplay.
 
-CPLUS+ also features a new "Customize Pilot Abilities" option in Mod Options which dynamically generates a UI for controlling all registered Level Up Skills to allow players to easily control the skills and for modders to easily add custom skills
+CPLUS+ also features a "Modify Pilot Abilities" option in Mod Content which dynamically generates a UI for controlling all registered Level Up Skills, allowing players to easily customize skills and for modders to easily add custom skills with automatic UI integration.
 
 ## Key Features
 
@@ -32,13 +20,28 @@ CPLUS+ also features a new "Customize Pilot Abilities" option in Mod Options whi
 
 ### Modders
 
-- Create and register custom skills that will automatically be integrated into existing skills
+- Create custom level up skills with automatic UI integration
 - Configure default config values for skills
   - Set default exclusions to prevent bad, redundant, or useless skill assignments
   - Automatically reads and applies exclusions for skills in the Vanilla "blacklist" field of Pilots
-  - Can also define Skill to Skill exclusions though!
+  - Can also define Skill to Skill exclusions
 - Track skill state across the game (enabled, in-run, active on mechs)
 - Hooks for responding to skill state changes
+
+## CPLUS+ Functionality
+
+[[Quick start guide| [CPLUS plus] Quick Start Guide]] for adding custom level up skills
+
+### API
+
+- [[Skill Registration | [CPLUS plus] Skill Registration]] - Register custom skills
+- [[Skill Configuration | [CPLUS plus] Skill Configuration]]  - Configure skill behavior
+- [[Skill State | [CPLUS plus] Skill State]]  - Check skill status
+- [[Skill Constraints | [CPLUS plus] Skill Constraints]]  - Define when skills can't be selected
+
+### Hooks
+
+- [[Events/Hooks | [CPLUS plus] Events and Hooks]]  - Events fired when skill states change (i.e. they become active)
 
 ## Key Concepts
 
@@ -68,7 +71,7 @@ Additionally, there is a concept of an "earned" skill. This means the pilot has 
 
 Exclusion are more or less what you would expect. They define criteria that will prevent skills from being selected. Currently both Pilot to Skill and Skill to Skill exclusions are supported.
 
-The "default" type of Pilot level up skill is available and as such needs to be specifically excluded in certain cases.
+The "default" type of Pilot level up skill can be assigned to any pilot and as such needs to be specifically excluded in certain cases.
 
 Pilot to Skill exclusions are the same as the vanilla "blacklist" field on Pilots. It prevents the Pilot from recieving that skill presumably because it does not make sense, would be useless or is redundant with the pilot's main skill
 
