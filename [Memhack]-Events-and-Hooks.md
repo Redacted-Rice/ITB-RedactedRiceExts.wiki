@@ -71,7 +71,7 @@ Each trigger can be used as a event or a hook
 
 ## pilotChanged
 
-**Event**: `onPilotChanged`  
+**Event**: `memhack.events.onPilotChanged:subscribe(callback)`  
 **Hook**: `memhack:addPilotChangedHook(callback)`
 
 This event is fired when any tracked field of a Pilot struct changes. The event automatically tracks pilot state and only fires when values actually change.
@@ -115,7 +115,7 @@ end)
 
 ## pilotLvlUpSkillChanged
 
-**Event**: `onPilotLvlUpSkillChanged`  
+**Event**: `memhack.events.onPilotLvlUpSkillChanged:subscribe(callback)`  
 **Hook**: `memhack:addPilotLvlUpSkillChangedHook(callback)`
 
 This event is fired when any tracked field of a PilotLvlUpSkill struct changes. The event automatically tracks skill state and only fires when values actually change.
