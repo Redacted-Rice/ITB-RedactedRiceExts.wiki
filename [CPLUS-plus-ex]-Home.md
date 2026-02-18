@@ -1,14 +1,14 @@
-# Custom Pilot Level Up Skills and More (CPLUS+)
+# Custom Pilot Level Up Skills and More Extension (CPLUS+ Ex)
 
-CPLUS+ is an extension that allows customizing the Pilot Level Up Skills (often also called Abilities in the game). It allows players to customize odds and what skills can appear. It allows modders to add custom level up skills to the Game.
+CPLUS+ Ex is an extension that allows customizing the Pilot Level Up Skills (often also called Abilities in the game). It allows players to customize odds and what skills can appear. It allows modders to add custom level up skills to the Game.
 
 ## Overview
 
-CPLUS+ manages the assignment of skills to pilots. It uses memhack to modify pilot skill data in memory and ensures changes persist correctly in save files and across timelines.
+CPLUS+ Ex manages the assignment of skills to pilots. It uses memhack to modify pilot skill data in memory and ensures changes persist correctly in save files and across timelines.
 
 The extension provides a complete API for registering custom skills, configuring their behavior, and tracking which skills are active during gameplay.
 
-CPLUS+ also features a "Modify Pilot Abilities" option in Mod Content which dynamically generates a UI for controlling all registered Level Up Skills, allowing players to easily customize skills and for modders to easily add custom skills with automatic UI integration.
+CPLUS+ Ex also features a "Modify Pilot Abilities" option in Mod Content which dynamically generates a UI for controlling all registered Level Up Skills, allowing players to easily customize skills and for modders to easily add custom skills with automatic UI integration.
 
 ## Key Features
 
@@ -28,20 +28,20 @@ CPLUS+ also features a "Modify Pilot Abilities" option in Mod Content which dyna
 - Track skill state across the game (enabled, in-run, active on mechs)
 - Hooks for responding to skill state changes
 
-## CPLUS+ Functionality
+## CPLUS+ Ex Functionality
 
-[[Quick start guide| [CPLUS plus] Quick Start Guide]] for adding custom level up skills
+[[Quick start guide| [CPLUS plus ex] Quick Start Guide]] for adding custom level up skills
 
 ### API
 
-- [[Skill Registration | [CPLUS plus] Skill Registration]] - Register custom skills
-- [[Skill Configuration | [CPLUS plus] Skill Configuration]]  - Configure skill behavior
-- [[Skill State | [CPLUS plus] Skill State]]  - Check skill status
-- [[Skill Constraints | [CPLUS plus] Skill Constraints]]  - Define when skills can't be selected
+- [[Skill Registration | [CPLUS plus ex] Skill Registration]] - Register custom skills
+- [[Skill Configuration | [CPLUS plus ex] Skill Configuration]]  - Configure skill behavior
+- [[Skill State | [CPLUS plus ex] Skill State]]  - Check skill status
+- [[Skill Constraints | [CPLUS plus ex] Skill Constraints]]  - Define when skills can't be selected
 
 ### Hooks
 
-- [[Events/Hooks | [CPLUS plus] Events and Hooks]]  - Events fired when skill states change (i.e. they become active)
+- [[Events/Hooks | [CPLUS plus ex] Events and Hooks]]  - Events fired when skill states change (i.e. they become active)
 
 ## Key Concepts
 
