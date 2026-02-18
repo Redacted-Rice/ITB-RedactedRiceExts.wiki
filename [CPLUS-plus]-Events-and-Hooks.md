@@ -1,8 +1,8 @@
 # Events and Hooks
 
-CPLUS+ fires events when skill states change. These events allow mods to respond to skill assignments and state changes.
+CPLUS+ Ex fires events when skill states change. These events allow mods to respond to skill assignments and state changes.
 
-## CPLUS+ implemented Events/Hooks
+## CPLUS+ Ex implemented Events/Hooks
 
 - [SkillEnabled](#SkillEnabled)
 - [SkillInRun](#SkillInRun)
@@ -18,7 +18,7 @@ Each trigger can be used as a event or a hook
 1. Event Object - cplus_plus.events.on<EventName>:subscribe(callback) - [ModLoader Event](https://github.com/itb-community/ITB-ModLoader/wiki/Event-system) subscription pattern that is never cleared
 2. Hook Function - cplus_plus:add<EventName>Hook(callback) - Hook registration cleared each time mods are loaded
 
-# CPLUS+ Triggers
+# CPLUS+ Ex Triggers
 
 ## SkillEnabled
 
@@ -42,8 +42,8 @@ end)
 
 ## SkillInRun
 
-**Event:** `cplus_plus.events.onSkillInRun:subscribe(callback)`  
-**Hook:** `cplus_plus:addSkillInRunHooks(callback)`
+**Event:** `cplus_plus_ex.events.onSkillInRun:subscribe(callback)`  
+**Hook:** `cplus_plus_ex:addSkillInRunHooks(callback)`
 
 Fired when a skill is added to or removed for any pilot in this run (in mech or in storage/pod/perfect island reward).
 
@@ -57,15 +57,15 @@ Fired when a skill is added to or removed for any pilot in this run (in mech or 
 
 ### Using the Event
 ```lua
-cplus_plus.events.onSkillInRun:subscribe(function(skillId, isInRun, pilot, skillStruct)
+cplus_plus_ex.events.onSkillInRun:subscribe(function(skillId, isInRun, pilot, skillStruct)
     LOG("Skill " .. skillId .. " on pilot " .. pilot:getIdStr() .. " is now " .. (isInRun and "in run" or "no longer in run"))
 end)
 ```
 
 ## SkillActive
 
-**Event:** `cplus_plus.events.onSkillActive:subscribe(callback)`  
-**Hook:** `cplus_plus:addSkillActiveHooks(callback)`
+**Event:** `cplus_plus_ex.events.onSkillActive:subscribe(callback)`  
+**Hook:** `cplus_plus_ex:addSkillActiveHooks(callback)`
 
 Fired when a skill becomes active or inactive (pilot enters/leaves mech or on level up).
 
@@ -80,15 +80,15 @@ Fired when a skill becomes active or inactive (pilot enters/leaves mech or on le
 
 ### Using the Event
 ```lua
-cplus_plus.events.onSkillActive:subscribe(function(skillId, isActive, pawnId, pilot, skillStruct)
+cplus_plus_ex.events.onSkillActive:subscribe(function(skillId, isActive, pawnId, pilot, skillStruct)
     LOG("Skill " .. skillId .. " on mech " .. pawnId .. " is now " .. (isActive and "active" or "inactive"))
 end)
 ```
 
 ## PreAssigningLvlUpSkills
 
-**Event**: `cplus_plus.events.onPreAssigningLvlUpSkills:subscribe(callback)`  
-**Hook**: `cplus_plus:addPreAssigningLvlUpSkillsHook(callback)`
+**Event**: `cplus_plus_ex.events.onPreAssigningLvlUpSkills:subscribe(callback)`  
+**Hook**: `cplus_plus_ex:addPreAssigningLvlUpSkillsHook(callback)`
 
 Fired before CPLUS+ begins assigning level up skills to pilots. This event fires once per assignment batch (e.g., when applying skills to all pilots at mission start).
 
@@ -99,7 +99,7 @@ None.
 ### Using the Event
 
 ```lua
-cplus_plus.events.onPreAssigningLvlUpSkills:subscribe(function()
+cplus_plus_ex.events.onPreAssigningLvlUpSkills:subscribe(function()
     LOG("About to assign skills to pilots")
 end)
 ```
@@ -107,8 +107,8 @@ end)
 
 ## SkillsSelected
 
-**Event:** `cplus_plus.events.onSkillsSelected:subscribe(callback)`  
-**Hook:** `cplus_plus:addSkillsSelectedHooks(callback)`
+**Event:** `cplus_plus_ex.events.onSkillsSelected:subscribe(callback)`  
+**Hook:** `cplus_plus_ex:addSkillsSelectedHooks(callback)`
 
 Fired for each pilot BEFORE their skills are applied to memory in between the pre and post AssigningLvlUpSkills events
 
@@ -121,15 +121,15 @@ Fired for each pilot BEFORE their skills are applied to memory in between the pr
 
 ### Using the Event
 ```lua
-cplus_plus.events.onSkillsSelected:subscribe(function(pilot, skillId1, skillId2)
+cplus_plus_ex.events.onSkillsSelected:subscribe(function(pilot, skillId1, skillId2)
     LOG(pilot:getNameStr() .. " will get " .. skillId1 .. " and " .. skillId2)
 end)
 ```
 
 ## PostAssigningLvlUpSkills
 
-**Event**: `cplus_plus.events.onPostAssigningLvlUpSkills:subscribe(callback)`  
-**Hook**: `cplus_plus:addPostAssigningLvlUpSkillsHook(callback)`
+**Event**: `cplus_plus_ex.events.onPostAssigningLvlUpSkills:subscribe(callback)`  
+**Hook**: `cplus_plus_ex:addPostAssigningLvlUpSkillsHook(callback)`
 
 Fired after CPLUS+ finishes assigning level up skills to pilots. This event fires once per assignment batch.
 
@@ -140,7 +140,7 @@ None.
 ### Using the Event
 
 ```lua
-cplus_plus.events.onPostAssigningLvlUpSkills:subscribe(function()
+cplus_plus_ex.events.onPostAssigningLvlUpSkills:subscribe(function()
     LOG("Finished assigning skills to pilots")
 end)
 ```
