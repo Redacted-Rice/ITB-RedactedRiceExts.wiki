@@ -51,7 +51,7 @@ end)
 | `selectedSkills` | table | Array like table of skill IDs already selected for this pilot |
 | `candidateSkillId` | string | Skill ID being considered |
 
-Generally not expected to be used by mods.
+Generally not expected to be used by mods. May be useful for testing added constraints
 
 Checks if a candidate skill can be assigned to a pilot based on all registered constraint functions. Returns true if all constraints pass, false if any constraint blocks the skill.
 
