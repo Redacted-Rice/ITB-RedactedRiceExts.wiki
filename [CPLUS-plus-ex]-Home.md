@@ -84,3 +84,11 @@ A new concept that allows for skills that are NOT allowed by default. These are 
 Pilot level up skills can be registered as type "inclusion" in which case they are excluded by default and are ONLY available based on the defined inclusions. This could be skills that are more specific to subset of pilots or that would be too powerful on most pilots.
 
 Currently only Pilot to Skill inclusions are supported.
+
+### SaveVal
+
+SaveVal is used by the game to save the level up skill to the saveData file. It is not used meaningfully in game. This can be used to set a similar skill to use if CPLUS+ is unininstalled mid run. Generally recommended to leave it as -1.
+
+- Use `-1` for automatic assignment (recommended)
+- Vanilla skills use 0-13
+- Other values are converted to 0 or 13 by vanilla save game behavior, whichever is closer
