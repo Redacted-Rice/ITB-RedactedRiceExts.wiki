@@ -6,9 +6,6 @@ Functions for defining skill exclusions, inclusions, and custom constraint logic
 
 - [registerConstraintFunction](#registerConstraintFunction)
 - [checkSkillConstraints](#checkSkillConstraints)
-- [registerPilotSkillExclusions](#registerPilotSkillExclusions)
-- [registerPilotSkillInclusions](#registerPilotSkillInclusions)
-- [registerSkillExclusion](#registerSkillExclusion)
 
 ## registerConstraintFunction
 
@@ -67,57 +64,4 @@ local alreadySelected = {"Health"}
 if cplus_plus_ex:checkSkillConstraints(pilot, alreadySelected, "Move") then
     LOG("Move skill is allowed for this pilot")
 end
-```
-
-## registerPilotSkillExclusions
-
-- `void` `cplus_plus_ex:registerPilotSkillExclusions(pilotId, skillIds)`
-
-| Argument name | Type | Description |
-| --- | --- | --- |
-| `pilotId` | string | Pilot ID (e.g., "Pilot_Original") |
-| `skillIds` | string or table | Single skill ID or array of skill IDs to exclude |
-
-Prevents specific pilots from receiving certain skills. Automatically reads and loads vanilla's Blacklist field and registers them.
-
-Example:
-
-```lua
-cplus_plus_ex:registerPilotSkillExclusions("Pilot_Rock", "MoreHealth")
-cplus_plus_ex:registerPilotSkillExclusions("Pilot_Zoltan", {"MoreHealth", "FreeShields"})
-```
-
-## registerPilotSkillInclusions
-
-- `void` `cplus_plus_ex:registerPilotSkillInclusions(pilotId, skillIds)`
-
-| Argument name | Type | Description |
-| --- | --- | --- |
-| `pilotId` | string | Pilot ID |
-| `skillIds` | string or table | Single skill ID or array of skill IDs to include |
-
-Allows specific pilots to receive skills marked as `skillType = "inclusion"`.
-
-Example:
-
-```lua
-cplus_plus_ex:registerPilotSkillInclusions("Pilot_Entborg", "Growth")
-cplus_plus_ex:registerPilotSkillInclusions("Pilot_Entborg", {"Growth", "WalkingForest"})
-```
-
-## registerSkillExclusion
-
-- `void` `cplus_plus_ex:registerSkillExclusion(skillId, excludedSkillId)`
-
-| Argument name | Type | Description |
-| --- | --- | --- |
-| `skillId` | string | First skill ID |
-| `excludedSkillId` | string | Second skill ID |
-
-Creates a bidirectional exclusion between two skills. Pilots cannot have both skills at the same time. First selected will take priority and prevent the other from being selected.
-
-Example:
-
-```lua
-cplus_plus_ex:registerSkillExclusion("Health", "MoreHealth")
 ```
