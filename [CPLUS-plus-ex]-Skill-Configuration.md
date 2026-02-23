@@ -84,6 +84,8 @@ cplus_plus_ex:disableSkill("Grid")
 
 - `void` `cplus_plus_ex:resetToDefaults()`
 
+Generally not expected to be used by mods.
+
 Resets all skill configurations to registered defaults - i.e. the values they were registered with.
 
 Example:
@@ -130,7 +132,9 @@ end
 
 - `void` `cplus_plus_ex:saveConfiguration()`
 
-Manually saves current configuration to profile. Called automatically after UI changes.
+Generally not expected to be used by mods.
+
+Manually saves current configuration to profile. This is already called automatically after UI changes.
 
 Example:
 
@@ -143,6 +147,8 @@ cplus_plus_ex:saveConfiguration()
 ## loadConfiguration
 
 - `void` `cplus_plus_ex:loadConfiguration()`
+
+Generally not expected to be used by mods.
 
 Manually loads configuration from profile. Called automatically on game start. Merges saved configuration with current defaults to preserve settings for existing skills while keeping defaults for newly registered skills.
 
