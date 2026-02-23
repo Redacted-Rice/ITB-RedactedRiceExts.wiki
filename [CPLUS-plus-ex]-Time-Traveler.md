@@ -8,7 +8,7 @@ Time traveler detect works by saving the essential data for all pilots to the mo
 
 ## Table of Contents
 
-- getTimeTraveler
+- [getTimeTraveler](#getTimeTraveler)
 
 ## getTimeTraveler
 
