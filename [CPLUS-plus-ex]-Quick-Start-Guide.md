@@ -12,7 +12,12 @@ The rest of this will walk you through those steps and explain the important inf
 
 # Table of Contents
 
-TODO...
+- [Registering Your Skill](#Registering-Your-Skill)
+- [Creating Custom Behavior](#Creating-Custom-Behavior)
+- [Testing Your Skill](#Testing-Your-Skill)
+- [Adding Exclusions](#Adding-Exclusions)
+- [Adding Inclusions](#Adding-Inclusions)
+- [Examples](#examples)
 
 # Registering Your Skill
 
@@ -126,7 +131,14 @@ end
 
 # Adding Inclusions
 
-TODO...
+Specifically allow skills in `load()`:
+
+```lua
+function mod:load()    
+    -- Pilot-specific inclusion. These maybe are too powerful or behave oddly on most pilots
+    cplus_plus:registerPilotSkillInclusions("Pilot_Entborg", "growth")
+end
+```
 
 # Examples
 
