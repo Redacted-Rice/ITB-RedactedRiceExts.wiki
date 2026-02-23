@@ -15,8 +15,8 @@ The rest of this will walk you through those steps and explain the important inf
 - [Registering Your Skill](#Registering-Your-Skill)
 - [Creating Custom Behavior](#Creating-Custom-Behavior)
 - [Testing Your Skill](#Testing-Your-Skill)
-- [Adding Exclusions](#Adding-Exclusions)
-- [Adding Inclusions](#Adding-Inclusions)
+- [Adding Exclusions](#Adding-Exclusions) (optional)
+- [Adding Inclusions](#Adding-Inclusions) (optional)
 - [Examples](#examples)
 
 # Registering Your Skill
