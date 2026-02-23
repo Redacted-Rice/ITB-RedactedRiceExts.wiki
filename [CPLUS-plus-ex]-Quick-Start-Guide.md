@@ -72,6 +72,8 @@ Optional, defaults to "default"
 
 Determines if the skill is allowed on pilots ("default") unless specifically excluded or if its disallowed on pilots ("inclusion") unless specifically allowed.
 
+See [Key Concpets: Exclusions and Inclusions](https://github.com/Redacted-Rice/ITB-RedactedRiceExts/wiki/%5BCPLUS-plus-ex%5D-Home#exclusions-and-inclusions) for more info
+
 ### saveVal 
 optional, defaults to -1
 
@@ -80,6 +82,8 @@ The value used in the save file when saving the skill. Generally not needed but 
 - `-1` = Auto-assign 
 - `0-13` = Vanilla skills
 - Anything else is not allowed and will be changed on save to the 0 if < 0 or 13 if > 13
+
+See [Key Concpets: SaveVal](https://github.com/Redacted-Rice/ITB-RedactedRiceExts/wiki/%5BCPLUS-plus-ex%5D-Home#saveval) for more info
 
 ### reusability 
 optional, defaults to PER_PILOT (vanilla behavior)
@@ -96,6 +100,8 @@ cplus_plus.REUSABLILITY.PER_PILOT
 -- Once per run across all pilots  
 cplus_plus.REUSABLILITY.PER_RUN
 ```
+
+See [Key Concpets: Reusibility](https://github.com/Redacted-Rice/ITB-RedactedRiceExts/wiki/%5BCPLUS-plus-ex%5D-Home#level-up-skill-reusability) for more info
 
 ### weight
 Optional. Defaults to 1.0
