@@ -35,15 +35,15 @@ CPLUS+ Ex also features a "Modify Pilot Abilities" option in Mod Content which d
 ### API
 
 - [[Skill Registration | [CPLUS plus ex] Skill Registration]] - Register custom skills and inclusions/exclusions
-- [[Skill Configuration | [CPLUS plus ex] Skill Configuration]]  - Configure skill behavior and defaults
-- [[Skill State | [CPLUS plus ex] Skill State]]  - Check skill status in game
-- [[Skill Constraints | [CPLUS plus ex] Skill Constraints]]  - Define addition functions for when skills can't be selected
-- [[Skill Selection | [CPLUS plus ex] Skill Constraints]]  - Choose skills for pilots
-- [[Time Traveler | [CPLUS plus ex] Time Traveler]]  - Information on the time traveler pilot (if there is one)
+- [[Skill Configuration | [CPLUS plus ex] Skill Configuration]] - Configure skill behavior and defaults
+- [[Skill State | [CPLUS plus ex] Skill State]] - Check skill status in game
+- [[Skill Constraints | [CPLUS plus ex] Skill Constraints]] - Define addition functions for when skills can't be selected
+- [[Skill Selection | [CPLUS plus ex] Skill Selection]] - Choose skills for pilots
+- [[Time Traveler | [CPLUS plus ex] Time Traveler]] - Information on the time traveler pilot (if there is one)
 
 ### Hooks
 
-- [[Events/Hooks | [CPLUS plus ex] Events and Hooks]]  - Events fired when skill states change (i.e. they become active)
+- [[Events/Hooks | [CPLUS plus ex] Events and Hooks]] - Events fired when skill states change (i.e. they become active)
 
 ## Key Concepts
 
