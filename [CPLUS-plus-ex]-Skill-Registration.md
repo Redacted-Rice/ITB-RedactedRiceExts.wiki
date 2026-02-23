@@ -16,15 +16,17 @@ API for registering custom level up skills with CPLUS+ Ex.
 | Argument name | Type | Description |
 | --- | --- | --- |
 | `category` | string | Category for UI grouping (e.g., "Vanilla", "RedactedRice", "Movement", etc.) |
-| `idOrTable` | string or table | Skill ID or table containing all skill properties |
+| `idOrTable` | string or table | Skill ID or table containing all skill properties (required) |
 | `shortName` | string | Localization key for short name (required) |
 | `fullName` | string | Localization key for full name (required) |
 | `description` | string | Localization key for description (required) |
 | `bonuses` | table | Table of stat bonuses (optional, default: all 0s) |
-| `skillType` | string | Skill type: "default" or "inclusion" (optional, default: "default") |
-| `saveVal` | int | Save value 0-13 or -1 for auto (optional, default: -1) |
-| `reusability` | int | Reusability constant (optional, default: PER_PILOT) |
+| `skillType` | string | "default" or "inclusion". See [Key Concepts: Exclusions and Inclusions](https://github.com/Redacted-Rice/ITB-RedactedRiceExts/wiki/%5BCPLUS-plus-ex%5D-Home#exclusions-and-inclusions). (optional, default: "default") |
+| `saveVal` | int | Save value 0-13 or -1 for auto. See [Key Concpets: SaveVal](https://github.com/Redacted-Rice/ITB-RedactedRiceExts/wiki/%5BCPLUS-plus-ex%5D-Home#saveval) (optional, default: -1) |
+| `reusability` | int | See [Key Concepts: Reusability](https://github.com/Redacted-Rice/ITB-RedactedRiceExts/wiki/%5BCPLUS-plus-ex%5D-Home#level-up-skill-reusability) (optional, default: PER_PILOT) |
 | `weight` | float | Default probability weight (optional, default: 1.0) |
+
+**When to call**: Register skills in your mod's `init()` function, before `onModsFirstLoaded`.
 
 Registers a new level up skill. Can be called with either individual parameters or a single table. If using a single table, the same parameters are allowed, expected, and optional just as a table instead of individual args.
 
@@ -36,21 +38,6 @@ Registers a new level up skill. Can be called with either individual parameters 
 | `move` | int | Additional movement squares |
 | `grid` | int | Additional grid defense percentage |
 | `cores` | int | Additional reactor cores |
-
-**Reusability constants**:
-
-```lua
-cplus_plus_ex.REUSABLILITY.REUSABLE   -- 1: Can assign multiple times to same pilot
-cplus_plus_ex.REUSABLILITY.PER_PILOT  -- 2: Once per pilot (vanilla default)
-cplus_plus_ex.REUSABLILITY.PER_RUN    -- 3: Once per run across all pilots
-```
-
-**SaveVal notes**:
-- Use `-1` for automatic assignment (recommended)
-- Vanilla skills use 0-13
-- Other values are converted to 0 or 13 by vanilla save game behavio, whichever is closer
-
-**When to call**: Register skills in your mod's `init()` function, before `onModsFirstLoaded`.
 
 Example:
 
