@@ -1,4 +1,4 @@
-# [CPLUS+] Skill Selection
+# Skill Selection
 
 Functions for selecting skills for pilots.
 
