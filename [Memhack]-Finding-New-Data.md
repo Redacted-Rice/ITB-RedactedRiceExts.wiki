@@ -62,6 +62,6 @@ Close and open a new game. Find and start with your base object and open it in C
 
 Now you have your chain, its time to formalize it. Add or modify the memhack structs to follow your new chain and add function wrappers for your newly accessible object from you base object. Confirm its all still working and submit a PR!
 
-# Cheat Engine Searching
+# Memhack Memory Analyzer
 
 TODO
