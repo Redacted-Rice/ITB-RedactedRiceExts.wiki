@@ -61,7 +61,11 @@ A lot of this part comes down to intuition and brute forcing. How big do you exp
 
 Repeat scanning several times and keep doing so until you find a consistent chain from your basis. At this point we are nearly done!
 
-Continue onto the [Post steps](#post-steps)
+## Step 5: Quick and Dirty Testing
+
+Close and open a new game. Find and start with your base object and open it in Cheat Engine. Follow your pointer chain you found to the end and confirm the data looks right. Cross your fingers and change the data to make sure it all works. If it does, you got your stable chain! If not, retry from step 3. Keep trying - it can be easy to make a minor mistake that messes things up
+
+Continue onto the [Formalize the changes](#Formalize-the-changes)
 
 # Memhack Memory Analyzer
 
@@ -69,22 +73,23 @@ The memory analyzer implemented in memhack is specifically made to capture and c
 
 ## Step 1: 
 
-TODO
+Create a logger. Depending on what you are doing, you can do this via the console or in lua code
 
-..
+## Step 2:
 
-## Step n:
+Take snapshots of the memory. Again this can be via the console or in lua code
 
-Continue onto the [Post steps](#post-steps)
+## Step 3:
 
-# Post Steps
+Compare the snapshots and look for your data
 
+## Step 4:
+
+Quick test you changes
+
+Continue onto the [Formalize the changes](#Formalize-the-changes)
+
+# Formalize the changes
 Now we have what should be a stable pointer chain. Time to (hopefully) bring it to the finish line
-
-## Step 1: Quick and Dirty Testing
-
-Close and open a new game. Find and start with your base object and open it in Cheat Engine. Follow your pointer chain you found to the end and confirm the data looks right. Cross your fingers and change the data to make sure it all works. If it does, you got your stable chain! If not, retry from step 3. Keep trying - it can be easy to make a minor mistake that messes things up
-
-## Step 2: Formalize
 
 Now you have your chain, its time to formalize it. Add or modify the memhack structs to follow your new chain and add function wrappers for your newly accessible object from you base object. Confirm its all still working and submit a PR!
