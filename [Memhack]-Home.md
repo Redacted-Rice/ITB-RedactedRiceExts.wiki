@@ -54,4 +54,4 @@ This is some other useful stuff included in Memhack that is probably not particu
 
 ## Finding New Data
 
-Memhack is a tool and framework to expose data but first the data must be found and identified by a modder. See the [[finding new data | [[memhack] Finding New Data]] page for a basic overview of some useful tools and methods for searching for new data. See the [[Search Log | [memhack] Search Log]] for examples and notes on how the data currently in memhack was found
+Memhack is a tool and framework to expose data but first the data must be found and identified by a modder. See the [[finding new data | [memhack] Finding New Data]] page for a basic overview of some useful tools and methods for searching for new data. See the [[Search Log | [memhack] Search Log]] for examples and notes on how the data currently in memhack was found
