@@ -1,12 +1,21 @@
 # Finding New Data
 
-The process for finding new data is largely manual. At a high level, it involves finding memory while running the game and tracing it back to a known object. 
+The process for finding new data is largely manual. At a high level, it involves finding memory while running the game and tracing it back to a known object or analyzing the memory of a known object. There are two major approaches discussed here. Each are approaches I have found useful. There may be easier options I am unaware of.
+
+- [Cheat Engine Searching](#Cheat-Engine-Searching) - Great for searching for multiple layers of pointers and more stable data
+- [Memhack Memory Analyzer](#Memhack-Memory-Analyzer) - Great for seeing how object/data changes over time or between objects
+
+## Which to use?
+
+If you suspect the data is in Game, definitely use cheat engine. If its in a Game object such as Pawn, and you know what the data should look like then either approach may work. If its a highly dynamic object or you are not entirely sure what you are searching for in an object, memory analyzer is the best choice.
 
 ## Useful Tools
 
 - **Cheat Engine** for viewing, searching and tracing binary data while running the game
 - **Memhack Memory Analyzer** for more context aware comparison of data if you do not know the specific data you are looking for or trying to see what changes in memory when you do certain actions
 - **Ghirda** for decompiling the exe for heavy duty tracing through the code. Generally more a last resort or confirmation
+
+# Cheat Engine Searching
 
 ## Step 1: Consider Your Data
 
@@ -52,3 +61,7 @@ Close and open a new game. Find and start with your base object and open it in C
 ## Step 8: Formalize
 
 Now you have your chain, its time to formalize it. Add or modify the memhack structs to follow your new chain and add function wrappers for your newly accessible object from you base object. Confirm its all still working and submit a PR!
+
+# Cheat Engine Searching
+
+TODO
