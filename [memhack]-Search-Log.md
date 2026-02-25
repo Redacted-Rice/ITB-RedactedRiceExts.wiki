@@ -3,9 +3,7 @@
 - [Pawn Pilot](#Pilot)
 - [Pilot Data](#Pilot-Data)
 - [Game Reputation](#Reputation)
-- [Game Storage](#Storage)
-- [Game Pod Pilot](#Pod-Pilot)
-- [Game Perfect Island Reward Pilot](#Perfect-Island-Reward-Pilot)
+- [Game Storage, Pod Pilot & Perfect Island Reward Pilot](#storage-pod-pilot-and-perfect-island-reward-pilots)
 
 # Pawn 
 
@@ -36,8 +34,18 @@ Easily done via Cheat Engine. Modify the value with `money <val>` command in con
 
 ## Storage, Pod Pilot, and Perfect Island Reward Pilots
 
-These all follow a similar approach and are a bit trickier. I used cheat engine to search for and find the pilot data in the pod based on pilot ID/name and then checked the memory manually to make sure it matched the pod. Could also use a Memhack struct scanner to do this similar to time traveler (less manually intensive way).
-
+These all follow a similar approach and are a bit trickier. I used cheat engine to search for and find the pilot data in the pod based on pilot ID/name and then checked the memory manually to make sure it matched the expected/in game data. Could also use a Memhack struct scanner to do this similar to time traveler (less manually intensive way).
 Once I had the pilot, I did a pointer pointer trace it back to the exe/GameMap object
 
+### Storage
+
 For storage I had to do some additional reverse engineering via manual inspection and testing specifically for weapons to see how they behaved and to determine how vector worked. Again used googling to help identify/confirm the vector memory structure
+
+### Pods
+
+For pods, you can trigger them with `pod` command and it will always spawn with Kai
+
+### Perfect Island Rewards
+
+For Perfect Island rewards I choose missions that can easily be completed and used a combination of `win` and `kill` commands to quickly finish them
+
