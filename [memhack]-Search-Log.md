@@ -1,9 +1,14 @@
 # Search and Investigation Logs
 
+Successes
 - [Pawn Pilot](#Pilot)
 - [Pilot Data](#Pilot-Data)
 - [Game Reputation](#Reputation)
 - [Game Storage, Pod Pilot & Perfect Island Reward Pilot](#storage-pod-pilot-and-perfect-island-reward-pilots)
+
+Failures/More Work Needed
+- [Game Score](#Score)
+- [Console Commands](#Console-Commands)
 
 # Sucesses
 
