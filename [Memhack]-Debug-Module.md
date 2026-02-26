@@ -11,6 +11,7 @@ memhack provides debugging utilities for memory inspection and hex conversion. T
   - [hexToBytes](#hextobytes)
 - [Memory Inspection](#memory-inspection)
   - [logFromMemory](#logfrommemory)
+- [[Memory Analyzer | [memhack] Memory Analyzer]] (separate page)
 
 ## Hex Conversion
 
