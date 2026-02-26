@@ -57,6 +57,8 @@ It gets a bit trickier when you are tracing relative to an object (e.g. GameMap)
 
 A lot of this part comes down to intuition and brute forcing. How big do you expect the data to be? What offsets are reasonable? The GameMap object is quite large and the pawns are surprising large as well
 
+In the instance of Reputation where I wasn't sure, I first checked the memory address compared to GameMap's. It was within the expected size for GameMap meaning it was part of GameMap directly. Nice and easy. No pointer tracing needed.
+
 ## Step 4: Confirm Your Trace
 
 Repeat scanning several times and keep doing so until you find a consistent chain from your basis. At this point we are nearly done!
@@ -73,19 +75,34 @@ The memory analyzer implemented in memhack is specifically made to capture and c
 
 ## Step 1: 
 
-Create a logger. Depending on what you are doing, you can do this via the console or in lua code
+Create an Analyzer with a conservative guess for the structure size. Depending on what you are doing, you can do this via the console or in lua code. 
+
+`memhack.debug.MemoryAnalyzer.new("pilotScanner", 0xfff)`
+
+You can later retrieve it (for using with console) with
+
+`memhack.debug.MemoryAnalyzer.get("pilotScanner")`
 
 ## Step 2:
 
-Take snapshots of the memory. Again this can be via the console or in lua code
+Take snapshots of the memory. Again this can be via the console or in lua code.
+
+`memhack.debug.MemoryAnalyzer.get("pilotScanner"):capture()`
 
 ## Step 3:
 
-Compare the snapshots and look for your data
+Compare the snapshots and look for your data and log them 
+
+`memhack.debug.MemoryAnalyzer.get("pilotScanner"):getChangedEvery("xpChanges")`
+`memhack.debug.MemoryAnalyzer.get("pilotScanner"):log("xpChanges")`
+
+You can later retrieve it (for using with console) with
+
+`memhack.debug.MemoryAnalyzer.get("pilotScanner"):getResults("xpChanges")`
 
 ## Step 4:
 
-Quick test you changes
+Quick test you changes by hardcoding your found offsets or by running `memhack.dll.memory.writeInt(...)`
 
 Continue onto the [Formalize the changes](#Formalize-the-changes)
 
