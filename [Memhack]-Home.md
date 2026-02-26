@@ -14,6 +14,7 @@ The extension automatically tracks changes to some of these structures and fires
 - Change tracking for Pilots and Pilot Level Up Skills with automatic hook firing
 - Type-safe getters and setters for memory structures
 - Parent tracking to maintain object relationships
+- Memory Analyzer and Scanner for searching Game memory
 
 ## Memhack Functionality
 
@@ -49,6 +50,7 @@ With the [[Memhack Struct Manager | [Memhack] Struct Manager]], the following st
 This is some other useful stuff included in Memhack that is probably not particularly relevant for an every day modder
 
 - [[Debug Module | [memhack] debug module]] - for general debugging tools or useful functions
+- [[Memory Analyzer | [memhack] Memory Analyzer]] - (part of debug) for reverse engineering data via comparing states or objects
 - [[DLL Functions | [memhack] DLL Reference]] - details on the DLL (except scanner) for general use accessing and writing to memory
 - [[Memory Scanner | [memhack] Scanner]] - details on the scanner in the DLL to dynamically scan for data while the game is running
 
