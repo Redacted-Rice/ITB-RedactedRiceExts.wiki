@@ -77,7 +77,7 @@ The memory analyzer implemented in memhack is specifically made to capture and c
 
 Create an Analyzer with a conservative guess for the structure size. Depending on what you are doing, you can do this via the console or in lua code. 
 
-`memhack.debug.MemoryAnalyzer.new("pilotScanner", 0xfff)`
+`memhack.debug.MemoryAnalyzer.new("pilotScanner", 4096)`
 
 You can later retrieve it (for using with console) with
 
@@ -87,13 +87,14 @@ You can later retrieve it (for using with console) with
 
 Take snapshots of the memory. Again this can be via the console or in lua code.
 
-`memhack.debug.MemoryAnalyzer.get("pilotScanner"):capture()`
+`memhack.debug.MemoryAnalyzer.get("pilotScanner"):capture(Game:GetPawn(0):GetPilot():getAddress())`
 
 ## Step 3:
 
-Compare the snapshots and look for your data and log them 
+Compare the snapshots and look for your data, get the values, and log them 
 
-`memhack.debug.MemoryAnalyzer.get("pilotScanner"):getChangedEvery("xpChanges")`
+`memhack.debug.MemoryAnalyzer.get("pilotScanner"):getChangedEvery(nil, "xpChanges")`
+`memhack.debug.MemoryAnalyzer.get("pilotScanner"):addUniqueCapturesValues("xpChanges")`
 `memhack.debug.MemoryAnalyzer.get("pilotScanner"):log("xpChanges")`
 
 You can later retrieve it (for using with console) with
