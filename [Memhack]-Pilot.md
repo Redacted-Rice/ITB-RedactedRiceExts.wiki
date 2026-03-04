@@ -19,6 +19,8 @@ It has the standard [[memhack base struct| [memhack] base struct]] functions/fie
 | level | int | 0x5C | The current level of the pilot |
 | skill | [[ItBString &#124; [memhack] ItBString]] | 0x60 | The skill Id of the pilots unique skill. E.g. "Extra_XP" |
 | id | [[ItBString &#124; [memhack] ItBString]] | 0x78 | The ID of the pilot. E.g. "Pilot_Original" |
+| personality | [[ItBString &#124; [memhack] ItBString]] | 0x94 | Personality string of the pilot that determines what dialog is used E.g. "Original" |
+| sex | int (enum) | 0xC8 | Sex enum value of pilot. SEX_MALE (0), SEX_FEMALE(1), SEX_AI(2), SEX_VEK (3) |
 | lvlUpSkills | [[PilotLvlUpSkillsArray &#124; [memhack] PilotLvlUpSkillsArray ]] | 0xCC | Selected level up skills of the pilot |
 | prevTimelines | int | 0x27C | How many timelines they have been in |
 
@@ -42,6 +44,9 @@ These are functions that draw from the data in the struct or set the data in the
 - [getId](#getId)
 - [getIdStr](#getIdStr)
 - [setId](#setId)
+- [getPersonality](#getPersonality)
+- [getPersonalityStr](#getPersonalityStr)
+- [getSex](#getSex)
 - [getLvlUpSkill](#getLvlUpSkill)
 - [getLvlUpSkills](#getLvlUpSkills)
 - [getLvlUpSkillsPtr](#getLvlUpSkillsPtr)
@@ -299,6 +304,49 @@ Example:
 
 ```lua
 pilot:setId("Pilot_Custom")
+```
+
+## getPersonality
+
+- `ItBString` `Pilot:getPersonality()`
+
+Returns the pilot's Personality as an ItBString struct.
+
+Example:
+
+```lua
+local personality = pilot:getPersonality()
+LOG("Pilot Personality: " .. personality)  -- Uses __tostring
+```
+
+## getPersonalityStr
+
+- `string` `Pilot:getPersonalityStr()`
+
+Convenience wrapper that returns the pilot's personality as a string directly.
+
+Example:
+
+```lua
+local personalityStr = pilot:getPersonalityStr()
+LOG("Pilot Personality: " .. personalityStr)
+```
+
+## getSex
+
+- `int (enum)` `Pilot:getSex()`
+
+Returns the pilot's sex enum value. Valid values: SEX_MALE (0), SEX_FEMALE(1), SEX_AI(2), SEX_VEK (3) 
+
+This seems to only be used on start up for assigning names for "generic" pilots. Maybe is used in some dialogs as well?
+
+Note: This is not saved and is re-generated on load. A generic pilot may change sexes if you relaunch the game.
+
+Example:
+
+```lua
+local level = pilot:getLevel()
+LOG("Pilot level: " .. level)
 ```
 
 ## getLvlUpSkill
