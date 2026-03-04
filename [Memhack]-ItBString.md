@@ -76,7 +76,7 @@ LOG("Pilot name: " .. nameStr)
 | Argument name | Type | Description |
 | --- | --- | --- |
 | `value` | string or ItBString | The string value to set |
-| `skipUndictionary` | boolean | If true, will NOT deference dictionary key to a string but will store the dictionary key. Defaults to false/nil |
+| `skipUndictionary` | boolean | If true, will NOT deference dictionary key to a string but will store the dictionary key. Defaults to false/nil and automatically handles dictionary keys or strings |
 
 Sets the string value, automatically choosing LOCAL or REMOTE storage based on length. Accepts either a string or another ItBString struct.
 
