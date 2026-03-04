@@ -10,6 +10,11 @@ ItBString is a union type that can store strings in two ways:
 - **LOCAL** - Short strings (up to 15 characters) stored directly in the struct
 - **REMOTE** - Longer strings stored as a pointer to heap-allocated memory
 
+Strings typically use a dictionary key that is looked up to support localization. This works for ItBString most of the time but in some menus
+it seems to not use any modded added values to the dictionary. A notable one is the post mission, level up skill description UI. As such ItBString
+will, by default, auto dereference any dictionary values when the ItBString string value is set. This can be disabled globally via the AutoUndictionary
+field in ItBString
+
 ## Table of Contents
 
 ### Data
@@ -30,10 +35,12 @@ These are functions that draw from the data in the struct or set the data in the
 - [getStrLen](getStrLen)
 - [getUnionType](#getUnionType)
 
-## Constants
+## Constants and Globals
 
 - [LOCAL](#LOCAL)
 - [REMOTE](#REMOTE)
+
+- [AutoUndictionary](#AutoUndictionary)
 
 ## Static Utility Functions
 
@@ -64,11 +71,12 @@ LOG("Pilot name: " .. nameStr)
 
 ## set
 
-- `void` `ItBString:set(value)`
+- `void` `ItBString:set(value, skipUndictionary)`
 
 | Argument name | Type | Description |
 | --- | --- | --- |
 | `value` | string or ItBString | The string value to set |
+| `skipUndictionary` | boolean | If true, will NOT deference dictionary key to a string but will store the dictionary key. Defaults to false/nil |
 
 Sets the string value, automatically choosing LOCAL or REMOTE storage based on length. Accepts either a string or another ItBString struct.
 
@@ -122,6 +130,14 @@ Constant representing local (inline) string storage for strings up to 15 charact
 - `int` = 0x1F (31)
 
 Constant representing remote (pointer-based) string storage for strings longer than 15 characters.
+
+## AutoUndictionary
+
+- `boolean` = true
+
+Global used to control the default auto undictionary behavior for setting string values of all ItBStrings. If set to false, it will NOT deference the strings (i.e. store the dictionary keys). Defaults to true.
+
+Changing this will have no effect on existing strings
 
 ## makeItBStringGetterName
 
