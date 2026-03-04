@@ -8,21 +8,23 @@ Time traveler detect works by saving the essential data for all pilots to the mo
 
 ## Table of Contents
 
-- [getTimeTraveler](#getTimeTraveler)
+- [getPotentialTimeTravelers](#getPotentialTimeTravelers)
 
-## getTimeTraveler
+## getPotentialTimeTravelers
 
-- `Pilot or nil` `cplus_plus_ex:getTimeTraveler()`
+- `array like table of Pilots` `cplus_plus_ex:getPotentialTimeTravelers()`
 
-Returns the time traveler pilot struct if found, nil otherwise. The time traveler is detected automatically when entering the hangar.
+Returns the potential time traveler pilot structs. May be empty or rarely more than one. This is due to how memory usage works where we can, and have seen, where a quick relaunch can result in finding old pilots.
+
+Potential time travelers are detected automatically when entering the hangar.
 
 Example:
 
 ```lua
-local pilot = cplus_plus_ex:getTimeTraveler()
-if pilot then
-    LOG("Time traveler: " .. pilot:getNameStr())
+local pilots = cplus_plus_ex:getPotentialTimeTravelers()
+if #pilots > 0 then
+    LOG("(First) Time traveler: " .. pilots[1]:getNameStr())
 else
-    LOG("No time traveler from last run")
+    LOG("No time traveler(s) from last run")
 end
 ```
