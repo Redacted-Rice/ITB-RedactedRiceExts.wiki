@@ -5,7 +5,7 @@ Successes
 - [Pilot Data](#Pilot-Data)
 - [Game Reputation](#Reputation)
 - [Game Storage, Pod Pilot & Perfect Island Reward Pilot](#storage-pod-pilot-and-perfect-island-reward-pilots)
-- [Pod Landing Location](#Pod Landing Location)
+- [Pod Landing Location](#Pod-Landing-Location)
 
 Failures/More Work Needed
 - [Game Score](#Score)
