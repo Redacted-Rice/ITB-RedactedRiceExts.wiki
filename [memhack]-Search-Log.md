@@ -5,12 +5,14 @@ Successes
 - [Pilot Data](#Pilot-Data)
 - [Game Reputation](#Reputation)
 - [Game Storage, Pod Pilot & Perfect Island Reward Pilot](#storage-pod-pilot-and-perfect-island-reward-pilots)
+- [Pod Landing Location](#Pod Landing Location)
 
 Failures/More Work Needed
 - [Game Score](#Score)
 - [Console Commands](#Console-Commands)
+- [Pod Spawn Trigger](#Pod-Spawn-Trigger)
 
-# Sucesses
+# Successes
 
 ## Pawn 
 
@@ -56,6 +58,14 @@ For pods, you can trigger them with `pod` command and it will always spawn with 
 
 For Perfect Island rewards I choose missions that can easily be completed and used a combination of `win` and `kill` commands to quickly finish them
 
+## Pod Landing Location
+
+After deployment the pod will spawn. Before it hits the ground close the game and the pod location will be stored in save data in "pod" for the given mission. Reload the game and you will be in the deploy phase again. Capture the Board data and look for the x and y coordinates. Repeat multiple times if needed until you find the stable offset.
+
+Note that this uses a point userdata which, based on manual investigation, seems to just be an x then y int. This means the x & y offsets in the search above will be adjacent offsets.
+
+Notes: This is only the location IF the pod drops. It's still filled regardless of if a pod drops or not. I have not found a trigger for if a pod spawns.
+
 # Failures or Need More Work
 
 ## Game
@@ -69,3 +79,12 @@ I did a very long depth 7, breadth 50 pointer scan but did not get any results f
 ## Console Commands
 
 I did extensive cheat engine searching and reverse analysis with Ghirda to try and track down how we can trigger console commands via lua without success. I have been able to track the string but any changes to it are too late. Part of the complication is that it seems to be handled mainly in the main thread so its hard to trigger and break early enough
+
+## Pod Spawn Trigger
+
+Did significant searching and could not find a trigger. Tried doing a full run of captures for Game, Board and the appropriate Region_Data.island_x_x. Analyzed for a number of patterns without any obvious hits:
+
+* 0s for no spawn, any other value for spawn
+* Consistent numbers for no spawn other than 0
+* Additional spawn coordinates that could indicate spawning
+* "Countdown" pattern of pods left to spawn for the island. I.e. 1 until first pod then 0, on second island back to 1 until pod, third island 2 until first pawn then 1 and so on
