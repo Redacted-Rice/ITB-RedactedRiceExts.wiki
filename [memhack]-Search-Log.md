@@ -88,3 +88,9 @@ Did significant searching and could not find a trigger. Tried doing a full run o
 * Consistent numbers for no spawn other than 0
 * Additional spawn coordinates that could indicate spawning
 * "Countdown" pattern of pods left to spawn for the island. I.e. 1 until first pod then 0, on second island back to 1 until pod, third island 2 until first pawn then 1 and so on
+
+Some things I have found out:
+
+* Pod is not determined until at soonest deployment phase. If you save the game, make a copy, enter a mission and it spawns a pod then you close, restore the save and re-enter the same mission, it won't always spawn a pod
+* If you close the game during deployment, you are kicked back to island. Pod/game data not updated at that point at least
+* If you start a mission, wait for pod to start but close before it lands and reload the game, you will be back in the deployment phase and the save data will have a "pod" field if it's spawning a pod with the location. This indicates to me that it's determined as part of deployment phase
