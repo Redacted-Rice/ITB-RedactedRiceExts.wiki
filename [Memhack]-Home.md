@@ -20,6 +20,7 @@ The extension automatically tracks changes to some of these structures and fires
 
 ### Added Functions (to Game objects)
 
+- [[Board|[memhack] Board Functions]]
 - [[Game|[memhack] game functions]]
 - [[Pawn|[memhack] pawn functions]]
 
@@ -36,6 +37,7 @@ With the [[Memhack Struct Manager | [Memhack] Struct Manager]], the following st
 - [[PilotLvlUpSkillsArray|[memhack] PilotLvlUpSkillsArray]]
 - [[PilotLvlUpSkill|[memhack] PilotLvlUpSkill]]
 
+- [[Board|[memhack] Board]]
 - [[GameMap|[memhack] GameMap]]
 - [[ResearchControl|[memhack] ResearchControl]]
 - [[VictoryScreen|[memhack] VictoryScreen]]
@@ -44,6 +46,7 @@ With the [[Memhack Struct Manager | [Memhack] Struct Manager]], the following st
 - [[StorageObject|[memhack] StorageObject]]
 
 - [[ItBString|[memhack] ItBString]]
+- [[Point|[memhack] Point]]
 - [[Vector|[memhack] Vector]]
 
 ### Other Useful Stuff
