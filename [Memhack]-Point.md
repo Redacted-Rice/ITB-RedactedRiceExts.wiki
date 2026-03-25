@@ -17,10 +17,27 @@ It has the standard [[memhack base struct | [memhack] base struct]] functions/fi
 
 These are functions that draw from the data in the struct or set the data in the struct
 
+- [set](#set)
 - [getX](#getX)
 - [setX](#setX)
 - [getY](#getY)
 - [setY](#setY)
+
+- `void` `Point:set(values)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `values` | table or memhack point or native point| Table of field names to values, another Point struct, or a native Point object |
+
+Sets the x & y together to the passed values
+
+Example:
+
+```lua
+p:set({x = -1, y = -1})
+p2:set(Point(3,5))
+p3:set(p)
+```
 
 ## getX
 
