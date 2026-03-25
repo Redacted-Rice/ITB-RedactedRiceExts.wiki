@@ -6,19 +6,40 @@ Make sure you are familiar with the [Key Concepts: Skill States](https://github.
 
 ## Table of Contents
 
+- [getSkillsEnabled](#getSkillsEnabled)
 - [isSkillEnabled](#isSkillEnabled)
-- [isSkillInRun](#isSkillEnabled)
-- [isSkillActive](#isSkillEnabled)
-- [isSkillOnPawn](#isSkillEnabled)
-- [isSkillOnPilot](#isSkillEnabled)
-- [isSkillOnPilots](#isSkillEnabled)
-- [getPilotsWithSkill](#isSkillEnabled)
-- [getMechsWithSkill](#isSkillEnabled)
-- [getSkillsEnabled](#isSkillEnabled)
-- [getSkillsInRun](#isSkillEnabled)
-- [getSkillsActive](#isSkillEnabled)
-- [hasPilotEarnedSkillIndex](#isSkillEnabled)
-- [getPilotEarnedSkillIndexes](#isSkillEnabled)
+- [getSkillsInRun](#getSkillsInRun)
+- [getSkillObjsInRun](#getSkillObjsInRun)
+- [isSkillInRun](#isSkillInRun)
+- [getSkillsActive](#getSkillsActive)
+- [getSkillObjsActive](#getSkillObjsActive)
+- [isSkillActive](#isSkillActive)
+- [getMechsWithSkill](#getMechsWithSkill)
+- [isSkillOnPawn](#isSkillOnPawn)
+- [getPilotsWithSkill](#getPilotsWithSkill)
+- [getPilotEarnedSkillIndexes](#getPilotEarnedSkillIndexes)
+- [getPilotSkillIndices](#getPilotSkillIndices)
+- [hasPilotEarnedSkillIndex](#hasPilotEarnedSkillIndex)
+- [isSkillOnPilot](#isSkillOnPilot)
+- [isSkillOnPilots](#isSkillOnPilots)
+
+
+## getSkillsEnabled
+
+- `table` `cplus_plus_ex:getSkillsEnabled()`
+
+Returns a set like table of all enabled skills.
+
+**Returns**: `{skillId = true, ...}`
+
+Example:
+
+```lua
+local enabledSkills = cplus_plus_ex:getSkillsEnabled()
+for skillId in pairs(enabledSkills) do
+    LOG("Enabled: " .. skillId)
+end
+```
 
 ## isSkillEnabled
 
@@ -35,6 +56,44 @@ Example:
 ```lua
 if cplus_plus_ex:isSkillEnabled("Health") then
     LOG("Health skill is available")
+end
+```
+
+## getSkillsInRun
+
+- `table` `cplus_plus_ex:getSkillsInRun()`
+
+Returns a table mapping skill IDs to pilot data for all skills in the current run.
+
+**Returns**: `{skillId = [{pilot, skillIndices}, ...], ...}`
+
+Example:
+
+```lua
+local inRunSkills = cplus_plus_ex:getSkillsInRun()
+for skillId, pilotDataArray in pairs(inRunSkills) do
+    LOG("Skill " .. skillId .. " is on " .. #pilotDataArray .. " pilot(s)")
+    for _, data in ipairs(pilotDataArray) do
+        LOG("  " .. data.pilot:getNameStr())
+    end
+end
+```
+
+## getSkillObjsInRun
+
+- `bool` `cplus_plus_ex:getSkillObjsInRun(skillId)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `skillId` | string | Skill ID to check |
+
+Returns an array of all Memhack PilotLvlUpSkill objects that are currently earned in the run
+
+Example:
+
+```lua
+for _, skill in ipairs(cplus_plus_ex:getSkillObjsInRun("Reactor")) do
+    LOG("Skill in Run: "..tostring(skill))
 end
 ```
 
@@ -56,6 +115,44 @@ if cplus_plus_ex:isSkillInRun("Reactor") then
 end
 ```
 
+## getSkillsActive
+
+- `table` `cplus_plus_ex:getSkillsActive()`
+
+Returns a table mapping skill IDs to mech data for all currently active skills.
+
+**Returns**: `{skillId = [{pawnId, pilot, skillIndices}, ...], ...}`
+
+Example:
+
+```lua
+local activeSkills = cplus_plus_ex:getSkillsActive()
+for skillId, mechDataArray in pairs(activeSkills) do
+    LOG("Active skill: " .. skillId)
+    for _, data in ipairs(mechDataArray) do
+        LOG("  Mech " .. data.pawnId .. ": " .. data.pilot:getNameStr())
+    end
+end
+```
+
+## getSkillObjsActive
+
+- `bool` `cplus_plus_ex:getSkillObjsActive(skillId)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `skillId` | string | Skill ID to check |
+
+Returns an array of all Memhack PilotLvlUpSkill objects that are currently earned on the pilots in the mechs
+
+Example:
+
+```lua
+for _, skill in ipairs(cplus_plus_ex:getSkillObjsActive("Reactor")) do
+    LOG("Skill Active: "..tostring(skill))
+end
+```
+
 ## isSkillActive
 
 - `bool` `cplus_plus_ex:isSkillActive(skillId)`
@@ -71,6 +168,31 @@ Example:
 ```lua
 if cplus_plus_ex:isSkillActive("Grid") then
     LOG("Grid skill is currently active on a mech")
+end
+```
+
+## getMechsWithSkill
+
+- `table` `cplus_plus_ex:getMechsWithSkill(skillId, checkEarned)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `skillId` | string | Skill ID to search for |
+| `checkEarned` | bool | If true, only includes earned skills (Default: true) |
+
+Returns an array of mechs (squad pawns 0-2) whose pilots have the specified skill.
+
+**Returns**: Array of `{pawnId, pilot, skillIndices}` where:
+- `pawnId` - Pawn ID (0-2)
+- `pilot` - memhack Pilot struct
+- `skillIndices` - Array of skill slot numbers
+
+Example:
+
+```lua
+local mechsWithMove = cplus_plus_ex:getMechsWithSkill("Move")
+for _, data in ipairs(mechsWithMove) do
+    LOG("Mech " .. data.pawnId .. ": " .. data.pilot:getNameStr() .. " has Move")
 end
 ```
 
@@ -97,6 +219,96 @@ end
 -- Check if they have it at all, regardless of level
 if cplus_plus_ex:isSkillOnPawn("Move", pawn, false) then
     LOG("Pilot has Move (may not be earned yet)")
+end
+```
+
+## getPilotsWithSkill
+
+- `table` `cplus_plus_ex:getPilotsWithSkill(skillId, pilots, checkEarned)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `skillId` | string | Skill ID to search for |
+| `pilots` | table | Array of memhack Pilot structs (Default: nil - all pilots) |
+| `checkEarned` | bool | If true, only includes earned skills (Default: true) |
+
+Returns an array of pilots that have the specified skill.
+
+**Returns**: Array of `{pilot, skillIndices}` where:
+- `pilot` - memhack Pilot struct
+- `skillIndices` - Array of skill slot numbers: `{1}`, `{2}`, or `{1, 2}` if pilot has the skill in both slots
+
+Example:
+
+```lua
+local pilotsWithHealth = cplus_plus_ex:getPilotsWithSkill("Health")
+for _, data in ipairs(pilotsWithHealth) do
+    local slots = table.concat(data.skillIndices, ", ")
+    LOG(data.pilot:getNameStr() .. " has Health in slot(s): " .. slots)
+end
+
+-- Check only squad pilots
+local squadPilots = Game:GetSquadPilots()
+local pilotsWithMove = cplus_plus_ex:getPilotsWithSkill("Move", squadPilots)
+```
+
+## getPilotEarnedSkillIndexes
+
+- `table` `cplus_plus_ex:getPilotEarnedSkillIndexes(pilot)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `pilot` | Pilot | memhack Pilot struct to get earned skill indexes of|
+
+Returns an array like table of the skill indexes earned by the pilot
+
+Example:
+
+```lua
+local pilot = Board:GetPawn(0):GetPilot()
+for _, idx in ipairs(cplus_plus_ex:getPilotEarnedSkillIndexes(pilot)) do
+    LOG(pilot:getNameStr() .. " has earned skill ".. pilot:getLvlUpSkill(idx).. " at index " .. idx)
+end
+```
+
+## getPilotSkillIndices
+
+- `table` `cplus_plus_ex:getPilotSkillIndices(skillId, pilot, checkEarned)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `skillId` | String | SkillId of the skill to get indexes of|
+| `pilot` | Pilot | memhack Pilot struct to get earned skill indexes of|
+| `checkEarned` | bool | If true, only returns indexes pilot has earned (Default: true) |
+
+Returns an array like table of the indexes of the specified skill for the passed pilot or empty if
+the pilot does not have the skill (or has not earned it if checkEarned is true)
+
+Example:
+
+```lua
+local pilot = Board:GetPawn(0):GetPilot()
+local indexes = table.concat(cplus_plus_ex:getPilotSkillIndices("Reactor", pilot), ", "))
+LOG(pilot:getNameStr() .. " has earned reactor skill at indexes ".. indexes)
+```
+
+## hasPilotEarnedSkillIndex
+
+- `table` `cplus_plus_ex:hasPilotEarnedSkillIndex(pilot, skillIndex)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `pilot` | Pilot | memhack Pilot struct to get earned skill indexes of|
+| `skillIndex` | int | skill index to check if earned |
+
+Returns true if the pilot has earned the skill at the passed index or false otherwise
+
+Example:
+
+```lua
+local pilot = Board:GetPawn(0):GetPilot()
+if cplus_plus_ex:hasPilotEarnedSkillIndex(pilot, 2) then
+    LOG(pilot:getNameStr() .. " has earned skill ".. pilot:getLvlUpSkill(idx).. " at index 2")
 end
 ```
 
@@ -147,117 +359,5 @@ end
 local squadPilots = Game:GetSquadPilots()
 if cplus_plus_ex:isSkillOnPilots("Move", squadPilots) then
     LOG("At least one squad pilot has Move")
-end
-```
-
-## getPilotsWithSkill
-
-- `table` `cplus_plus_ex:getPilotsWithSkill(skillId, pilots, checkEarned)`
-
-| Argument name | Type | Description |
-| --- | --- | --- |
-| `skillId` | string | Skill ID to search for |
-| `pilots` | table | Array of memhack Pilot structs (Default: nil - all pilots) |
-| `checkEarned` | bool | If true, only includes earned skills (Default: true) |
-
-Returns an array of pilots that have the specified skill.
-
-**Returns**: Array of `{pilot, skillIndices}` where:
-- `pilot` - memhack Pilot struct
-- `skillIndices` - Array of skill slot numbers: `{1}`, `{2}`, or `{1, 2}` if pilot has the skill in both slots
-
-Example:
-
-```lua
-local pilotsWithHealth = cplus_plus_ex:getPilotsWithSkill("Health")
-for _, data in ipairs(pilotsWithHealth) do
-    local slots = table.concat(data.skillIndices, ", ")
-    LOG(data.pilot:getNameStr() .. " has Health in slot(s): " .. slots)
-end
-
--- Check only squad pilots
-local squadPilots = Game:GetSquadPilots()
-local pilotsWithMove = cplus_plus_ex:getPilotsWithSkill("Move", squadPilots)
-```
-
-## getMechsWithSkill
-
-- `table` `cplus_plus_ex:getMechsWithSkill(skillId, checkEarned)`
-
-| Argument name | Type | Description |
-| --- | --- | --- |
-| `skillId` | string | Skill ID to search for |
-| `checkEarned` | bool | If true, only includes earned skills (Default: true) |
-
-Returns an array of mechs (squad pawns 0-2) whose pilots have the specified skill.
-
-**Returns**: Array of `{pawnId, pilot, skillIndices}` where:
-- `pawnId` - Pawn ID (0-2)
-- `pilot` - memhack Pilot struct
-- `skillIndices` - Array of skill slot numbers
-
-Example:
-
-```lua
-local mechsWithMove = cplus_plus_ex:getMechsWithSkill("Move")
-for _, data in ipairs(mechsWithMove) do
-    LOG("Mech " .. data.pawnId .. ": " .. data.pilot:getNameStr() .. " has Move")
-end
-```
-
-## getSkillsEnabled
-
-- `table` `cplus_plus_ex:getSkillsEnabled()`
-
-Returns a set like table of all enabled skills.
-
-**Returns**: `{skillId = true, ...}`
-
-Example:
-
-```lua
-local enabledSkills = cplus_plus_ex:getSkillsEnabled()
-for skillId in pairs(enabledSkills) do
-    LOG("Enabled: " .. skillId)
-end
-```
-
-## getSkillsInRun
-
-- `table` `cplus_plus_ex:getSkillsInRun()`
-
-Returns a table mapping skill IDs to pilot data for all skills in the current run.
-
-**Returns**: `{skillId = [{pilot, skillIndices}, ...], ...}`
-
-Example:
-
-```lua
-local inRunSkills = cplus_plus_ex:getSkillsInRun()
-for skillId, pilotDataArray in pairs(inRunSkills) do
-    LOG("Skill " .. skillId .. " is on " .. #pilotDataArray .. " pilot(s)")
-    for _, data in ipairs(pilotDataArray) do
-        LOG("  " .. data.pilot:getNameStr())
-    end
-end
-```
-
-## getSkillsActive
-
-- `table` `cplus_plus_ex:getSkillsActive()`
-
-Returns a table mapping skill IDs to mech data for all currently active skills.
-
-**Returns**: `{skillId = [{pawnId, pilot, skillIndices}, ...], ...}`
-
-Example:
-
-```lua
-local activeSkills = cplus_plus_ex:getSkillsActive()
-for skillId, mechDataArray in pairs(activeSkills) do
-    LOG("Active skill: " .. skillId)
-    for _, data in ipairs(mechDataArray) do
-        LOG("  Mech " .. data.pawnId .. ": " .. data.pilot:getNameStr())
-    end
 end
 ```
