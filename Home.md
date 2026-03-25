@@ -2,7 +2,7 @@
 Welcome to the Redacted Rice Extensions Wiki!
 Its a work in progress but it should be mostly up to date with the code in the repo. The code should always be treated as the source of truth
 
-Any issues or concerns? Join the Redacted Rice Discord and @Das Keifer
+Any issues or concerns? Join the [Redacted Rice Discord](https://discord.gg/CNjTVrpN4v) and @Das Keifer
 
 # Memhack
 
