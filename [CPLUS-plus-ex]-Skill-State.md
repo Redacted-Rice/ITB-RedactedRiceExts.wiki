@@ -81,7 +81,7 @@ end
 
 ## getSkillObjsInRun
 
-- `bool` `cplus_plus_ex:getSkillObjsInRun(skillId)`
+- `table` `cplus_plus_ex:getSkillObjsInRun(skillId)`
 
 | Argument name | Type | Description |
 | --- | --- | --- |
@@ -137,7 +137,7 @@ end
 
 ## getSkillObjsActive
 
-- `bool` `cplus_plus_ex:getSkillObjsActive(skillId)`
+- `table` `cplus_plus_ex:getSkillObjsActive(skillId)`
 
 | Argument name | Type | Description |
 | --- | --- | --- |
@@ -294,7 +294,7 @@ LOG(pilot:getNameStr() .. " has earned reactor skill at indexes ".. indexes)
 
 ## hasPilotEarnedSkillIndex
 
-- `table` `cplus_plus_ex:hasPilotEarnedSkillIndex(pilot, skillIndex)`
+- `bool` `cplus_plus_ex:hasPilotEarnedSkillIndex(pilot, skillIndex)`
 
 | Argument name | Type | Description |
 | --- | --- | --- |
