@@ -62,6 +62,6 @@ end
 ## Next Steps
 
 See the individual base class pages for detailed API documentation and examples:
-- [[SkillTrait Base Class]]
-- [[SkillActive Base Class]]
-- [[SkillEffectModifier Base Class]]
+- [[SkillTrait Base Class | [CPLUS plus ex] SkillTrait Base Class]]
+- [[SkillActive Base Class | [CPLUS plus ex] SkillActive Base Class]]
+- [[SkillEffectModifier Base Class | [CPLUS plus ex] SkillEffectModifier Base Class]] 
