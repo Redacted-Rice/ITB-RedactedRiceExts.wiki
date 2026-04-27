@@ -7,11 +7,15 @@ Functions for configuring registered skills
 - [setSkillConfig](#setSkillConfig)
 - [enableSkill](#enableSkill)
 - [disableSkill](#disableSkill)
-- [resetToDefaults](#resetToDefaultsillConfig)
-- [getAllowedReusability](#getAllowedReusabilityonfig)
+- [enableGroup](#enableGroup)
+- [disableGroup](#disableGroup)
 - [getEnabledSkillsSet](#getEnabledSkillsSet)
+- [getAllowedReusability](#getAllowedReusabilityonfig)
+- [getGroup](#getGroup)
+- [listGroup](#listGroup)
 - [saveConfiguration](#saveConfiguration)
 - [loadConfiguration](#loadConfiguration)
+- [resetToDefaults](#resetToDefaultsillConfig)
 
 ---
 
@@ -80,18 +84,51 @@ Example:
 cplus_plus_ex:disableSkill("Grid")
 ```
 
-## resetToDefaults
+## enableGroup
 
-- `void` `cplus_plus_ex:resetToDefaults()`
+- `void` `cplus_plus_ex:enableGroup(groupName)`
 
-Generally not expected to be used by mods.
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `groupName` | string | The group to enable |
 
-Resets all skill configurations to registered defaults - i.e. the values they were registered with.
+Enables a group, making it active - i.e. applying constraints
 
 Example:
 
 ```lua
-cplus_plus_ex:resetToDefaults()
+cplus_plus_ex:enableGroup("Add Move")
+```
+
+## disableGroup
+
+- `void` `cplus_plus_ex:disableGroup(groupName)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `groupName` | string | The group to enable |
+
+Disables a group - i.e. will not apply constraints
+
+Example:
+
+```lua
+cplus_plus_ex:disableGroup("Add HP")
+```
+
+## getEnabledSkillsSet
+
+- `table` `cplus_plus_ex:getEnabledSkillsSet()`
+
+Returns a map like table of enabled skill IDs (skillId -> true). This is useful for quickly checking if a skill is enabled.
+
+Example:
+
+```lua
+local enabledSet = cplus_plus_ex:getEnabledSkillsSet()
+if enabledSet["Health"] then
+    LOG("Health skill is enabled")
+end
 ```
 
 ## getAllowedReusability
@@ -113,18 +150,44 @@ if allowed[cplus_plus_ex.REUSABLILITY.REUSABLE] then
 end
 ```
 
-## getEnabledSkillsSet
+## getGroup
 
-- `table` `cplus_plus_ex:getEnabledSkillsSet()`
+- `table` `cplus_plus_ex:getGroup(groupName)`
 
-Returns a map like table of enabled skill IDs (skillId -> true). This is useful for quickly checking if a skill is enabled.
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `groupName` | string | The group name |
+
+Returns the group information if it exists or nil if it does not exist.
+
+Current configs table
+| Field | Type | Description |
+| --- | --- | --- |
+| `name` | string | The group name |
+| `skillIds` | table | skills in the group |
+| `enabled` | boolean | If the group is enabled or not |
 
 Example:
 
 ```lua
-local enabledSet = cplus_plus_ex:getEnabledSkillsSet()
-if enabledSet["Health"] then
-    LOG("Health skill is enabled")
+local add_hp = cplus_plus_ex:getGroup("Add HP")
+if add_hp then
+    LOG("Group Add HP was created")
+end
+```
+
+## listGroups
+
+- `table` `cplus_plus_ex:listGroups()`
+
+Returns an array like table of the currently defined groups
+
+Example:
+
+```lua
+local groups = cplus_plus_ex:listGroups()
+if groups then
+    LOG("Found " .. #groups .. " groups") 
 end
 ```
 
@@ -157,4 +220,18 @@ Example:
 ```lua
 -- Manually reload configuration
 cplus_plus_ex:loadConfiguration()
+```
+
+## resetToDefaults
+
+- `void` `cplus_plus_ex:resetToDefaults()`
+
+Generally not expected to be used by mods.
+
+Resets all skill configurations to registered defaults - i.e. the values they were registered with.
+
+Example:
+
+```lua
+cplus_plus_ex:resetToDefaults()
 ```
