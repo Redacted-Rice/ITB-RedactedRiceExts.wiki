@@ -8,6 +8,7 @@ API for registering custom level up skills with CPLUS+ Ex.
 - [registerPilotSkillExclusions](#registerPilotSkillExclusions)
 - [registerPilotSkillInclusions](#registerPilotSkillInclusionsrSkill)
 - [registerSkillExclusion](#registerSkillExclusion)
+- [registerSkillToGroup](#registerSkillToGroup)
 
 ## registerSkill
 
@@ -135,4 +136,23 @@ cplus_plus_ex:registerSkillExclusion("MovePlus", "Move")
 
 -- Prevent thematically conflicting skills
 cplus_plus_ex:registerSkillExclusion("Aggressive", "Defensive")
+```
+
+## registerSkillToGroup
+
+- `void` `cplus_plus_ex:registerSkillToGroup(skillId, groupName)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `skillId` | string | Skill ID |
+| `groupName` | string | Name of group to add to |
+
+Register a skill as part of a group
+
+Example:
+
+```lua
+-- Prevent redundant bonuses
+cplus_plus_ex:registerSkillToGroup("HealthPlus", "Add HP")
+cplus_plus_ex:registerSkillToGroup("Health", "Add HP")
 ```
