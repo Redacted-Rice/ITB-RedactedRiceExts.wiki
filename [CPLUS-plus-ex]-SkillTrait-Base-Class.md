@@ -58,7 +58,7 @@ end
 
 ## Skill Definition Properties
 
-Registering with `SkillTrait:new{}`, you can include any of standard properties as supported by [[Skill Registration]]. See that page for full details on supported properties.
+Registering with `SkillTrait:new{}`, you can include any of standard properties as supported by [[Skill Registration | [CPLUS plus ex] Skill Registration]]. See that page for full details on supported properties.
 
 ## When Skills Activate/Deactivate
 
