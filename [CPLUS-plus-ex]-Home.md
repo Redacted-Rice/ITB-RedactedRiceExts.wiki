@@ -34,6 +34,8 @@ CPLUS+ Ex also features a "Modify Pilot Abilities" option in Mod Content which d
 
 ### API
 
+- [[Skill Base Classes | [CPLUS plus ex] Base Classes]] - Several base classes to make adding skills easier
+
 - [[Skill Registration | [CPLUS plus ex] Skill Registration]] - Register custom skills and inclusions/exclusions
 - [[Skill Configuration | [CPLUS plus ex] Skill Configuration]] - Configure skill behavior and defaults
 - [[Skill State | [CPLUS plus ex] Skill State]] - Check skill status in game
@@ -86,6 +88,14 @@ A new concept that allows for skills that are NOT allowed by default. These are 
 Pilot level up skills can be registered as type "inclusion" in which case they are excluded by default and are ONLY available based on the defined inclusions. This could be skills that are more specific to subset of pilots or that would be too powerful on most pilots.
 
 Currently only Pilot to Skill inclusions are supported.
+
+### Groups
+
+Skills can be organized into exclusion groups to prevent incompatible or highly similar skills from appearing together to prevent conflicts or to provide a better spread of skills. These do nothing unless enabled
+
+### Slot Restrictions
+
+Skills can specify which level up slots they can appear in - e.g. for the first level up, second level up or both. Typically skills are expected to allow both but some skills such as XP boosters/reducers may only make sense in the first slot while some powerful skills maybe should only go in the second slot to reward maxing out pilots.
 
 ### SaveVal
 
