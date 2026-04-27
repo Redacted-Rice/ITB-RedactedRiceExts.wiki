@@ -23,8 +23,12 @@ API for registering custom level up skills with CPLUS+ Ex.
 | `bonuses` | table | Table of stat bonuses (optional, default: all 0s) |
 | `skillType` | string | "default" or "inclusion". See [Key Concepts: Exclusions and Inclusions](https://github.com/Redacted-Rice/ITB-RedactedRiceExts/wiki/%5BCPLUS-plus-ex%5D-Home#exclusions-and-inclusions). (optional, default: "default") |
 | `saveVal` | int | Save value 0-13 or -1 for auto. See [Key Concpets: SaveVal](https://github.com/Redacted-Rice/ITB-RedactedRiceExts/wiki/%5BCPLUS-plus-ex%5D-Home#saveval) (optional, default: -1) |
-| `reusability` | int | See [Key Concepts: Reusability](https://github.com/Redacted-Rice/ITB-RedactedRiceExts/wiki/%5BCPLUS-plus-ex%5D-Home#level-up-skill-reusability) (optional, default: PER_PILOT) |
+| `defaultReusability` | int | See [Key Concepts: Reusability](https://github.com/Redacted-Rice/ITB-RedactedRiceExts/wiki/%5BCPLUS-plus-ex%5D-Home#level-up-skill-reusability) (optional, default: PER_PILOT) |
+| `reusabilityLimit` | int | The most reusability allowed/supported by code. See [Key Concepts: Reusability](https://github.com/Redacted-Rice/ITB-RedactedRiceExts/wiki/%5BCPLUS-plus-ex%5D-Home#level-up-skill-reusability) (optional, default: PER_PILOT) |
+| `slotRestriction` | int | See [Key Concepts: Slot Restriction](https://github.com/Redacted-Rice/ITB-RedactedRiceExts/wiki/%5BCPLUS-plus-ex%5D-Home#slot-restrictions)(optional, default: ANY) |
 | `weight` | float | Default probability weight (optional, default: 1.0) |
+| `icon` | string | Path to 21x21 image to display in the skills config menu (optional) |
+| `constraints` | table | Table defining relationships and constraints for this skill (optional) |
 
 **When to call**: Register skills in your mod's `init()` function, before `onModsFirstLoaded`.
 
@@ -38,6 +42,17 @@ Registers a new level up skill. Can be called with either individual parameters 
 | `move` | int | Additional movement squares |
 | `grid` | int | Additional grid defense percentage |
 | `cores` | int | Additional reactor cores |
+
+**Constraints table format**:
+
+See [Key Concepts Section](https://github.com/Redacted-Rice/ITB-RedactedRiceExts/wiki/%5BCPLUS-plus-ex%5D-Home#key-concepts) for more details on what the different types of constraints mean
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `groups` | string/table | String or array of group names this skill belongs to |
+| `skillExclusions` | string/table | String or array of skill IDs that are mutually exclusive with this skill |
+| `pilotExclusions` | string/table | String or array of pilot IDs that cannot have this skill |
+| `pilotInclusions` | string/table | String or array of pilot IDs that can have this skill |
 
 Example:
 
