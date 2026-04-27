@@ -59,6 +59,14 @@ Skills can have one of three reusability settings:
 
 These are incrementally more restrictive. If a skill is registered as PER_PILOT, it cannot be set to RESUABLE. This is because CPLUS+ assumes the resubility registered with reflects the programmed capabilities of the skill - i.e. if the modder implemented the skill such that it only can apply to the pilot once or uses something that only makes sense to apply once, they would use PER_PILOT
 
+### Slot Restrictions
+
+Skills can specify which level up slots they can appear in - e.g. for the first level up, second level up or both. Typically skills are expected to allow both but some skills such as XP boosters/reducers may only make sense in the first slot while some powerful skills maybe should only go in the second slot to reward maxing out pilots.
+
+- `ANY` (1) - Can appear in any slot - vanilla behavior
+- `FIRST` (2) - Can appear only if first/level 1 slot
+- `SECOND` (3) - Can appear only if second/level 2 slot
+
 ### Skill States
 
 Skills can be in different states during gameplay:
@@ -92,10 +100,6 @@ Currently only Pilot to Skill inclusions are supported.
 ### Groups
 
 Skills can be organized into exclusion groups to prevent incompatible or highly similar skills from appearing together to prevent conflicts or to provide a better spread of skills. These do nothing unless enabled
-
-### Slot Restrictions
-
-Skills can specify which level up slots they can appear in - e.g. for the first level up, second level up or both. Typically skills are expected to allow both but some skills such as XP boosters/reducers may only make sense in the first slot while some powerful skills maybe should only go in the second slot to reward maxing out pilots.
 
 ### SaveVal
 
