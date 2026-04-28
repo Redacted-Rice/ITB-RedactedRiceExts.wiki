@@ -4,11 +4,60 @@ API for registering custom level up skills with CPLUS+ Ex.
 
 ## Table of Contents
 
+- [Pilot Functions](#Pilot-functions)
+  - [isCyborg](#isCyborg)
+  - [isFlyingCyborg](#isFlyingCyborg)
 - [registerSkill](#registerSkill)
 - [registerPilotSkillExclusions](#registerPilotSkillExclusions)
 - [registerPilotSkillInclusions](#registerPilotSkillInclusionsrSkill)
 - [registerSkillExclusion](#registerSkillExclusion)
 - [registerSkillToGroup](#registerSkillToGroup)
+
+
+## Pilot Functions
+
+Pilot Inclusions/Exclusions can take a function instead of a pilot id. These functions take pilotId as the arg and should return true if the pilot should not get the skill - i.e. if it should create the constraint or false if the exclusion should not be created - i.e. the pilot is allowed to get the skill. This allows for more generic exclusions in particular for things like cyborg.
+
+### isCyborg
+
+- `bool` `cplus_plus_ex:isCyborg(pilotId)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `pilotId` | string | Pilot ID |
+
+Returns true if the passed pilot is a cyborg. False otherwise
+
+Example:
+
+```lua
+cplus_plus_ex:registerPilotSkillExclusions(cplus_plus_ex.isFlyingCyborg, "Resurrect")
+```
+
+### isFlyingCyborg
+
+- `bool` `cplus_plus_ex:isFlyingCyborg(pilotId)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `pilotId` | string | Pilot ID |
+
+Returns true if the passed pilot is a flying cyborg. False otherwise.
+
+```lua
+local customSkill = cplus_plus_ex.baseClasses.SkillActive:new{
+	id = "RrJumpJets",
+	name = "Jump Jets",
+...
+	-- Don't allow on kwan - its mostly duplicative with his skill
+	-- Propsero already has flying so it doesn't help at all either
+	-- Flying cyborgs (Hornet) also don't benefit from jump jets
+	constraints = {
+		groups = {more_plus.GROUPS.MOVE_TYPE},
+		pilotExclusions = {"Pilot_Hotshot", "Pilot_Recycler", cplus_plus_ex.isFlyingCyborg},
+	}
+}
+```
 
 ## registerSkill
 
@@ -52,8 +101,8 @@ See [Key Concepts Section](https://github.com/Redacted-Rice/ITB-RedactedRiceExts
 | --- | --- | --- |
 | `groups` | string/table | String or array of group names this skill belongs to |
 | `skillExclusions` | string/table | String or array of skill IDs that are mutually exclusive with this skill |
-| `pilotExclusions` | string/table | String or array of pilot IDs that cannot have this skill |
-| `pilotInclusions` | string/table | String or array of pilot IDs that can have this skill |
+| `pilotExclusions` | string/fn/table | String, fn, or array of pilot IDs that cannot have this skill |
+| `pilotInclusions` | string/fn/table | String, fn, or array of pilot IDs that can have this skill |
 
 Example:
 
@@ -77,7 +126,7 @@ cplus_plus_ex:registerSkill("Custom", {
 
 | Argument name | Type | Description |
 | --- | --- | --- |
-| `pilotId` | string | Pilot ID (e.g., "Pilot_Original") |
+| `pilotIdOrFn` | string or fn | Pilot ID (e.g., "Pilot_Original") |
 | `skillIds` | string or table | Single skill ID or array of skill IDs to exclude |
 
 Prevents specific pilots from receiving certain skills. This is compatible with vanilla's Blacklist system.
