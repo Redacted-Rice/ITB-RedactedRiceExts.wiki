@@ -2,6 +2,20 @@
 
 CPLUS+ Ex is an extension that allows customizing the Pilot Level Up Skills (often also called Abilities in the game). It allows players to customize odds and what skills can appear. It allows modders to add custom level up skills to the Game.
 
+## Table of Contents
+
+* [Overview](#Overview)
+* [Key Features](#Key-Features)
+* [CPLUS+ Ex Functionality](#CPLUS-Ex-Functionality)
+* [Key Concepts](#Key-Concepts)
+  * [Skill Slots and Virtual Skills](#Skill-Slots-and-Virtual-Skills)
+  * [Level Up Skill Reusability](#Level-Up-Skill-Reusability)
+  * [Slot Restrictions](#Slot-Restrictions)
+  * [Skill States](#Skill-States)
+  * [Exclusions and Inclusions](#Exclusions-and-Inclusions)
+  * [Groups](#Groups)
+  * [SaveVal](#SaveVal)
+
 ## Overview
 
 CPLUS+ Ex manages the assignment of skills to pilots. It uses memhack to modify pilot skill data in memory and ensures changes persist correctly in save files and across timelines.
@@ -48,6 +62,26 @@ CPLUS+ Ex also features a "Modify Pilot Abilities" option in Mod Content which d
 - [[Events/Hooks | [CPLUS plus ex] Events and Hooks]] - Events fired when skill states change (i.e. they become active)
 
 ## Key Concepts
+
+### Skill Slots and Virtual Skills
+
+#### Skill Slots
+
+Skill slots are a concept for defining which level up skill on a pilot is used. In vanilla there is slot 1 & 2 for levels 1 & 2. Additionally, CPLUS+ allows for adding more "virtual" skills beyond the vanilla two slots starting with slot 3. More about virtual skills below.
+
+For many APIs, it returns skillIdx or slots. These all support both vanilla slots (1 & 2) and virtual slots (3+). CPLUS+ overrides some memhack APIs that utilize slots/indexes as well to support virtual skills so all APIs that take indexes/slot should work for both vanilla and virtual skills unless otherwise noted.
+
+#### Virtual Skills
+
+Virtual skills are additional pilot level-up skills beyond the vanilla slots (1 and 2). They:
+- Occupy "slots" 3, 4, 5, etc.
+- Are always considered earned so only should be added to the pilot when you want them to take effect
+- Will NOT be displayed in the in game Pilot UI. I recommend adding to the pilot skill description for display
+- Are stored in Lua allocated memory rather than vanilla game structures
+- Are tracked separately but function identically to vanilla skills
+- Persist in save data via CPLUS+ extension data
+
+Most skills should be able to be virtual but some vanilla skills are hardcoded expecting the skill slots 1 & 2 so cannot be added as virtual skills without significant effort. These current are Opener, Closer, Popular, Thick, Invulnerable, Adrenaline, Pain, Regen, Conservative
 
 ### Level Up Skill Reusability
 
