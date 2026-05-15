@@ -68,6 +68,7 @@ The memory interface provides functions for reading and writing different data t
 | Function | Description |
 | --- | --- |
 | `allocNullTermString(str)` | Allocate memory for string, returns pointer |
+| `freeNullTermString(address)` | Free memory allocated by `allocNullTermString` |
 | `isAccessAllowed(address, size, isWrite)` | Check if memory region is accessible |
 | `getUserdataAddr(userdata)` | Get memory address of Lua userdata object |
 
@@ -109,6 +110,8 @@ end
 
 **Note**: You should use structs instead of direct DLL calls when possible.
 
+**Note**: If you are replacing objects in the game, do NOT deallocate them as the game will handle it. Only deallocate if you are using it on the Lua side and not passing ownership to the game
+
 ```lua
 -- Reading memory directly
 local address = 0x12345678
@@ -126,6 +129,8 @@ LOG(string.format("Game exe base: 0x%X", exeBase))
 local str = "Hello World"
 local strPtr = memhack.dll.memory.allocNullTermString(str)
 LOG(string.format("Allocated string at: 0x%X", strPtr))
+-- We allocated and kept ownership so we need to free as well
+memhack.dll.memory.freeNullTermString(strPtr)
 ```
 
 ## Example: Getting Userdata Address
