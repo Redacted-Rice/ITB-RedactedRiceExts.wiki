@@ -22,6 +22,9 @@ Make sure you are familiar with the [Key Concepts: Skill States](https://github.
 - [hasPilotEarnedSkillIndex](#hasPilotEarnedSkillIndex)
 - [isSkillOnPilot](#isSkillOnPilot)
 - [isSkillOnPilots](#isSkillOnPilots)
+- [getVirtualSkills](#getVirtualSkills)
+- [getVirtualSkillObjects](#getVirtualSkillObjects)
+- [getAllSkills](#getAllSkills)
 
 
 ## getSkillsEnabled
@@ -258,9 +261,9 @@ local pilotsWithMove = cplus_plus_ex:getPilotsWithSkill("Move", squadPilots)
 
 | Argument name | Type | Description |
 | --- | --- | --- |
-| `pilot` | Pilot | memhack Pilot struct to get earned skill indexes of|
+| `pilot` | Pilot | memhack Pilot struct to get earned skill indexes of |
 
-Returns an array like table of the skill indexes earned by the pilot
+Returns an array like table of the skill indexes earned by the pilot. Note virtual skills (idx 3+) are considered always earned
 
 Example:
 
@@ -277,8 +280,8 @@ end
 
 | Argument name | Type | Description |
 | --- | --- | --- |
-| `skillId` | String | SkillId of the skill to get indexes of|
-| `pilot` | Pilot | memhack Pilot struct to get earned skill indexes of|
+| `skillId` | String | SkillId of the skill to get indexes of |
+| `pilot` | Pilot | memhack Pilot struct to get earned skill indexes of |
 | `checkEarned` | bool | If true, only returns indexes pilot has earned (Default: true) |
 
 Returns an array like table of the indexes of the specified skill for the passed pilot or empty if
@@ -298,7 +301,7 @@ LOG(pilot:getNameStr() .. " has earned reactor skill at indexes ".. indexes)
 
 | Argument name | Type | Description |
 | --- | --- | --- |
-| `pilot` | Pilot | memhack Pilot struct to get earned skill indexes of|
+| `pilot` | Pilot | memhack Pilot struct to get earned skill indexes of |
 | `skillIndex` | int | skill index to check if earned |
 
 Returns true if the pilot has earned the skill at the passed index or false otherwise
@@ -359,5 +362,85 @@ end
 local squadPilots = Game:GetSquadPilots()
 if cplus_plus_ex:isSkillOnPilots("Move", squadPilots) then
     LOG("At least one squad pilot has Move")
+end
+```
+
+## getVirtualSkills
+
+- `table` `cplus_plus_ex:getVirtualSkills(pilotId)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `string` | pilotId | Pilot ID string |
+
+Returns an array of skill IDs for all virtual skills (slot 3+) assigned to the pilot. The order matches the slot order (but indexes will be 2 off)
+
+**Example:**
+
+```lua
+local pilot = Game:GetSquadPilots()[1]
+local pilotId = pilot:getIdStr()
+local virtualSkills = cplus_plus_ex:getVirtualSkills(pilotId)
+if #virtualSkills > 0 then
+    LOG(pilot:getNameStr() .. " has " .. #virtualSkills .. " virtual skills:")
+    for i, skillId in ipairs(virtualSkills) do
+        local slotNum = 2 + i  -- Slot 3, 4, 5, etc.
+        LOG(string.format("  Slot %d: %s", slotNum, skillId))
+    end
+else
+    LOG(pilot:getNameStr() .. " has no virtual skills")
+end
+```
+
+## getVirtualSkillObjects
+
+- `table` `cplus_plus_ex:getVirtualSkillObjects(pilotId)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `string` | PilotId | Pilot ID string |
+
+Returns an array of memhack PilotLvlUpSkill struct objects for all virtual skills. These objects function identically to vanilla skill objects and can be used for reading bonuses, skill properties, etc.
+
+**Example:**
+
+```lua
+local pilot = Game:GetSquadPilots()[1]
+local pilotId = pilot:getIdStr()
+local virtualObjs = cplus_plus_ex:getVirtualSkillObjects(pilotId)
+
+for i, skillObj in ipairs(virtualObjs) do
+    local skillId = skillObj:getIdStr()
+    local earned = skillObj:getEarned()
+    LOG(string.format("Virtual slot %d: %s (earned: %s)", 
+        2 + i, skillId, tostring(earned)))
+end
+```
+
+## getAllSkills
+
+- `table` `cplus_plus_ex:getAllSkills(pilot)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `pilot` | Pilot | memhack Pilot struct |
+
+Returns an array containing ALL skill IDs for the pilot, including both real skills (slots 1-2) and virtual skills (slots 3+). The order is: `[real skill 1, real skill 2, virtual skill 1, virtual skill 2, ...]`
+
+This is the recommended way to get a complete list of a pilot's skills.
+
+**Example:**
+
+```lua
+local pilot = Game:GetSquadPilots()[1]
+local allSkills = cplus_plus_ex:getAllSkills(pilot)
+
+LOG(pilot:getNameStr() .. " has " .. #allSkills .. " total skills:")
+for i, skillId in ipairs(allSkills) do
+    if i <= cplus_plus_ex.MAX_SKILL_SLOTS then
+        LOG(string.format("  Slot %d (real): %s", i, skillId))
+    else
+        LOG(string.format("  Slot %d (virtual): %s", i, skillId))
+    end
 end
 ```
