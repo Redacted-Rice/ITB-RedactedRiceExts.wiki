@@ -8,6 +8,9 @@ This page describes functions added to the `Game` class by memhack.
 - [GetReputation](#GetReputation)
 - [SetReputation](#SetReputation)
 - [AddReputation](#AddReputation)
+- [GetGridPower](#GetGridPower)
+- [SetGridPower](#SetGridPower)
+- [AddGridPower](#AddGridPower)
 - ~[GetScore](#GetScore)~
 - ~[SetScore](#SetScore)~
 - ~[AddScore](#AddScore)~
