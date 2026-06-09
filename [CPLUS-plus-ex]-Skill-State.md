@@ -24,6 +24,8 @@ Make sure you are familiar with the [Key Concepts: Skill States](https://github.
 - [isSkillOnPilots](#isSkillOnPilots)
 - [getVirtualSkills](#getVirtualSkills)
 - [getVirtualSkillObjects](#getVirtualSkillObjects)
+- [getVirtualSkillObject](#getVirtualSkillObject)
+- [getTotalSkillCount](#getTotalSkillCount)
 - [getAllSkills](#getAllSkills)
 
 
@@ -415,6 +417,51 @@ for i, skillObj in ipairs(virtualObjs) do
     LOG(string.format("Virtual slot %d: %s (earned: %s)", 
         2 + i, skillId, tostring(earned)))
 end
+```
+
+## getVirtualSkillObject
+
+- `table` `cplus_plus_ex:getVirtualSkillObject(pilotId, slotIndex)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `string` | PilotId | Pilot ID string |
+| `int` | slotIndex | 1 for first virtual skill (slot 3), 2 for second (slot 4), etc. |
+
+Returns the memhack PilotLvlUpSkill struct object for the passed virtual skill slot or nil if there is none. These objects function identically to vanilla skill objects and can be used for reading bonuses, skill properties, etc.
+
+**Example:**
+
+```lua
+local pilot = Game:GetSquadPilots()[1]
+local pilotId = pilot:getIdStr()
+local virtualObj = cplus_plus_ex:getVirtualSkillObject(pilotId, 1)
+
+if virtualObj then
+    local skillId = skillObj:getIdStr()
+    local earned = skillObj:getEarned()
+    LOG(string.format("Virtual slot %d: %s (earned: %s)", 
+        1, skillId, tostring(earned)))
+end
+```
+
+## getTotalSkillCount
+
+- `int` `cplus_plus_ex:getTotalSkillCount(pilot)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `pilot` | Pilot | memhack Pilot struct |
+
+Returns the number of skills total the pilot has (virtual and regular) regardless of if they are earned or not.
+
+**Example:**
+
+```lua
+local pilot = Game:GetSquadPilots()[1]
+local skillCount = cplus_plus_ex:getTotalSkillCount(pilot)
+
+LOG(pilot:getNameStr() .. " has " .. skillCount .. " total skills")
 ```
 
 ## getAllSkills
