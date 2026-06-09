@@ -9,9 +9,12 @@ API for registering custom level up skills with CPLUS+ Ex.
   - [isFlyingCyborg](#isFlyingCyborg)
 - [registerSkill](#registerSkill)
 - [registerPilotSkillExclusions](#registerPilotSkillExclusions)
-- [registerPilotSkillInclusions](#registerPilotSkillInclusionsrSkill)
+- [registerPilotSkillInclusions](#registerPilotSkillInclusions)
+- [registerSquadSkillExclusions](#registerSquadSkillExclusions)
+- [registerSquadSkillInclusions](#registerSquadSkillInclusions)
 - [registerSkillExclusion](#registerSkillExclusion)
 - [registerSkillToGroup](#registerSkillToGroup)
+- [getRegisteredSkillInfo](#getRegisteredSkillInfo)
 
 
 ## Pilot Functions
@@ -103,6 +106,8 @@ See [Key Concepts Section](https://github.com/Redacted-Rice/ITB-RedactedRiceExts
 | `skillExclusions` | string/table | String or array of skill IDs that are mutually exclusive with this skill |
 | `pilotExclusions` | string/fn/table | String, fn, or array of pilot IDs that cannot have this skill |
 | `pilotInclusions` | string/fn/table | String, fn, or array of pilot IDs that can have this skill |
+| `squadExclusions` | string/table | String, fn, or array of squad IDs that cannot have this skill |
+| `squadInclusions` | string/table | String, fn, or array of squad IDs that can have this skill |
 
 Example:
 
@@ -165,6 +170,48 @@ cplus_plus_ex:registerPilotSkillInclusions("Pilot_Youth", "EliteSkill")
 cplus_plus_ex:registerPilotSkillInclusions("Pilot_Leader", {"EliteSkill", "CommandSkill"})
 ```
 
+## registerSquadSkillExclusions
+
+- `void` `cplus_plus_ex:registerSquadSkillExclusions(squadId, skillIds)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `squadId` | string | Squad ID |
+| `skillIds` | string or table | Single skill ID or array of skill IDs to exclude |
+
+Prevents any pilots in a squad from receiving certain skills.
+
+Example:
+
+```lua
+-- Single skill exclusion
+cplus_plus_ex:registerSquadSkillExclusions("worldbuilders", "RrNimble")
+
+-- Multiple skill exclusions
+cplus_plus_ex:registerSquadSkillExclusions("starwars_rebels", {"RrPontoons", "RrJumpJets"})
+```
+
+## registerSquadSkillInclusions
+
+- `void` `cplus_plus_ex:registerPilotSkillInclusions(squadId, skillIds)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `squadId` | string | Squad ID |
+| `skillIds` | string or table | Single skill ID or array of skill IDs to include |
+
+Allows any pilot in the squad to receive skills marked as `skillType = "inclusion"`. Use this for skills that should only be available to certain squads.
+
+Example:
+
+```lua
+-- Allow only specific pilots to get elite skill
+cplus_plus_ex:registerSquadSkillInclusions("redactedrice_stormbreakers", "RrAvoidEnvironment")
+
+-- Multiple inclusions
+cplus_plus_ex:registerPilotSkillInclusions("radiationSquad", {"RrGainRadiation", "RrDoubleRadiation"})
+```
+
 ## registerSkillExclusion
 
 - `void` `cplus_plus_ex:registerSkillExclusion(skillId, excludedSkillId)`
@@ -197,6 +244,25 @@ cplus_plus_ex:registerSkillExclusion("Aggressive", "Defensive")
 | `groupName` | string | Name of group to add to |
 
 Register a skill as part of a group
+
+Example:
+
+```lua
+-- Prevent redundant bonuses
+cplus_plus_ex:registerSkillToGroup("HealthPlus", "Add HP")
+cplus_plus_ex:registerSkillToGroup("Health", "Add HP")
+```
+
+## getRegisteredSkillInfo
+
+- `table` `cplus_plus_ex:getRegisteredSkillInfo(skillId)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `skillId` | string | Skill ID |
+
+Gets all the registered information for the passed skill if it exists (or nil otherwise).
+This includes info on the skill itself. It does NOT include what exclusions/inclusions are defined for it or if its enabled or not.
 
 Example:
 
