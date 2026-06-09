@@ -119,7 +119,9 @@ Exclusion are more or less what you would expect. They define criteria that will
 
 The "default" type of Pilot level up skill can be assigned to any pilot and as such needs to be specifically excluded in certain cases.
 
-Pilot to Skill exclusions are the same as the vanilla "blacklist" field on Pilots. It prevents the Pilot from recieving that skill presumably because it does not make sense, would be useless or is redundant with the pilot's main skill
+Pilot to Skill exclusions are the same as the vanilla "blacklist" field on Pilots. It prevents the Pilot from recieving that skill presumably because it does not make sense, would be useless or is redundant with the pilot's main skill.
+
+Squad to skill exclusions prevent any pilot from earning a skill when a given squad is chosen. This could be useful for excluding skill for hovering over water for an all flying squad for example.
 
 Skill to Skill exclusions are a new concept but function similarly. 
 
@@ -129,7 +131,9 @@ A new concept that allows for skills that are NOT allowed by default. These are 
 
 Pilot level up skills can be registered as type "inclusion" in which case they are excluded by default and are ONLY available based on the defined inclusions. This could be skills that are more specific to subset of pilots or that would be too powerful on most pilots.
 
-Currently only Pilot to Skill inclusions are supported.
+Squad to skill inclusions operate similarly - they ONLY are available if a squad is selected. This could be useful for skills specific to a squad such as a thematic level upgrade such as something to do with environment effects for a squad that manipulates environments for example.
+
+Skill to Skill inclusions are not supported.
 
 ### Groups
 
