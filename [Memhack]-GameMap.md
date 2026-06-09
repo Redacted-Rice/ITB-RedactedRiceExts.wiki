@@ -13,8 +13,10 @@ It has the standard [[memhack base struct | [memhack] base struct]] functions/fi
 | Field | Type | Offset | Description |
 | --- | --- | --- | --- |
 | researchControl | [[ResearchControl&#124;[memhack] ResearchControl]] | 0x5674 | Research/storage control system |
+| strategySelectedPawn| int | 0x56C0 | Current selected pawn on the strategy menu or -1 if none is selected |
 | reputation | int | 0x848C | Current corporate reputation |
 | unknownObj1 | pointer ([[UnknownObj1&#124;[memhack] UnknownObj1]]) | 0x90C8 | Unknown object containing perfect island reward pilot |
+| gridPower | int | 0xC040 | Current grid power |
 | victoryScreen | pointer ([[VictoryScreen&#124;[memhack] VictoryScreen]]) | 0xD650 | Victory screen object containing pod reward pilot |
 
 ### Data Functions
