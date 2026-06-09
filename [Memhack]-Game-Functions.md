@@ -17,6 +17,7 @@ This page describes functions added to the `Game` class by memhack.
 - [GetAvailablePilots](#GetAvailablePilots)
 - [GetPodRewardPilot](#GetPodRewardPilot)
 - [GetPerfectIslandRewardPilot](#GetPerfectIslandRewardPilot)
+- [GetStrategySelectedPawn](#GetStrategySelectedPawn)
 
 ## GetMemhackObj
 
@@ -75,6 +76,52 @@ Example:
 ```lua
 Game:AddReputation(2)
 Game:AddReputation(-1)
+```
+
+## GetGridPower
+
+- `number` `Game:GetGridPower()`
+
+Returns the current grid power
+
+Example:
+
+```lua
+local grid = Game:GetGridPower()
+LOG("Current grid power: " .. grid)
+```
+
+## SetGridPower
+
+- `void` `Game:SetGridPower(grid)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `grid` | number | The grid value to set |
+
+Sets the grid to the specified value without any animations or sound effects.
+
+Example:
+
+```lua
+Game:SetGridPower(5)
+```
+
+## AddGridPower
+
+- `void` `Game:AddGridPower(amount)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `amount` | number | The amount to add (can be negative) |
+
+Adds the specified amount to the current grid power without playing animations or sound effects. Use negative values to decrease reputation.
+
+Example:
+
+```lua
+Game:AddGridPower(2)
+Game:AddGridPower(-1)
 ```
 
 ## ~GetScore~
@@ -217,5 +264,20 @@ Example:
 local rewardPilot = Game:GetPerfectIslandRewardPilot()
 if rewardPilot then
     LOG("Perfect island reward pilot: " .. rewardPilot:getName())
+end
+```
+
+## GetStrategySelectedPawn
+
+- `int` `Game:GetStrategySelectedPawn()`
+
+Returns the currently selected player pawn id in the strategy menu (between missions) or nil if none are selected
+
+Example:
+
+```lua
+local pawnId = Game:GetStrategySelectedPawn()
+if pawnId then
+    LOG("Selected strategy menu pawn: " .. pawnId)
 end
 ```
