@@ -547,9 +547,11 @@ local xpNeeded = memhack.structs.Pilot._calculateLevelUpXp(1)  -- Returns 50
 
 - `void` `Pilot:_combineBonuses()`
 
-Combines cores and grid bonuses from both skills when the pilot is level 2 or higher. This is called automatically when the pilot's level changes or skills are modified. 
+Combines health, grid, core, and move bonuses from both skills when the pilot is level 2 or higher. This is called automatically when the pilot's level changes or skills are modified. 
 
 When a pilot reaches level 2, if both skills have non-zero values for cores or grid bonuses, they are combined into skill 1 for the actual game effect, while the individual skill values are preserved for tracking purposes.
+
+Health and Move have similar functionality but this is only needed for virtual skill support
 
 For internal use only.
 
