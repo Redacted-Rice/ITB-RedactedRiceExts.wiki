@@ -13,7 +13,7 @@ It has the standard [[memhack base struct | [memhack] base struct]] functions/fi
 | Field | Type | Offset | Description |
 | --- | --- | --- | --- |
 | researchControl | [[ResearchControl&#124;[memhack] ResearchControl]] | 0x5674 | Research/storage control system |
-| strategySelectedPawn| int | 0x56C0 | Current selected pawn on the strategy menu or -1 if none is selected |
+| strategySelectedPawn | int | 0x56C0 | Current selected pawn on the strategy menu or -1 if none is selected |
 | reputation | int | 0x848C | Current corporate reputation |
 | unknownObj1 | pointer ([[UnknownObj1&#124;[memhack] UnknownObj1]]) | 0x90C8 | Unknown object containing perfect island reward pilot |
 | gridPower | int | 0xC040 | Current grid power |
@@ -24,11 +24,14 @@ It has the standard [[memhack base struct | [memhack] base struct]] functions/fi
 These are functions that draw from the data in the struct or set the data in the struct
 
 - [getResearchControl](#getResearchControl)
+- [getStrategySelectedPawn](#getStrategySelectedPawn)
 - [getReputation](#getReputation)
 - [setReputation](#setReputation)
 - [getUnknownObj1](#getUnknownObj1)
 - [getUnknownObj1Ptr](#getUnknownObj1Ptr)
-- [getVictoryScreen](#getVictoryScreen)
+- [getGridPower](#getGridPower)
+- [setGridPower](#setGridPower)
+- [getGridPower](#getVictoryScreen)
 - [getVictoryScreenPtr](#getVictoryScreenPtr)
 
 ## getResearchControl
@@ -43,6 +46,21 @@ Example:
 local game = Game:GetMemhackObj()
 local storage = game:getResearchControl():getStorage()
 LOG("Storage has " .. storage:getSize() .. " items")
+```
+
+## getStrategySelectedPawn
+
+- `int` `GameMap:getStrategySelectedPawn()`
+
+Returns the current selected strategy menu pawn (in between missions)
+
+Example:
+
+```lua
+local pawnId = gameMap:getStrategySelectedPawn()
+if pawnId > 0 and pawnId < 2 then
+   LOG("Pawn " .. pawnId .. " is selected!")
+end
 ```
 
 ## getReputation
@@ -106,6 +124,36 @@ local ptr = gameMap:getUnknownObj1Ptr()
 if ptr ~= 0 then
     LOG(string.format("UnknownObj1 at: 0x%X", ptr))
 end
+```
+
+## getGridPower
+
+- `int` `GameMap:getGridPower()`
+
+Returns the current grid power
+
+Example:
+
+```lua
+local grid = gameMap:getGridPower()
+LOG("Current grid: " .. grid)
+```
+
+## setGridPower
+
+- `void` `GameMap:setGridPower(value)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `value` | int | The new grid power value |
+
+Sets the grid power without the animations or sound effects.
+
+Example:
+
+```lua
+gameMap:setGridPower(3)
+LOG("Set grid power to 3")
 ```
 
 ## getVictoryScreen
