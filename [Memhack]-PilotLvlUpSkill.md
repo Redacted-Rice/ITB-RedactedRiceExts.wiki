@@ -248,7 +248,7 @@ skill:setDescription("Pilot_MoveDesc")
 
 - `int` `PilotLvlUpSkill:getHealthBonus()`
 
-Returns the health bonus provided by this skill.
+Returns the health bonus provided by this skill. This returns the "set value" which may differ from the actual memory value when bonuses are combined at level 2/with virtual skills.
 
 Example:
 
@@ -265,7 +265,7 @@ LOG("Health bonus: " .. healthBonus)
 | --- | --- | --- |
 | `bonus` | int | The health bonus |
 
-Sets the health bonus provided by this skill.
+Sets the health bonus. This sets the "set value" and automatically triggers bonus combining logic if the pilot is at level 2/has virtual skills.
 
 Example:
 
@@ -277,7 +277,7 @@ skill:setHealthBonus(2)
 
 - `int` `PilotLvlUpSkill:getCoresBonus()`
 
-Returns the reactor cores bonus provided by this skill. This returns the "set value" which may differ from the actual memory value when bonuses are combined at level 2.
+Returns the reactor cores bonus provided by this skill. This returns the "set value" which may differ from the actual memory value when bonuses are combined at level 2/with virtual skills.
 
 Example:
 
@@ -294,7 +294,7 @@ LOG("Cores bonus: " .. coresBonus)
 | --- | --- | --- |
 | `bonus` | int | The cores bonus |
 
-Sets the reactor cores bonus. This sets the "set value" and automatically triggers bonus combining logic if the pilot is at level 2.
+Sets the reactor cores bonus. This sets the "set value" and automatically triggers bonus combining logic if the pilot is at level 2/has virtual skills.
 
 Example:
 
@@ -306,7 +306,7 @@ skill:setCoresBonus(1)
 
 - `int` `PilotLvlUpSkill:getGridBonus()`
 
-Returns the grid power bonus provided by this skill. This returns the "set value" which may differ from the actual memory value when bonuses are combined at level 2.
+Returns the grid power bonus provided by this skill. This returns the "set value" which may differ from the actual memory value when bonuses are combined at level 2/with virtual skills.
 
 Example:
 
@@ -323,7 +323,7 @@ LOG("Grid bonus: " .. gridBonus)
 | --- | --- | --- |
 | `bonus` | int | The grid bonus |
 
-Sets the grid power bonus. This sets the "set value" and automatically triggers bonus combining logic if the pilot is at level 2.
+Sets the grid power bonus. This sets the "set value" and automatically triggers bonus combining logic if the pilot is at level 2/has virtual skills.
 
 Example:
 
@@ -335,7 +335,7 @@ skill:setGridBonus(3)
 
 - `int` `PilotLvlUpSkill:getMoveBonus()`
 
-Returns the movement bonus provided by this skill.
+Returns the move bonus provided by this skill. This returns the "set value" which may differ from the actual memory value when bonuses are combined at level 2/with virtual skills.
 
 Example:
 
@@ -353,7 +353,7 @@ LOG("Move bonus: " .. moveBonus)
 | --- | --- | --- |
 | `bonus` | int | The move bonus |
 
-Sets the movement bonus provided by this skill.
+Sets the move bonus. This sets the "set value" and automatically triggers bonus combining logic if the pilot is at level 2/has virtual skills.
 
 Example:
 
@@ -426,6 +426,8 @@ These functions are for internal use or advanced manipulation. Most users should
 - [_setFullName_noFire](#_setFullName_noFire)
 - [_setDescription_noFire](#_setDescription_noFire)
 - [_setHealthBonus_noFire](#_setHealthBonus_noFire)
+- [_setHealthBonus](#_setHealthBonus)
+- [_getHealthBonus](#_getHealthBonus)
 - [_setCoresBonus_noFire](#_setCoresBonus_noFire)
 - [_setCoresBonus](#_setCoresBonus)
 - [_getCoresBonus](#_getCoresBonus)
@@ -433,6 +435,8 @@ These functions are for internal use or advanced manipulation. Most users should
 - [_setGridBonus](#_setGridBonus)
 - [_getGridBonus](#_getGridBonus)
 - [_setMoveBonus_noFire](#_setMoveBonus_noFire)
+- [_setMoveBonus](#_setMoveBonus)
+- [_getMoveBonus](#_getMoveBonus)
 - [_setSaveVal_noFire](#_setSaveVal_noFire)
 
 ### _setId_noFire
@@ -464,6 +468,18 @@ Raw description setter that does not fire change hooks. Use `setDescription()` i
 - `void` `PilotLvlUpSkill:_setHealthBonus_noFire(bonus)`
 
 Raw health bonus setter that does not fire change hooks. Use `setHealthBonus()` instead.
+
+### _setHealthBonus
+
+- `void` `PilotLvlUpSkill:_setHealthBonus(bonus)`
+
+Raw health bonus setter that writes directly to memory without tracking set values or triggering combining logic. This is used internally by `combineBonuses()`. Use `setHealthBonus()` for normal usage.
+
+### _getHealthBonus
+
+- `int` `PilotLvlUpSkill:_getHealthBonus()`
+
+Raw health bonus getter that reads directly from memory. This returns the actual memory value which may differ from the "set value" when bonuses are combined. Use `getHealthBonus()` instead.
 
 ### _setCoresBonus_noFire
 
@@ -506,6 +522,18 @@ Raw grid bonus getter that reads directly from memory. This returns the actual m
 - `void` `PilotLvlUpSkill:_setMoveBonus_noFire(bonus)`
 
 Raw move bonus setter that does not fire change hooks. Use `setMoveBonus()` instead.
+
+### _setMoveBonus
+
+- `void` `PilotLvlUpSkill:_setMoveBonus(bonus)`
+
+Raw move bonus setter that writes directly to memory without tracking set values or triggering combining logic. This is used internally by `combineBonuses()`. Use `setMoveBonus()` for normal usage.
+
+### _getMoveBonus
+
+- `int` `PilotLvlUpSkill:_getMoveBonus()`
+
+Raw movebonus getter that reads directly from memory. This returns the actual memory value which may differ from the "set value" when bonuses are combined. Use `getMoveBonus()` instead.
 
 ### _setSaveVal_noFire
 
