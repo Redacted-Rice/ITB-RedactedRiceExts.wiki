@@ -31,6 +31,7 @@ CPLUS+ Ex also features a "Modify Pilot Abilities" option in Mod Content which d
 - Choose what skills are in the Game
 - Modify the odds of individual skills being chosen
 - Define relationships to prevent redundant/useless skills
+- Option to display icons next to level up skills when they are earned (defaults to enabled)
 
 ### Modders
 
