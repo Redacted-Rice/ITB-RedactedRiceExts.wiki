@@ -10,6 +10,7 @@ CPLUS+ Ex fires events when skill states change. These events allow mods to resp
 - [PreAssigningLvlUpSkills](#preassigninglvlupskills)
 - [SkillsSelected](#SkillsSelected)
 - [PostAssigningLvlUpSkills](#postassigninglvlupskills)
+- [extraInfoSelectedChanged](#extraInfoSelectedChanged)
 
 ## Events vs Hooks
 
@@ -142,5 +143,28 @@ None.
 ```lua
 cplus_plus_ex.events.onPostAssigningLvlUpSkills:subscribe(function()
     LOG("Finished assigning skills to pilots")
+end)
+```
+
+## ExtraInfoSelectedChanged
+
+**Event**: `cplus_plus_ex.events.onExtraInfoSelectedChanged:subscribe(callback)`  
+**Hook**: `cplus_plus_ex:addExtraInfoSelectedChangedHook(callback)`
+
+Fired when the extra info panel (showing virtual skills and other info) is displayed for a pawn (or it changes).
+See sgt. Drake for an actual example
+
+### Event Arguments
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `ui` | table | The UI object for adding info to |
+| `pawn` | BoardPawn | Vanilla pawn object of the selected pawn |
+| `pilot ` | Pilot | memhack Pilot of the pawn or nil if no pilot |
+
+### Using the Event
+
+```lua
+cplus_plus_ex.events.onExtraInfoSelectedChanged:subscribe(function(ui, pawn, pilot)
+    LOG("Showing extra info for pawn "..pawn:GetId())
 end)
 ```
