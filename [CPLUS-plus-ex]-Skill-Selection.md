@@ -12,6 +12,7 @@ Modders generally are not expected to use these but they may be helpful for test
 - [selectRandomSkill](#selectRandomSkill)
 - [selectRandomSkills](#selectRandomSkills)
 - [canBeVirtualSkill](#canBeVirtualSkill)
+- [registerVirtualSkillSource](#registerVirtualSkillSource)
 - [addVirtualSkillToPilot](#addVirtualSkillToPilot)
 - [addVirtualSkillsToPilot](#addVirtualSkillsToPilot)
 - [addRandomVirtualSkillsToPilot](#addRandomVirtualSkillsToPilot)
@@ -156,20 +157,57 @@ if not cplus_plus_ex:canBeVirtualSkill("Opener") then
 end
 ```
 
+## registerVirtualSkillSource
+
+- `bool` `cplus_plus_ex:registerVirtualSkillSource(sourceId, callback)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `sourceId` | string | Source id of the source granting virtual skills (e.g. "warbot") |
+| `callback` | fn | function to call when a skill is no longer allowed |
+
+Registers a skill source for virtual skills and allows defining behavior when the skill not longer is valid.
+
+This is OPTIONAL and not required for skill sources. If not specified, it will default to re-rolling the skill. Sources MUST register with this to implement different behavior
+
+callback function signature: onSkillInvalidated(pilot, skillData, alreadyAssigned)
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `pilot` | Pilot | memhack Pilot struct |
+| `skillData` | Pilot | memhack Pilot struct |
+| `alreadyAssigned` | table | skills already assigned to the pilot |
+
+The callback returns the same skillId to keep it, nil to remove it, or a different skillId to replace it.
+
+Returns true if successfully registered
+
+**Example:**
+
+```lua
+# Forces nimble regardless
+local function onSkillInvalidated(pilot, skillData, alreadyAssigned)
+   return "RrNimble"
+end
+cplus_plus_ex:registerVirtualSkillSource("ForcedNimble", onSkillInvalidated)
+```
+
 ## addVirtualSkillToPilot
 
-- `bool` `cplus_plus_ex:addVirtualSkillToPilot(pilot, skillId)`
+- `bool` `cplus_plus_ex:addVirtualSkillToPilot(pilot, skillId, source)`
 
 | Argument name | Type | Description |
 | --- | --- | --- |
 | `pilot` | Pilot | memhack Pilot struct |
 | `skillId` | string | Skill ID to add as a virtual skill |
+| `source` | string | Optional. Source of the virtual skill for tracking/invalidation behavior |
 
 Adds a single virtual skill to the pilot in the first available virtual slot (slot 3+). Validates constraints including:
 - Skill must be virtual-capable (`canBeVirtualSkill`)
 - Skill must be enabled in configuration
 - Must satisfy reusability constraints (PER_PILOT, PER_RUN)
 - Must satisfy slot restrictions and exclusions
+
+Source is optional and can be used to track where it came from and define behavior if the skill no longer becomes valid for the run. See `registerVirtualSkillSource` for more info on source and behavior.
 
 Returns true if the skill was successfully added
 
@@ -188,14 +226,17 @@ end
 
 ## addVirtualSkillsToPilot
 
-- `int` `cplus_plus_ex:addVirtualSkillsToPilot(pilot, skillIds)`
+- `int` `cplus_plus_ex:addVirtualSkillsToPilot(pilot, skillIds, source)`
 
 | Argument name | Type | Description |
 | --- | --- | --- |
 | `pilot` | Pilot | memhack Pilot struct |
 | `skillIds` | table | Array of skill IDs to add: `{"skill1", "skill2", ...}` |
+| `source` | string | Optional. Source of the virtual skill for tracking/invalidation behavior |
 
 Adds multiple virtual skills to the pilot in the order provided. Each skill is validated before adding. Returns the total count of skills that were successfully added.
+
+Source is optional and can be used to track where it came from and define behavior if the skill no longer becomes valid for the run. See `registerVirtualSkillSource` for more info on source and behavior.
 
 Returns count of skills successfully added
 
@@ -211,19 +252,47 @@ local count = cplus_plus_ex:addVirtualSkillsToPilot(pilot, skills)
 LOG(string.format("Successfully added %d out of %d virtual skills", count, #skills))
 ```
 
+## applyVirtualSkillIdsToPilot
+
+- `bool` `cplus_plus_ex:applyVirtualSkillIdsToPilot(pilot, virtualSkills, defaultSource)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `pilot` | Pilot | memhack Pilot struct |
+| `virtualSkills` | table | array of skillIds or skillData struts { id = string, source = string } (Can be mixed) |
+| `defaultSource` | string | Optional. Source to use if not specified in virtualSkills |
+
+Apply virtual skills to a pilot (replaces existing virtual skills in GAME). This is for loading from save data and replaces existing virtual skills instead of appending. Use this instead of addVirtualSkillsToPilot when loading skills that should replace existing ones
+
+Source is optional and can be used to track where it came from and define behavior if the skill no longer becomes valid for the run. See `registerVirtualSkillSource` for more info on source and behavior.
+
+Returns true if successfully applied
+
+**Example:**
+
+```lua
+local pilot = Game:GetSquadPilots()[1]
+
+-- Add nimble as the virtual skill
+cplus_plus_ex:applyVirtualSkillIdsToPilot(pilot, {id="RrNimle", source="ManualOverride")})
+```
+
 ## addRandomVirtualSkillsToPilot
 
-- `int` `cplus_plus_ex:addRandomVirtualSkillsToPilot(pilot, count)`
+- `int` `cplus_plus_ex:addRandomVirtualSkillsToPilot(pilot, count, source)`
 
 | Argument name | Type | Description |
 | --- | --- | --- |
 | `pilot` | Pilot | memhack Pilot struct |
 | `count` | number | Number of random virtual skills to add |
+| `source` | string | Optional. Source of the virtual skill for tracking/invalidation behavior |
 
 Randomly selects and adds virtual skills to the pilot based on:
 - Configuration weights
 - Skill constraints (exclusions, reusability, slot restrictions)
 - Available enabled skills that can be virtual
+
+Source is optional and can be used to track where it came from and define behavior if the skill no longer becomes valid for the run. See `registerVirtualSkillSource` for more info on source and behavior.
 
 Returns the count of skills successfully added (may be less than requested if constraints are violated).
 
