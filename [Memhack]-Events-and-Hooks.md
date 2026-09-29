@@ -61,6 +61,29 @@ end)
 
 **Note**: There is a maximum iteration limit to prevent infinite loops. If hooks modify state in a circular way, an error will be raised after too many iterations.
 
+### Priorities
+
+Lower priority values run first.
+
+| Constant | Value | Role |
+| --- | --- | --- |
+| `memhack.hooks.INTERNAL_PRIORITY` | `0` | Used by memhack for event dispatch wrappers |
+| `memhack.hooks.DEFAULT_PRIORITY` | `100` | Default when `priority` is omitted |
+
+Optional second argument on both registration paths:
+
+```lua
+memhack:addPilotChangedHook(function(pilot, changes)
+    -- ...
+end, 50)  -- runs before DEFAULT_PRIORITY (100)
+
+memhack.events.onPilotChanged:subscribe(function(pilot, changes)
+    -- ...
+end, 50)
+```
+
+If `priority` is omitted, `DEFAULT_PRIORITY` (100) is used. Priority must be a number.
+
 ## Events vs Hooks
 
 Each trigger can be used as a event or a hook
