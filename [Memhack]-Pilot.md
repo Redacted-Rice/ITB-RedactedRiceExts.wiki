@@ -52,6 +52,9 @@ These are functions that draw from the data in the struct or set the data in the
 - [getLvlUpSkillsPtr](#getLvlUpSkillsPtr)
 - [setLvlUpSkill](#setLvlUpSkill)
 - [setLvlUpSkillsPtr](#setLvlUpSkillsPtr)
+- [getPower](#getPower)
+- [getPowerList](#getPowerList)
+- [setPowerList](#setPowerList)
 - [getPrevTimelines](#getPrevTimelines)
 - [setPrevTimelines](#setPrevTimelines)
 
@@ -435,6 +438,68 @@ Example:
 ```lua
 -- Don't use this unless you know what you're doing
 pilot:setLvlUpSkillsPtr(0x12345678)
+```
+
+## getPower
+
+- `Vector` `Pilot:getPower()`
+
+Returns the innate skill power-core [[Vector | [Memhack] Vector]] at offset `0x24C` (`noSetter` on the field — modify via the list helpers below). Elements are Core Types defined in [[ Constants | [Memhack] Constants]].
+
+Prefer `getPowerList` / `setPowerList` / `setPowerListSlot` for normal use.
+
+## getPowerList
+
+- `table or nil` `Pilot:getPowerList()`
+
+Returns a 1-indexed Lua list of `memhack.CORE_TYPE_*` ints from the power vector, or `nil` if the vector is unavailable. Does not grow the vector. `memhack.CORE_TYPE_*` are defined in [[ Constants | [Memhack] Constants]]
+
+Example:
+
+```lua
+local power = pilot:getPowerList()
+if power then
+    for i, coreType in ipairs(power) do
+        LOG(string.format("Power slot %d = %d", i, coreType))
+    end
+end
+```
+
+## setPowerList
+
+- `boolean` `Pilot:setPowerList(values)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `values` | table | List of `memhack.CORE_TYPE_*` ints. `#values` must match the live vector size |
+
+Writes the full power list. Returns `false` if the vector is missing, `values` is not a table, or the size does not match. Does not grow or shrink the vector. `memhack.CORE_TYPE_*` are defined in [[ Constants | [Memhack] Constants]]
+
+Example:
+
+```lua
+local power = pilot:getPowerList()
+if power and #power >= 1 then
+    power[1] = memhack.CORE_TYPE_SKILL_BONUS
+    pilot:setPowerList(power)
+end
+```
+
+## setPowerListSlot
+
+- `boolean` `Pilot:setPowerListSlot(slotIndex, value)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `slotIndex` | int | 1-based index into the power vector |
+| `value` | int | `memhack.CORE_TYPE_*`|
+
+Sets a single slot. Returns `false` if the vector is missing or the index is out of range. Does not grow the vector. `memhack.CORE_TYPE_*` are defined in [[ Constants | [Memhack] Constants]]
+
+Example:
+
+```lua
+pilot:setPowerListSlot(1, memhack.CORE_TYPE_SKILL_BONUS)
 ```
 
 ## getPrevTimelines
