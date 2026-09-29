@@ -14,7 +14,8 @@ CPLUS+ Ex is an extension that allows customizing the Pilot Level Up Skills (oft
   * [Skill States](#Skill-States)
   * [Exclusions and Inclusions](#Exclusions-and-Inclusions)
   * [Groups](#Groups)
-  * [SaveVal](#SaveVal)
+  * [Pilot UID](#Pilot-UID)
+  * [Internal Skills](#Internal-Skills)
 
 ## Overview
 
@@ -57,7 +58,10 @@ CPLUS+ Ex also features a "Modify Pilot Abilities" option in Mod Content which d
 - [[Skill Constraints | [CPLUS plus ex] Skill Constraints]] - Define addition functions for when skills can't be selected
 - [[Skill Selection | [CPLUS plus ex] Skill Selection]] - Choose skills for pilots
 - [[Time Traveler | [CPLUS plus ex] Time Traveler]] - Information on the time traveler pilot (if there is one)
-
+- [[Pilot UID | [CPLUS plus ex] Pilot UID]] - Per-instance pilot identity for persistence
+- [[Extra Info UI | [CPLUS plus ex] Extra Info UI]] - Hangar panel for virtual / custom icons
+- [[Pilot Overrides | [CPLUS plus ex] Pilot Overrides]] - Virtual skill support through memhack Pilot APIs
+- [[Utils | [CPLUS plus ex] Utils]] - Display name, portrait, and cyborg helpers
 ### Hooks
 
 - [[Events/Hooks | [CPLUS plus ex] Events and Hooks]] - Events fired when skill states change (i.e. they become active)
@@ -147,3 +151,18 @@ SaveVal is used by the game to save the level up skill to the saveData file. It 
 - Use `-1` for automatic assignment (recommended)
 - Vanilla skills use 0-13
 - Other values are converted to 0 or 13 by vanilla save game behavior, whichever is closer
+
+### Pilot UID
+
+Pilot ID alone is not unique when multiple pilots share the same type. CPLUS+ uses a **Pilot UID** (`pilotId:sv1:sv2` from the saveVal pair on slots 1 and 2) so per pilot skill data stays attached to the correct instance across wrapper recreation and saves.
+
+Persistent tables are keyed by UID:
+
+- `GAME.cplus_plus_ex.pilotSkills[uid]`
+- `GAME.cplus_plus_ex.pilotVirtualSkills[uid]`
+
+When skills are applied/swapped on slots 1–2, saveVals are treated as UID tokens and preserved. See [[Pilot UID | [CPLUS plus ex] Pilot UID]] for full API and minting details.
+
+### Internal Skills
+
+Skills registered with `internalSkill = true` can still be set explicitly via `applySkillIdsToPilot`, but are omitted from the Modify Pilot Abilities UI and from random assignment pools (`getAssignableSkillIds`). Use `cplus_plus_ex:isInternalSkill(skillOrId)` to check. See [[Skill Registration | [CPLUS plus ex] Skill Registration]].
