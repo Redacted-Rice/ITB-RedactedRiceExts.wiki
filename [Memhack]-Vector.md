@@ -27,10 +27,16 @@ These are functions that draw from the data in the struct or set the data in the
 - [getPtrAt](#getPtrAt)
 - [getPtrsRange](#getPtrsRange)
 - [getPtrsAll](#getPtrsAll)
+- [getIntSize](#getIntSize)
+- [getIntAt](#getIntAt)
+- [setIntAt](#setIntAt)
+- [getIntList](#getIntList)
+- [setIntList](#setIntList)
 
 ### Constants
 
 - [PTR_SIZE](#PTR_SIZE)
+- [INT_SIZE](#INT_SIZE)
 
 ## getHeadPtr
 
@@ -135,8 +141,75 @@ local allPtrs = vec:getPtrsAll()
 LOG("Vector has " .. #allPtrs .. " elements")
 ```
 
+Constant representing the size of a pointer in bytes (4 bytes for 32-bit).
+
+## getIntSize
+
+- `number` `Vector:getIntSize()`
+
+Returns the number of int elements. Uses the same 4-byte stride as `PTR_SIZE` / `INT_SIZE` on this build (`(next - head) / INT_SIZE`). Used for int-backed vectors such as [[Pilot | [Memhack] Pilot]] innate power lists.
+
+## getIntAt
+
+- `number` `Vector:getIntAt(index)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `index` | number | 1-based index |
+
+Reads the int at the given index.
+
+## setIntAt
+
+- `boolean` `Vector:setIntAt(index, value)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `index` | number | 1-based index |
+| `value` | number | Int to write |
+
+Writes an int at the index. Returns `false` if the index is out of range (`< 1` or `> getIntSize()`). Does **not** grow the vector.
+
+## getIntList
+
+- `table` `Vector:getIntList()`
+
+Returns a 1-indexed Lua table of all int elements.
+
+Example:
+
+```lua
+local power = pilot:getPower():getIntList()
+-- Same result as pilot:getPowerList()
+```
+
+## setIntList
+
+- `boolean` `Vector:setIntList(values)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `values` | table | 1-indexed list of ints |
+
+Writes all ints. Requires `#values` to equal `getIntSize()`. Returns `false` if `values` is not a table or the size does not match. Does **not** grow or shrink the vector.
+
+Example:
+
+```lua
+local vec = pilot:getPower()
+local list = vec:getIntList()
+list[1] = memhack.CORE_TYPE_SKILL_BONUS
+vec:setIntList(list)
+```
+
 ## PTR_SIZE
 
 - `number` = 4
 
 Constant representing the size of a pointer in bytes (4 bytes for 32-bit).
+
+## INT_SIZE
+
+- `number` = 4
+
+Constant representing the size of an int element in bytes (same stride as `PTR_SIZE` on this build).
