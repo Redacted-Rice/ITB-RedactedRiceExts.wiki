@@ -15,6 +15,8 @@ The extension automatically tracks changes to some of these structures and fires
 - Type-safe getters and setters for memory structures
 - Parent tracking to maintain object relationships
 - Memory Analyzer and Scanner for searching Game memory
+- Skill core sync and mech/pilot power core APIs
+- Hook priorities
 
 ## Memhack Functionality
 
@@ -36,6 +38,7 @@ With the [[Memhack Struct Manager | [Memhack] Struct Manager]], the following st
 - [[Pilot|[memhack] pilot]]
 - [[PilotLvlUpSkillsArray|[memhack] PilotLvlUpSkillsArray]]
 - [[PilotLvlUpSkill|[memhack] PilotLvlUpSkill]]
+- [[BoardPawn | [Memhack] BoardPawn]]
 
 - [[Board|[memhack] Board]]
 - [[GameMap|[memhack] GameMap]]
@@ -48,6 +51,12 @@ With the [[Memhack Struct Manager | [Memhack] Struct Manager]], the following st
 - [[ItBString|[memhack] ItBString]]
 - [[Point|[memhack] Point]]
 - [[Vector|[memhack] Vector]]
+
+### Subsystems
+
+- [[Skill Core Sync | [Memhack] Skill Core Sync]] — keeps bonus cores consistent across load / mission start / end
+- [[State Tracker | [Memhack] State Tracker]] — set vs memory skill bonus values and change detection
+- [[Constants | [Memhack] Constants]] — Constants used by memhack
 
 ### Other Useful Stuff
 This is some other useful stuff included in Memhack that is probably not particularly relevant for an every day modder
