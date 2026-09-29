@@ -55,6 +55,7 @@ These are functions that draw from the data in the struct or set the data in the
 - [getPower](#getPower)
 - [getPowerList](#getPowerList)
 - [setPowerList](#setPowerList)
+- [setPowerListSlot](#setPowerListSlot)
 - [getPrevTimelines](#getPrevTimelines)
 - [setPrevTimelines](#setPrevTimelines)
 
