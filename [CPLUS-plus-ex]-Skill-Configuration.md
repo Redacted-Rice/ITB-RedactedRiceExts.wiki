@@ -10,12 +10,12 @@ Functions for configuring registered skills
 - [enableGroup](#enableGroup)
 - [disableGroup](#disableGroup)
 - [getEnabledSkillsSet](#getEnabledSkillsSet)
-- [getAllowedReusability](#getAllowedReusabilityonfig)
+- [getAllowedReusability](#getAllowedReusability)
 - [getGroup](#getGroup)
-- [listGroup](#listGroup)
+- [listGroups](#listGroups)
 - [saveConfiguration](#saveConfiguration)
 - [loadConfiguration](#loadConfiguration)
-- [resetToDefaults](#resetToDefaultsillConfig)
+- [resetToDefaults](#resetToDefaults)
 
 ---
 
@@ -54,34 +54,36 @@ cplus_plus_ex:setSkillConfig("PowerfulSkill", {
 
 ## enableSkill
 
-- `void` `cplus_plus_ex:enableSkill(skillId)`
+- `void` `cplus_plus_ex:enableSkill(skillId, forceApply)`
 
 | Argument name | Type | Description |
 | --- | --- | --- |
 | `skillId` | string | The skill ID to enable |
+| `forceApply` | bool | Optional. After configuration has been loaded from save, calls no-op unless `forceApply` is true (UI uses force). Default false. |
 
 Enables a skill, making it available for selection.
 
 Example:
 
 ```lua
-cplus_plus_ex:enableSkill("Reactor")
+cplus_plus_ex:enableSkill("Reactor", true)
 ```
 
 ## disableSkill
 
-- `void` `cplus_plus_ex:disableSkill(skillId)`
+- `void` `cplus_plus_ex:disableSkill(skillId, forceApply)`
 
 | Argument name | Type | Description |
 | --- | --- | --- |
 | `skillId` | string | The skill ID to disable |
+| `forceApply` | bool | Optional. After configuration has been loaded from save, calls no-op unless `forceApply` is true (UI uses force). Default false. |
 
 Disables a skill, preventing it from being selected.
 
 Example:
 
 ```lua
-cplus_plus_ex:disableSkill("Grid")
+cplus_plus_ex:disableSkill("Grid", true)
 ```
 
 ## enableGroup
@@ -113,7 +115,7 @@ Disables a group - i.e. will not apply constraints
 Example:
 
 ```lua
-cplus_plus_ex:disableGroup("Add HP")
+cplus_plus_ex:disableGroup("Add Health")
 ```
 
 ## getEnabledSkillsSet
@@ -170,9 +172,9 @@ Current configs table
 Example:
 
 ```lua
-local add_hp = cplus_plus_ex:getGroup("Add HP")
+local add_hp = cplus_plus_ex:getGroup("Add Health")
 if add_hp then
-    LOG("Group Add HP was created")
+    LOG("Group Add Health was created")
 end
 ```
 
