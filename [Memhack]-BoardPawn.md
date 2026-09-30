@@ -4,7 +4,7 @@ The Memhack BoardPawn struct represents a pawn (BoardPawn) in game memory and pr
 
 It has the standard [[Base Struct | [Memhack] Base Struct]] functions/fields.
 
-**Note**: `pilot` uses a smart ("double") pointer pattern like other pilot pointers in the game. Pointer fields here use `noSetter` — there is no generated setter for the pointer itself. Mech core ints are read/written through the pointed-to addresses via `get/set HpCore` and `get/set MoveCore`.
+**Note**: `pilot` uses a smart ("double") pointer pattern like other pilot pointers in the game. Pointer fields here use `noSetter` - there is no generated setter for the pointer itself. Mech core ints are read/written through the pointed-to addresses via `get/set HpCore` and `get/set MoveCore`.
 
 ## Table of Contents
 
