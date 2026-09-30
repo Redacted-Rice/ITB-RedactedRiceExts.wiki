@@ -15,7 +15,7 @@ When you define a struct, the Struct Manager:
 
 ## How Structs Are Defined
 
-Structs are defined using `memhack.structManager:define()` (colon — method call):
+Structs are defined using `memhack.structManager:define()` (colon - method call):
 
 ```lua
 local MyStruct = memhack.structManager:define("MyStruct", {
@@ -110,7 +110,7 @@ name = { offset = 0x14, type = "struct", subType = "ItBString" }
 ```
 
 Generates:
-- `getName()` → `ItBString` - Returns wrapped struct at field address
+- `getName()` -> `ItBString` - Returns wrapped struct at field address
 - **No setter** - Setters should be defined in the returned struct
 
 ### For Strings
