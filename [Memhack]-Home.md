@@ -9,7 +9,7 @@ The extension automatically tracks changes to some of these structures and fires
 
 ## Key Features
 
-- Seemless integration into the Game objects (like done for the main ItB modding extensions)
+- Seamless integration into the Game objects (like done for the main ItB modding extensions)
 - Direct memory access to pilot data, scores, reputation, and storage
 - Change tracking for Pilots and Pilot Level Up Skills with automatic hook firing
 - Type-safe getters and setters for memory structures
