@@ -9,6 +9,9 @@ Pilot display and cyborg helper APIs exposed by CPLUS+. Internal table helpers (
 - [getTechnoVekPawn](#getTechnoVekPawn)
 - [isCyborg](#isCyborg)
 - [isFlyingCyborg](#isFlyingCyborg)
+- [isBurrowerCyborg](#isBurrowerCyborg)
+- [isJumperCyborg](#isJumperCyborg)
+- [isTeleporterCyborg](#isTeleporterCyborg)
 
 ## getPilotDisplayName
 
@@ -103,12 +106,66 @@ end
 | --- | --- | --- |
 | `pilotId` | string | Pilot id |
 
-True if the pilot is a cyborg and the TechnoVek pawn has `Flying == true`.
+True if the pilot is a cyborg and the TechnoVek pawn has a truthy `Flying` flag.
 
 Example:
 
 ```lua
 if cplus_plus_ex.isFlyingCyborg(pilotId) then
     LOG("Flying cyborg")
+end
+```
+
+## isBurrowerCyborg
+
+- `bool` `cplus_plus_ex.isBurrowerCyborg(pilotId)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `pilotId` | string | Pilot id |
+
+True if the pilot is a cyborg and the TechnoVek pawn has a truthy `Burrows` flag.
+
+Example:
+
+```lua
+if cplus_plus_ex.isBurrowerCyborg(pilotId) then
+    LOG("Burrower cyborg")
+end
+```
+
+## isJumperCyborg
+
+- `bool` `cplus_plus_ex.isJumperCyborg(pilotId)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `pilotId` | string | Pilot id |
+
+True if the pilot is a cyborg and the TechnoVek pawn has a truthy `Jumper` flag.
+
+Example:
+
+```lua
+if cplus_plus_ex.isJumperCyborg(pilotId) then
+    LOG("Jumper cyborg")
+end
+```
+
+## isTeleporterCyborg
+
+- `bool` `cplus_plus_ex.isTeleporterCyborg(pilotId)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `pilotId` | string | Pilot id |
+
+True if the pilot is a cyborg and the TechnoVek pawn has a truthy `Teleporter` flag.
+
+Example:
+
+```lua
+if cplus_plus_ex.isTeleporterCyborg(pilotId) then
+    LOG("Teleporter cyborg")
 end
 ```
