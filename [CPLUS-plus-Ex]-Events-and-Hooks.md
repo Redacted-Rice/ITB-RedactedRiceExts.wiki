@@ -16,15 +16,15 @@ CPLUS+ Ex fires events when skill states change. These events allow mods to resp
 
 Each trigger can be used as a event or a hook
 
-1. Event Object - cplus_plus.events.on<EventName>:subscribe(callback) - [ModLoader Event](https://github.com/itb-community/ITB-ModLoader/wiki/Event-system) subscription pattern that is never cleared
-2. Hook Function - cplus_plus:add<EventName>Hook(callback) - Hook registration cleared each time mods are loaded
+1. Event Object - `cplus_plus_ex.events.on<EventName>:subscribe(callback)` - [ModLoader Event](https://github.com/itb-community/ITB-ModLoader/wiki/Event-system) subscription pattern that is never cleared
+2. Hook Function - `cplus_plus_ex:add<EventName>Hook(callback)` - Hook registration cleared each time mods are loaded (singular `Hook`, not `Hooks`)
 
 # CPLUS+ Ex Triggers
 
 ## SkillEnabled
 
-**Event:** `cplus_plus.events.onSkillEnabled:subscribe(callback)`  
-**Hook:** `cplus_plus:addSkillEnabledHooks(callback)`
+**Event:** `cplus_plus_ex.events.onSkillEnabled:subscribe(callback)`  
+**Hook:** `cplus_plus_ex:addSkillEnabledHook(callback)`
 
 Fired when a skill is enabled or disabled in configuration.
 
@@ -36,7 +36,7 @@ Fired when a skill is enabled or disabled in configuration.
 
 ### Using the Event
 ```lua
-cplus_plus.events.onSkillEnabled:subscribe(function(skillId, isEnabled)
+cplus_plus_ex.events.onSkillEnabled:subscribe(function(skillId, isEnabled)
     LOG("Skill " .. skillId .. " is now " .. (isEnabled and "enabled" or "disabled"))
 end)
 ```
@@ -44,7 +44,7 @@ end)
 ## SkillInRun
 
 **Event:** `cplus_plus_ex.events.onSkillInRun:subscribe(callback)`  
-**Hook:** `cplus_plus_ex:addSkillInRunHooks(callback)`
+**Hook:** `cplus_plus_ex:addSkillInRunHook(callback)`
 
 Fired when a skill is added to or removed for any pilot in this run (in mech or in storage/pod/perfect island reward).
 
@@ -66,7 +66,7 @@ end)
 ## SkillActive
 
 **Event:** `cplus_plus_ex.events.onSkillActive:subscribe(callback)`  
-**Hook:** `cplus_plus_ex:addSkillActiveHooks(callback)`
+**Hook:** `cplus_plus_ex:addSkillActiveHook(callback)`
 
 Fired when a skill becomes active or inactive (pilot enters/leaves mech or on level up).
 
@@ -109,7 +109,7 @@ end)
 ## SkillsSelected
 
 **Event:** `cplus_plus_ex.events.onSkillsSelected:subscribe(callback)`  
-**Hook:** `cplus_plus_ex:addSkillsSelectedHooks(callback)`
+**Hook:** `cplus_plus_ex:addSkillsSelectedHook(callback)`
 
 Fired for each pilot BEFORE their skills are applied to memory in between the pre and post AssigningLvlUpSkills events
 
@@ -159,7 +159,7 @@ See sgt. Drake for an actual example
 | --- | --- | --- |
 | `ui` | table | The UI object for adding info to |
 | `pawn` | BoardPawn | Vanilla pawn object of the selected pawn |
-| `pilot ` | Pilot | memhack Pilot of the pawn or nil if no pilot |
+| `pilot` | Pilot | memhack Pilot of the pawn or nil if no pilot |
 
 ### Using the Event
 
