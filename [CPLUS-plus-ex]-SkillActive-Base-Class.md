@@ -7,7 +7,8 @@ Base class for pilot skills that need to perform custom actions while active. Au
 ```lua
 local mySkill = cplus_plus_ex.baseClasses.SkillActive:new{
     id = "MyEventSkill",
-    name = "Event-Driven Skill",
+    shortName = "Event Skill",
+    fullName = "Event-Driven Skill",
     description = "Reacts to game events"
 }
 
@@ -27,10 +28,12 @@ function mySkill:setupEffect()
     end))
 end
 
--- Register in your mod's load() function
+function mod:init()
+    cplus_plus_ex:registerSkill("Custom", mySkill)
+end
+
 function mod:load()
     mySkill:baseInit()
-    cplus_plus_ex:registerSkill(mySkill)
 end
 ```
 
