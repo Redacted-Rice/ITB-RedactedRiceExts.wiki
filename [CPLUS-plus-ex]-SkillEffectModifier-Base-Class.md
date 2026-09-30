@@ -221,9 +221,9 @@ Registering with `SkillEffectModifier:new{}`, you can include any of the standar
 
 On `setupEffect()`, this class bridges CPLUS+ pilot-skill state into that lib by subscribing to:
 
-1. `damageModifierLib.events.onSkillEffectModify` → calls `modifySpaceDamage(...)`
-2. `damageModifierLib.events.onEvaluatingDeadly` → calls `modifyKillDamage(...)` (unless `modifiesKillDamage = false`)
-3. `damageModifierLib.events.onSkillEffectEvaluated` → calls `SkillEffectEvaluated(phase)` and appends returned damages
+1. `damageModifierLib.events.onSkillEffectModify` -> calls `modifySpaceDamage(...)`
+2. `damageModifierLib.events.onEvaluatingDeadly` -> calls `modifyKillDamage(...)` (unless `modifiesKillDamage = false`)
+3. `damageModifierLib.events.onSkillEffectEvaluated` -> calls `SkillEffectEvaluated(phase)` and appends returned damages
 
 Subscriptions use the skill's `priority` (lower runs first). `clearEvents()` unsubscribes those handlers and then clears SkillActive events.
 
