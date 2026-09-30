@@ -15,7 +15,7 @@ API for registering custom level up skills with CPLUS+ Ex.
 - [registerSkillExclusion](#registerSkillExclusion)
 - [registerSkillToGroup](#registerSkillToGroup)
 - [getRegisteredSkillInfo](#getRegisteredSkillInfo)
-
+- [isInternalSkill](#isInternalSkill)
 
 ## Pilot Functions
 
@@ -64,7 +64,7 @@ local customSkill = cplus_plus_ex.baseClasses.SkillActive:new{
 
 ## registerSkill
 
-- `void` `cplus_plus_ex:registerSkill(category, idOrTable, shortName, fullName, description, bonuses, skillType, saveVal, reusability, weight)`
+- `void` `cplus_plus_ex:registerSkill(category, idOrTable, shortName, fullName, description, bonuses, skillType, defaultReusability, reusabilityLimit, slotRestriction, weight, icon, constraints)`
 
 | Argument name | Type | Description |
 | --- | --- | --- |
@@ -75,7 +75,6 @@ local customSkill = cplus_plus_ex.baseClasses.SkillActive:new{
 | `description` | string | Localization key for description (required) |
 | `bonuses` | table | Table of stat bonuses (optional, default: all 0s) |
 | `skillType` | string | "default" or "inclusion". See [Key Concepts: Exclusions and Inclusions](https://github.com/Redacted-Rice/ITB-RedactedRiceExts/wiki/%5BCPLUS-plus-ex%5D-Home#exclusions-and-inclusions). (optional, default: "default") |
-| `saveVal` | int | Save value 0-13 or -1 for auto. See [Key Concpets: SaveVal](https://github.com/Redacted-Rice/ITB-RedactedRiceExts/wiki/%5BCPLUS-plus-ex%5D-Home#saveval) (optional, default: -1) |
 | `defaultReusability` | int | See [Key Concepts: Reusability](https://github.com/Redacted-Rice/ITB-RedactedRiceExts/wiki/%5BCPLUS-plus-ex%5D-Home#level-up-skill-reusability) (optional, default: PER_PILOT) |
 | `reusabilityLimit` | int | The most reusability allowed/supported by code. See [Key Concepts: Reusability](https://github.com/Redacted-Rice/ITB-RedactedRiceExts/wiki/%5BCPLUS-plus-ex%5D-Home#level-up-skill-reusability) (optional, default: PER_PILOT) |
 | `slotRestriction` | int | See [Key Concepts: Slot Restriction](https://github.com/Redacted-Rice/ITB-RedactedRiceExts/wiki/%5BCPLUS-plus-ex%5D-Home#slot-restrictions)(optional, default: ANY) |
@@ -119,7 +118,6 @@ cplus_plus_ex:registerSkill("Custom", {
     fullName = "My_Skill_Name",
     description = "My_Skill_Desc",
     bonuses = {health = 2, move = 1},
-    saveVal = -1,
     reusability = cplus_plus_ex.REUSABLILITY.PER_PILOT,
     weight = 1.0
 })
@@ -193,7 +191,7 @@ cplus_plus_ex:registerSquadSkillExclusions("starwars_rebels", {"RrPontoons", "Rr
 
 ## registerSquadSkillInclusions
 
-- `void` `cplus_plus_ex:registerPilotSkillInclusions(squadId, skillIds)`
+- `void` `cplus_plus_ex:registerSquadSkillInclusions(squadId, skillIds)`
 
 | Argument name | Type | Description |
 | --- | --- | --- |
@@ -209,7 +207,7 @@ Example:
 cplus_plus_ex:registerSquadSkillInclusions("redactedrice_stormbreakers", "RrAvoidEnvironment")
 
 -- Multiple inclusions
-cplus_plus_ex:registerPilotSkillInclusions("radiationSquad", {"RrGainRadiation", "RrDoubleRadiation"})
+cplus_plus_ex:registerSquadSkillInclusions("radiationSquad", {"RrGainRadiation", "RrDoubleRadiation"})
 ```
 
 ## registerSkillExclusion
@@ -249,8 +247,8 @@ Example:
 
 ```lua
 -- Prevent redundant bonuses
-cplus_plus_ex:registerSkillToGroup("HealthPlus", "Add HP")
-cplus_plus_ex:registerSkillToGroup("Health", "Add HP")
+cplus_plus_ex:registerSkillToGroup("HealthPlus", "Add Health")
+cplus_plus_ex:registerSkillToGroup("Health", "Add Health")
 ```
 
 ## getRegisteredSkillInfo
@@ -268,6 +266,25 @@ Example:
 
 ```lua
 -- Prevent redundant bonuses
-cplus_plus_ex:registerSkillToGroup("HealthPlus", "Add HP")
-cplus_plus_ex:registerSkillToGroup("Health", "Add HP")
+cplus_plus_ex:registerSkillToGroup("HealthPlus", "Add Health")
+cplus_plus_ex:registerSkillToGroup("Health", "Add Health")
 ```
+
+## isInternalSkill
+
+- `bool` `cplus_plus_ex:isInternalSkill(skillOrId)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `skillOrId` | string or table | Skill id string, or a registered skill table |
+
+Returns true if the skill was registered with `internalSkill = true`.
+
+Example:
+
+```lua
+if cplus_plus_ex:isInternalSkill("MyHiddenSkill") then
+    LOG("Hidden from UI/random pools")
+end
+```
+
