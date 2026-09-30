@@ -10,8 +10,8 @@ For day to day modding you usually use [[PilotLvlUpSkill | [Memhack] PilotLvlUpS
 
 When a pilot reaches level 2, cores/grid (and related) bonuses from both skills can be **combined into skill 1 in memory** for the actual game effect, while each skill still needs to remember what was **set** on it.
 
-- **Set values** — what external code should see for `healthBonus`, `coresBonus`, `gridBonus`, `moveBonus` (tracked in `stateTracker._skillSetValues` by skill address)
-- **Memory values** — what is actually written in the skill struct (may be the combined total on skill 1)
+- **Set values** - what external code should see for `healthBonus`, `coresBonus`, `gridBonus`, `moveBonus` (tracked in `stateTracker._skillSetValues` by skill address)
+- **Memory values** - what is actually written in the skill struct (may be the combined total on skill 1)
 
 Public skill getters use `getSkillSetValue` so callers see the set value. Public setters call `setSkillSetValue` then `pilot:_combineBonuses()`, which writes the appropriate memory values. Raw memory access uses the hidden `_get*` / `_set*` getters/setters on [[PilotLvlUpSkill | [Memhack] PilotLvlUpSkill]].
 
@@ -25,7 +25,7 @@ Public skill getters use `getSkillSetValue` so callers see the set value. Public
 
 ### Change Tracking (internal)
 
-State Tracker also captures/compares pilot and skill state, fires [[Events and Hooks | [Memhack] Events and Hooks]], wraps hook firing for reentrancy, and cleans stale trackers. Those paths are used by memhack itself (for example on save / console toggle / game enter-leave). Most mods should subscribe to hooks rather than calling the tracker’s change-check entry points.
+State Tracker also captures/compares pilot and skill state, fires [[Events and Hooks | [Memhack] Events and Hooks]], wraps hook firing for reentrancy, and cleans stale trackers. Those paths are used by memhack itself (for example on save / console toggle / game enter-leave). Most mods should subscribe to hooks rather than calling the tracker's change-check entry points.
 
 ## getSkillSetValue
 
@@ -56,7 +56,7 @@ local cores = memhack.stateTracker:getSkillSetValue(skill, "coresBonus")
 | `field` | string | One of `"healthBonus"`, `"coresBonus"`, `"gridBonus"`, `"moveBonus"` |
 | `value` | number | Value external code should see for this field |
 
-Records the set value for the skill address. Does not write memory by itself — [[PilotLvlUpSkill | [Memhack] PilotLvlUpSkill]] setters call this, then `_combineBonuses()` (or the raw `_set*` path if there is no parent pilot) to update memory.
+Records the set value for the skill address. Does not write memory by itself - [[PilotLvlUpSkill | [Memhack] PilotLvlUpSkill]] setters call this, then `_combineBonuses()` (or the raw `_set*` path if there is no parent pilot) to update memory.
 
 Example:
 
