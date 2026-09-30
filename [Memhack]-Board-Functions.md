@@ -10,15 +10,15 @@ This page describes functions added to the `Board ` class by memhack.
 
 ## GetMemhackObj
 
-- `GameMap` `Game:GetMemhackObj()`
+- `Board` `Board:GetMemhackObj()`
 
-Returns a memhack GameMap struct for the Game object. This provides access to lower-level game state.
-Generally not needed outside of the GameMap functions implemented here.
+Returns a memhack Board struct for the Board object. This provides access to board level memory (e.g. pod landing location).
+Generally not needed outside of the Board functions implemented here.
 
 Example:
 
 ```lua
-local gameMap = Game:GetMemhackObj()
+local board = Board:GetMemhackObj()
 ```
 
 ## GetPodLandingPoint
@@ -36,17 +36,17 @@ LOG("If a pod spawns it will land at point " .. tostring(podLanding))
 
 ## SetPodLandingPoint
 
-- `void` `Game:SetPodLandingPoint(point)`
+- `void` `Board:SetPodLandingPoint(point)`
 
 | Argument name | Type | Description |
 | --- | --- | --- |
-| `point` | Point | The point to set for a pod to land if one is spawned |
+| `point` | Point | Native Point userdata for where a pod should land if one spawns |
 
-Sets the pods landing location to the passed point so that if it spawns it will land there
+Sets the pod landing location so that if a pod spawns it will land there. Internally calls `Board:GetMemhackObj():setPodLandingLoc(point)`.
 
 Example:
 
 ```lua
-Board:SetPodLandingLoc(Point(7,7))
+Board:SetPodLandingPoint(Point(7,7))
 LOG("If a pod spawns it will land in the bottom left corner")
 ```
