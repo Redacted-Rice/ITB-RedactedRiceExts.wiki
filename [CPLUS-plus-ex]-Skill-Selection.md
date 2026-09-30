@@ -11,6 +11,9 @@ Modders generally are not expected to use these but they may be helpful for test
 - [applySkillsToAllPilots](#applySkillsToAllPilots)
 - [selectRandomSkill](#selectRandomSkill)
 - [selectRandomSkills](#selectRandomSkills)
+- [getAssignableSkillIds](#getAssignableSkillIds)
+- [markPerRunSkillAsUsed](#markPerRunSkillAsUsed)
+- [unmarkPerRunSkill](#unmarkPerRunSkill)
 - [canBeVirtualSkill](#canBeVirtualSkill)
 - [registerVirtualSkillSource](#registerVirtualSkillSource)
 - [addVirtualSkillToPilot](#addVirtualSkillToPilot)
@@ -130,6 +133,40 @@ local skills = cplus_plus_ex:selectRandomSkills(allSkills, pilot, 2)
 LOG("Selected skill " .. skills[1] .. " and skill " .. skills[2])
 ```
 
+## getAssignableSkillIds
+
+- `table` `cplus_plus_ex:getAssignableSkillIds()`
+
+Returns an array of enabled skill IDs eligible for random assignment. Internal skills (`internalSkill = true`) are omitted; they can still be set via `applySkillIdsToPilot`.
+
+Example:
+
+```lua
+local pool = cplus_plus_ex:getAssignableSkillIds()
+for _, skillId in ipairs(pool) do
+    LOG("Assignable: " .. skillId)
+end
+```
+
+## markPerRunSkillAsUsed
+
+- `void` `cplus_plus_ex:markPerRunSkillAsUsed(skillId)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `skillId` | string | Skill ID |
+
+Records a `PER_RUN` skill as assigned this run so it will not be selected again. No op for non per run skills. Call after a skill is applied, not during pool selection. CPLUS+ calls this automatically during normal assignment.
+
+## unmarkPerRunSkill
+
+- `void` `cplus_plus_ex:unmarkPerRunSkill(skillId)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `skillId` | string | Skill ID |
+
+Releases a per run claim so a pilot can keep or replace their own stored skill during revalidation. Used internally when validating existing skills. Rarely needed by mods.
 
 ## canBeVirtualSkill
 
