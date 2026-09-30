@@ -15,10 +15,10 @@ When you define a struct, the Struct Manager:
 
 ## How Structs Are Defined
 
-Structs are defined using `memhack.structManager.define()`:
+Structs are defined using `memhack.structManager:define()` (colon — method call):
 
 ```lua
-local MyStruct = memhack.structManager.define("MyStruct", {
+local MyStruct = memhack.structManager:define("MyStruct", {
     fieldName = { offset = 0x00, type = "int" },
     otherField = { offset = 0x04, type = "pointer", subType = "OtherStruct" },
 })
@@ -56,6 +56,7 @@ Each field definition can include these options:
 | `subType` | string or table | Type name for pointers/structs. For pointers, enables automatic wrapping. Can be a string (struct name) or table `{ type = "string", maxLength = X, lengthFn = fn }` for string/bytearray subTypes |
 | `hideGetter` | bool | If true, getter is prefixed with `_` (e.g., `_getXxx()`) |
 | `hideSetter` | bool | If true, setter is prefixed with `_` (e.g., `_setXxx()`) |
+| `noSetter` | bool | If true, **no** setter is generated at all (read-only field). Used widely (e.g. BoardPawn cores, GameMap fields, Vector size). |
 | `maxLength` | int | Required for `string` type fields if not supplying subType as a table. Max string length including null terminator. Also used in subType tables |
 | `length` | int | Required for `bytearray` type fields if not supplying subType as a table. Array length in bytes |
 | `lengthFn` | function | Optional function returning actual length to read. Used in subType tables with `maxLength` (e.g. string) |
@@ -129,17 +130,17 @@ Structs can optionally include validation to ensure memory addresses are valid:
 ### VTable Validation
 
 ```lua
-local Pilot = memhack.structManager.define("Pilot", layout, 0x004320d4)
+local SomeStruct = memhack.structManager:define("SomeStruct", layout, 0x004320d4)
 ```
 
 - Automatically verifies vtable pointer at offset 0
-- Adds hidden `vtable` field for accessing vtable value
+- Adds hidden `vtable` field / `getVtable` helpers when a numeric vtable address is passed
 - Used for C++ virtual objects with known vtable addresses
 
 ### Custom Validation
 
 ```lua
-local MyStruct = memhack.structManager.define("MyStruct", layout, function(instance)
+local MyStruct = memhack.structManager:define("MyStruct", layout, function(instance)
     -- Custom validation logic
     if instance:getSomeField() < 0 then
         return false, "Field cannot be negative"
@@ -149,7 +150,7 @@ end)
 ```
 
 - Allows custom validation logic
-- Must return `(success, errorMessage)`
+- Should return `(success, errorMessage)` from the validator
 
 All validation automatically includes:
 - Check that address is not nil or 0
@@ -165,10 +166,10 @@ All validation automatically includes:
 -- From a known address
 local pilot = memhack.structs.Pilot.new(0x12345678)
 
--- With validation
-local pilot, err = memhack.structs.Pilot.new(address, true)
+-- With validation: returns instance or nil (does not return err - failure is logged)
+local pilot = memhack.structs.Pilot.new(address, true)
 if not pilot then
-    LOG("Invalid pilot: " .. err)
+    LOG("Invalid pilot at address")
 end
 ```
 
@@ -219,7 +220,7 @@ Common functions and fields (including some optional ones like parent tracking) 
 Create an array of struct instances:
 
 ```lua
-local skills = memhack.structManager.array(
+local skills = memhack.structManager:array(
     memhack.structs.PilotLvlUpSkill,  -- Struct type
     baseAddress,                       -- Starting address
     2,                                 -- Count
