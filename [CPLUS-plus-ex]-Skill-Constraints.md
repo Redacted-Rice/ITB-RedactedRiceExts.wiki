@@ -22,9 +22,9 @@ Registers a custom constraint function. Constraint functions are called during s
 
 | Value | Behavior |
 | --- | --- |
-| `"inclusion"` | Only runs for inclusion-type skills. **OR** logic — at least one inclusion constraint must pass |
-| `"exclusion"` | Only runs for default/exclusion-type skills. **AND** logic — all must pass |
-| `"any"` or nil | Runs for **all** skills. **AND** logic — all must pass |
+| `"inclusion"` | Only runs for inclusion-type skills. **OR** logic. At least one inclusion constraint must pass |
+| `"exclusion"` | Only runs for default/exclusion-type skills. **AND** logic. All must pass |
+| `"any"` or nil | Runs for **all** skills. **AND** logic. All must pass |
 
 **Constraint function signature**:
 
