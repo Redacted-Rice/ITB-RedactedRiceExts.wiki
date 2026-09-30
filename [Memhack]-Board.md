@@ -1,6 +1,6 @@
 # Memhack Board
 
-The Memhack Boardstruct represents the game's Board when in a mission
+The Memhack Board struct represents the game's Board when in a mission
 
 It has the standard [[memhack base struct | [memhack] base struct]] functions/fields.
 
@@ -17,7 +17,7 @@ It has the standard [[memhack base struct | [memhack] base struct]] functions/fi
 These are functions that draw from the data in the struct or set the data in the struct
 
 - [getPodLandingLoc](#getPodLandingLoc)
-- [getPodLandingLocAsPoint](#getPodLandingLocAsPoint)
+- [getPodLandingAsPoint](#getPodLandingAsPoint)
 - [setPodLandingLoc](#setPodLandingLoc)
 
 ## getPodLandingLoc
@@ -29,21 +29,21 @@ Returns the [[Point | [Memhack] Point]] the pod will land (if one spawns) as a m
 Example:
 
 ```lua
-local game = Game:GetMemhackObj()
-local researchControl = game:getResearchControl()
-local storage = researchControl:getStorage()
+local board = Board:GetMemhackObj()
+local podLanding = board:getPodLandingLoc()
+LOG("Pod landing (memhack Point): " .. tostring(podLanding))
 ```
 
-## getPodLandingLocAsPoint
+## getPodLandingAsPoint
 
-- `[Native] Point` `Board:getPodLandingLocAsPoint()`
+- `[Native] Point` `Board:getPodLandingAsPoint()`
 
-Returns the Point the pod will land (if one spawns) as a native Point object as typically used in the Lua scripts
+Returns the Point the pod will land (if one spawns) as a native Point object as typically used in the Lua scripts.
 
 Example:
 
 ```lua
-local podLanding = Board:GetMemhackObj():getPodLandingLocAsPoint()
+local podLanding = Board:GetMemhackObj():getPodLandingAsPoint()
 LOG("If a pod spawns it will land at point " .. tostring(podLanding))
 ```
 
