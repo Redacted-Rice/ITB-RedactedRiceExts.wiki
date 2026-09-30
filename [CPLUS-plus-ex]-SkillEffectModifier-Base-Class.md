@@ -12,17 +12,27 @@ local mySkill = cplus_plus_ex.baseClasses.SkillEffectModifier:new{
     name = "Bonus Damage",
     description = "Adds +1 damage to all attacks",
     priority = 100  -- Optional: Lower values run first (default: 100)
+    modifiesKillDamage = true,  -- Optional, default true. Set false to skip IsDeadly registration
 }
 
 -- Override modifySpaceDamage to modify weapon effects
 function mySkill:modifySpaceDamage(source, attackingPawn, phase, spaceDamage, indexes, targetPawn)
-    if source == self.SOURCE_ATTACKER then
-        -- Only apply when attacker has the skill
-        spaceDamage.iDamage = spaceDamage.iDamage + 1
+    local newDamage = self:modifyKillDamage(source, attackingPawn, spaceDamage, indexes, targetPawn, spaceDamage.iDamage)
+    if newDamage == spaceDamage.iDamage then
+        return
     end
-    
-    -- Return nil, or a SpaceDamage, or array of SpaceDamage to add new effects
-    return nil
+    if source == self.SOURCE_ATTACKER then
+        spaceDamage.iDamage = newDamage
+        -- Side effects (icons, sScript, etc.) only belong here, not in modifyKillDamage
+    end
+end
+
+-- No side effects - used for Board:IsDeadly / GetModifiedDamage preview
+function mySkill:modifyKillDamage(source, attackingPawn, spaceDamage, indexes, targetPawn, currentDamage)
+    if source == self.SOURCE_ATTACKER then
+        return currentDamage + 1
+    end
+    return currentDamage
 end
 
 -- Register in your mod's load() function
@@ -34,62 +44,67 @@ end
 
 ## Methods to Override
 
-### modifySpaceDamage(source, attackingPawn, phase, spaceDamage, indexes, targetPawn)
 
-Called for each SpaceDamage in a weapon's effect list. You can modify the existing damage or return new damages to add.
+### modifySpaceDamage
+
+`modifySpaceDamage(source, attackingPawn, phase, spaceDamage, indexes, targetPawn)`
+
+Called for each SpaceDamage during skill/final effect builds. **Mutate `spaceDamage` in place. Do not return anything** (returns are ignored).
 
 **Parameters:**
 - `source` (string): Either `SOURCE_ATTACKER` or `SOURCE_TARGET`
-  - `SOURCE_ATTACKER`: The attacking pawn has this skill
-  - `SOURCE_TARGET`: The target pawn (at `spaceDamage.loc`) has this skill
+  - `SOURCE_ATTACKER`: The attacking pawn's pilot has this skill
+  - `SOURCE_TARGET`: The target pawn's pilot (at `spaceDamage.loc` after push/move tracking) has this skill
 - `attackingPawn` (Pawn): The pawn using the weapon
-- `phase` (number): One of the `PHASE_*` constants (see below)
-- `spaceDamage` (SpaceDamage): The damage object being processed - **you can modify this directly**
+- `phase` (number): One of `cplus_plus_ex.damageModifierLib.PHASE_*` (see Phases below)
+- `spaceDamage` (SpaceDamage): The damage object being processed - **modify this directly**
 - `indexes` (table): Array of skill slot numbers where this skill appears (e.g., `{1}`, `{2}`, or `{1, 2}`)
 - `targetPawn` (Pawn or nil): The pawn at `spaceDamage.loc`, if any
-
-**Returns:**
-- `nil`: No additional damages to add
-- `SpaceDamage`: Single additional damage to add to the effect
-- `table`: Array of SpaceDamage objects to add
 
 **Example - Modifying existing damage:**
 ```lua
 function mySkill:modifySpaceDamage(source, attackingPawn, phase, spaceDamage, indexes, targetPawn)
     if source == self.SOURCE_ATTACKER then
-        -- Double damage
         spaceDamage.iDamage = spaceDamage.iDamage * 2
     end
 end
 ```
 
-**Example - Adding new damage:**
+To add **new** SpaceDamages after the full pass, override `SkillEffectEvaluated` (not `modifySpaceDamage`).
+
+### modifyKillDamage
+
+`modifyKillDamage(source, attackingPawn, spaceDamage, indexes, targetPawn, currentDamage)`
+
+Called from DamageModifierLib / `Board:IsDeadly` preview (and typically from your `modifySpaceDamage` for consistent totals).
+
+**Returns:** Adjusted damage total (number). **No side effects** (no icons, `sScript`, etc.).
+
+Default implementation returns `currentDamage` unchanged.
+
+Set `modifiesKillDamage = false` on the skill table to skip `onEvaluatingDeadly` registration entirely.
+
 ```lua
-function mySkill:modifySpaceDamage(source, attackingPawn, phase, spaceDamage, indexes, targetPawn)
-    if source == self.SOURCE_ATTACKER and targetPawn and targetPawn:IsEnemy() then
-        -- Add smoke to target location
-        local smoke = SpaceDamage(spaceDamage.loc)
-        smoke.iSmoke = 1
-        return smoke
+function mySkill:modifyKillDamage(source, attackingPawn, spaceDamage, indexes, targetPawn, currentDamage)
+    if source == self.SOURCE_ATTACKER and spaceDamage.iDamage > 0 then
+        return currentDamage + 1
     end
+    return currentDamage
 end
 ```
 
-**Example - Adding multiple damages:**
+### SkillEffectEvaluated
+
+`SkillEffectEvaluated(phase)`
+
+Optional. Called **after** all SpaceDamages in a pass have been processed by all modifiers.
+
+**Returns:** `nil`, a single `SpaceDamage`, or an array of `SpaceDamage` to append. Derived effects are modifier-processed again until the chain settles (see [[DamageModifierLib settle-before-add | [CPLUS plus ex] DamageModifierLib#Settle-before-add]]). Avoid infinite loops.
+
 ```lua
-function mySkill:modifySpaceDamage(source, attackingPawn, phase, spaceDamage, indexes, targetPawn)
-    if source == self.SOURCE_ATTACKER then
-        -- Add damage to adjacent tiles
-        local damages = {}
-        for dir = DIR_START, DIR_END do
-            local adjLoc = spaceDamage.loc + DIR_VECTORS[dir]
-            if Board:IsValid(adjLoc) then
-                local adjDamage = SpaceDamage(adjLoc, 1)
-                table.insert(damages, adjDamage)
-            end
-        end
-        return damages
-    end
+function mySkill:SkillEffectEvaluated(phase)
+    -- After seeing the full pass, queue a follow-up effect
+    return SpaceDamage(Point(0, 0), 1)
 end
 ```
 
