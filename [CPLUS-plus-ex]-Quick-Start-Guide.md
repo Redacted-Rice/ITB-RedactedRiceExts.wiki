@@ -137,7 +137,7 @@ You can also subscribe directly to [[Events and Hooks | [CPLUS plus ex] Events a
 
 1. Start a new game
 2. Level up pilots - your skill should appear
-3. Check "Mod Content" → "Modify Pilot Abilities" to see your skill in UI
+3. Check "Mod Content" -> "Modify Pilot Abilities" to see your skill in UI
 4. Adjust weight settings and what is enabled/disabled. Disable all but your skill and another one to guarantee it will be selected
 5. Enter a run and level up your pilots (`~` to open up console, type `xp 50`, `~` again to close)
 
