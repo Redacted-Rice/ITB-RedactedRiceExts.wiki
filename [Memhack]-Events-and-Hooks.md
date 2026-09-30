@@ -4,8 +4,8 @@ memhack fires events when game state changes. These events automatically track s
 
 ## Memhack Implemented Events/Hooks
 
-- [pilotChanged](#pilotLvlUpSkillChanged)
-- [pilotLvlUpSkillChanged](#pilotLvlUpSkillChanged)
+- [pilotChanged](#pilotchanged)
+- [pilotLvlUpSkillChanged](#pilotlvlupskillchanged)
 
 ## Events/Hooks Implementation Details
 
@@ -171,8 +171,8 @@ The following PilotLvlUpSkill fields are tracked for changes:
 ### Using the Event
 
 ```lua
--- Register with hook function
-memhack.hooks.onPilotLvlUpSkillChanged:subscribe(function(pilot, skill, changes)
+-- Register with hook function (cleared on mod reload)
+memhack:addPilotLvlUpSkillChangedHook(function(pilot, skill, changes)
     -- pilot may be nil if skill accessed directly
     local pilotName = pilot and pilot:getName() or "<unknown>"
     
@@ -180,10 +180,10 @@ memhack.hooks.onPilotLvlUpSkillChanged:subscribe(function(pilot, skill, changes)
         LOG(pilotName .. "'s skill changed from " .. 
             changes.id.old .. " to " .. changes.id.new)
     end
-    
-    if changes.healthBonus then
-        LOG("Health bonus changed from " .. 
-            changes.healthBonus.old .. " to " .. changes.healthBonus.new)
-    end
+end)
+
+-- Or persistent event subscription:
+memhack.events.onPilotLvlUpSkillChanged:subscribe(function(pilot, skill, changes)
+    -- same callback shape
 end)
 ```
