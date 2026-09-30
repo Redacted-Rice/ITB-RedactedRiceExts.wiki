@@ -146,13 +146,9 @@ Skill to Skill inclusions are not supported.
 
 Skills can be organized into exclusion groups to prevent incompatible or highly similar skills from appearing together to prevent conflicts or to provide a better spread of skills. These do nothing unless enabled
 
-### SaveVal
+### SaveVal (registration field - deprecated)
 
-SaveVal is used by the game to save the level up skill to the saveData file. It is not used meaningfully in game. This can be used to set a similar skill to use if CPLUS+ is unininstalled mid run. Generally recommended to leave it as -1.
-
-- Use `-1` for automatic assignment (recommended)
-- Vanilla skills use 0-13
-- Other values are converted to 0 or 13 by vanilla save game behavior, whichever is closer
+Passing `saveVal` when calling `cplus_plus_ex:registerSkill(...)` is **no longer supported**. The registry ignores it and logs a warning. Pilot identity is handled by [[Pilot UID | [CPLUS plus ex] Pilot UID]], not by a registered skill saveVal.
 
 ### Pilot UID
 
@@ -163,7 +159,7 @@ Persistent tables are keyed by UID:
 - `GAME.cplus_plus_ex.pilotSkills[uid]`
 - `GAME.cplus_plus_ex.pilotVirtualSkills[uid]`
 
-When skills are applied/swapped on slots 1–2, saveVals are treated as UID tokens and preserved. See [[Pilot UID | [CPLUS plus ex] Pilot UID]] for full API and minting details.
+When skills are applied/swapped on slots 1-2, the **slot** saveVal integers are treated as UID tokens and preserved. See [[Pilot UID | [CPLUS plus ex] Pilot UID]] for full API and minting details.
 
 ### Internal Skills
 
