@@ -18,6 +18,7 @@ Make sure you are familiar with the [Key Concepts: Skill States](https://github.
 - [isSkillOnPawn](#isSkillOnPawn)
 - [getPilotsWithSkill](#getPilotsWithSkill)
 - [getPilotEarnedSkillIndexes](#getPilotEarnedSkillIndexes)
+- [getPilotEarnedSkillIds](#getPilotEarnedSkillIds)
 - [getPilotSkillIndices](#getPilotSkillIndices)
 - [hasPilotEarnedSkillIndex](#hasPilotEarnedSkillIndex)
 - [isSkillOnPilot](#isSkillOnPilot)
@@ -276,6 +277,27 @@ for _, idx in ipairs(cplus_plus_ex:getPilotEarnedSkillIndexes(pilot)) do
 end
 ```
 
+## getPilotEarnedSkillIds
+
+- `table` `cplus_plus_ex:getPilotEarnedSkillIds(pilot, excludeSlotIndexes)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `pilot` | Pilot | memhack Pilot struct |
+| `excludeSlotIndexes` | table/nil | Optional set/list of slot indexes to skip |
+
+Returns an array of skill ID strings for earned skills on the pilot (including virtual slots).
+
+Example:
+
+```lua
+local pilot = Game:GetSquadPilots()[1]
+local ids = cplus_plus_ex:getPilotEarnedSkillIds(pilot)
+for _, skillId in ipairs(ids) do
+    LOG("Earned: " .. skillId)
+end
+```
+
 ## getPilotSkillIndices
 
 - `table` `cplus_plus_ex:getPilotSkillIndices(skillId, pilot, checkEarned)`
@@ -369,20 +391,19 @@ end
 
 ## getVirtualSkills
 
-- `table` `cplus_plus_ex:getVirtualSkills(pilotId)`
+- `table` `cplus_plus_ex:getVirtualSkills(pilot)`
 
 | Argument name | Type | Description |
 | --- | --- | --- |
-| `string` | pilotId | Pilot ID string |
+| `pilot` | Pilot | memhack Pilot struct (looked up by `pilot:getUidStr()`) |
 
-Returns an array of skill IDs for all virtual skills (slot 3+) assigned to the pilot. The order matches the slot order (but indexes will be 2 off)
+Returns an array of skill IDs for all virtual skills (slot 3+) assigned to the pilot. Order matches virtual slot order (slot index = `2 + i`). Passing a string errors and returns `{}`.
 
 **Example:**
 
 ```lua
 local pilot = Game:GetSquadPilots()[1]
-local pilotId = pilot:getIdStr()
-local virtualSkills = cplus_plus_ex:getVirtualSkills(pilotId)
+local virtualSkills = cplus_plus_ex:getVirtualSkills(pilot)
 if #virtualSkills > 0 then
     LOG(pilot:getNameStr() .. " has " .. #virtualSkills .. " virtual skills:")
     for i, skillId in ipairs(virtualSkills) do
@@ -396,11 +417,11 @@ end
 
 ## getVirtualSkillObjects
 
-- `table` `cplus_plus_ex:getVirtualSkillObjects(pilotId)`
+- `table` `cplus_plus_ex:getVirtualSkillObjects(pilot)`
 
 | Argument name | Type | Description |
 | --- | --- | --- |
-| `string` | PilotId | Pilot ID string |
+| `pilot` | Pilot | memhack Pilot struct |
 
 Returns an array of memhack PilotLvlUpSkill struct objects for all virtual skills. These objects function identically to vanilla skill objects and can be used for reading bonuses, skill properties, etc.
 
@@ -408,8 +429,7 @@ Returns an array of memhack PilotLvlUpSkill struct objects for all virtual skill
 
 ```lua
 local pilot = Game:GetSquadPilots()[1]
-local pilotId = pilot:getIdStr()
-local virtualObjs = cplus_plus_ex:getVirtualSkillObjects(pilotId)
+local virtualObjs = cplus_plus_ex:getVirtualSkillObjects(pilot)
 
 for i, skillObj in ipairs(virtualObjs) do
     local skillId = skillObj:getIdStr()
@@ -421,25 +441,24 @@ end
 
 ## getVirtualSkillObject
 
-- `table` `cplus_plus_ex:getVirtualSkillObject(pilotId, slotIndex)`
+- `table|nil` `cplus_plus_ex:getVirtualSkillObject(pilot, slotIndex)`
 
 | Argument name | Type | Description |
 | --- | --- | --- |
-| `string` | PilotId | Pilot ID string |
-| `int` | slotIndex | 1 for first virtual skill (slot 3), 2 for second (slot 4), etc. |
+| `pilot` | Pilot | memhack Pilot struct |
+| `slotIndex` | int | 1 for first virtual skill (slot 3), 2 for second (slot 4), etc. |
 
-Returns the memhack PilotLvlUpSkill struct object for the passed virtual skill slot or nil if there is none. These objects function identically to vanilla skill objects and can be used for reading bonuses, skill properties, etc.
+Returns the memhack PilotLvlUpSkill struct object for the passed virtual skill slot or nil if there is none.
 
 **Example:**
 
 ```lua
 local pilot = Game:GetSquadPilots()[1]
-local pilotId = pilot:getIdStr()
-local virtualObj = cplus_plus_ex:getVirtualSkillObject(pilotId, 1)
+local virtualObj = cplus_plus_ex:getVirtualSkillObject(pilot, 1)
 
 if virtualObj then
-    local skillId = skillObj:getIdStr()
-    local earned = skillObj:getEarned()
+    local skillId = virtualObj:getIdStr()
+    local earned = virtualObj:getEarned()
     LOG(string.format("Virtual slot %d: %s (earned: %s)", 
         1, skillId, tostring(earned)))
 end
