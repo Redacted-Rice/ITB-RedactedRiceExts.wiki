@@ -9,13 +9,22 @@ Functions for defining skill exclusions, inclusions, and custom constraint logic
 
 ## registerConstraintFunction
 
-- `void` `cplus_plus_ex:registerConstraintFunction(constraintFn)`
+- `void` `cplus_plus_ex:registerConstraintFunction(constraintFn, constraintType)`
 
 | Argument name | Type | Description |
 | --- | --- | --- |
 | `constraintFn` | function | Constraint function that returns true/false |
+| `constraintType` | string | Optional. `"inclusion"`, `"exclusion"`, or `"any"` / nil (default) |
 
 Registers a custom constraint function. Constraint functions are called during skill selection to determine if a candidate skill can be assigned to a pilot.
+
+**constraintType**:
+
+| Value | Behavior |
+| --- | --- |
+| `"inclusion"` | Only runs for inclusion-type skills. **OR** logic — at least one inclusion constraint must pass |
+| `"exclusion"` | Only runs for default/exclusion-type skills. **AND** logic — all must pass |
+| `"any"` or nil | Runs for **all** skills. **AND** logic — all must pass |
 
 **Constraint function signature**:
 
@@ -50,6 +59,7 @@ end)
 | `pilot` | Pilot | memhack Pilot struct |
 | `selectedSkills` | table | Array like table of skill IDs already selected for this pilot |
 | `candidateSkillId` | string | Skill ID being considered |
+| `slotIdx` | int | Optional explicit skill slot (1 or 2, or 3+ for virtual). When omitted, inferred as `#selectedSkills + 1` |
 
 Generally not expected to be used by mods. May be useful for testing added constraints
 
@@ -61,7 +71,7 @@ Example:
 local pilot = Game:GetSquadPilots()[1]
 local alreadySelected = {"Health"}
 
-if cplus_plus_ex:checkSkillConstraints(pilot, alreadySelected, "Move") then
-    LOG("Move skill is allowed for this pilot")
+if cplus_plus_ex:checkSkillConstraints(pilot, alreadySelected, "Move", 2) then
+    LOG("Move skill is allowed for this pilot in slot 2")
 end
 ```
