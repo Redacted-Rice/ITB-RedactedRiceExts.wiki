@@ -4,7 +4,7 @@ The Memhack PilotLvlUpSkillsArray struct represents an array of two [[PilotLvlUp
 
 It has the standard [[memhack base struct| [memhack] base struct]] functions/fields.
 
-This struct uses parent tracking via the _parent field to maintain references to its owning Pilot and PilotLvlUpSkillsArray. See [[memhack base struct| [memhack] base struct]] for more info on this.
+This struct uses parent tracking via the `_parent` field to maintain a reference to its owning **Pilot** (injected when obtained through Pilot getters). Child `PilotLvlUpSkill` entries get parent links to both the Pilot and this array. See [[memhack base struct| [memhack] base struct]] for more info.
 
 ## Table of Contents
 
