@@ -74,17 +74,6 @@ Determines if the skill is allowed on pilots ("default") unless specifically exc
 
 See [Key Concpets: Exclusions and Inclusions](https://github.com/Redacted-Rice/ITB-RedactedRiceExts/wiki/%5BCPLUS-plus-ex%5D-Home#exclusions-and-inclusions) for more info
 
-### saveVal 
-optional, defaults to -1
-
-The value used in the save file when saving the skill. Generally not needed but can be used to set what skill will be used if the mod is uninstalled in the middle of a run.
-
-- `-1` = Auto-assign 
-- `0-13` = Vanilla skills
-- Anything else is not allowed and will be changed on save to the 0 if < 0 or 13 if > 13
-
-See [Key Concpets: SaveVal](https://github.com/Redacted-Rice/ITB-RedactedRiceExts/wiki/%5BCPLUS-plus-ex%5D-Home#saveval) for more info
-
 ### reusability 
 optional, defaults to PER_PILOT (vanilla behavior)
 
@@ -110,7 +99,39 @@ The default weight to use for this skill if you want it to appear more or less o
 
 # Creating Custom Behavior
 
-TODO....
+For most custom logic, use the [[Base Classes | [CPLUS plus ex] Base Classes]]:
+
+- [[SkillTrait | [CPLUS plus ex] SkillTrait Base Class]] - add/remove traits on pawns while active
+- [[SkillActive | [CPLUS plus ex] SkillActive Base Class]] - subscribe to game events while the skill is active
+- [[SkillEffectModifier | [CPLUS plus ex] SkillEffectModifier Base Class]] - mutate weapon `SpaceDamage` (built on [DamageModifierLib](https://github.com/Redacted-Rice/ITB-RedactedRiceMods/wiki/%5BLib%5D-DamageModifierLib))
+
+Pattern: create the skill object and `registerSkill` in `init()`, call `baseInit()` in `load()`.
+
+```lua
+local mySkill = cplus_plus_ex.baseClasses.SkillActive:new{
+    id = "MyCustomSkill",
+    shortName = "My Skill",
+    fullName = "My Skill",
+    description = "Reacts to game events",
+}
+
+function mySkill:setupEffect()
+    table.insert(self.events, modApi.events.onNextTurn:subscribe(function()
+        -- your logic
+    end))
+end
+
+function mod:init()
+    cplus_plus_ex:registerSkill("Custom", mySkill)
+end
+
+function mod:load()
+    mySkill:baseInit()
+end
+```
+
+You can also subscribe directly to [[Events and Hooks | [CPLUS plus ex] Events and Hooks]] (`onSkillActive`, etc.). Hook/event subscribe accepts an optional priority (`DEFAULT_PRIORITY` = 100, `INTERNAL_PRIORITY` = 0. Lower runs first).
+
 
 # Testing Your Skill
 
@@ -159,7 +180,6 @@ function mod:init()
         shortName = "Health_Plus_Short",
         fullName = "Health_Plus_Name",
         description = "Health_Plus_Desc",
-        saveVal = 0,  -- Use vanilla Health's saveVal
         reusability = cplus_plus.REUSABLILITY.REUSABLE,
         bonuses = {health = 3},  -- +3 instead of +2
         weight = 1.0,
@@ -183,7 +203,7 @@ end
 
 ## More Complex Custom Skill
 
-TODO...
+See More+ and the base class pages for full SkillActive/SkillEffectModifier examples.
 
 # Getting Help
 Head over to the [RedactedRice Discord](https://discord.gg/CNjTVrpN4v) and post in any appropriate channel
