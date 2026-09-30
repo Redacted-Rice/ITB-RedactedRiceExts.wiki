@@ -303,7 +303,7 @@ local result = analyzer:getCustomChanges(nil, function(captures, byteIdx)
 end)
 ```
 
-#### getMatchingPattern
+### getMatchingPattern
 
 - `result|nil` `analyzer:getMatchingPattern(pattern, captureIndices, resultId)`
 
@@ -313,13 +313,15 @@ end)
 | `captureIndices` | table/nil | Optional subset of capture indices to consider |
 | `resultId` | string/nil | If set, stores the result under this id on the analyzer |
 
-Finds memory regions whose values across captures match `pattern`. Returns a result object (and optionally stores it as `resultId`).
+Finds alignment sized values whose progression across captures matches `pattern`. Returns a result object (`filtered` / `unfiltered`) and optionally stores it as `resultId`.
+
 
 Example:
 
 ```lua
 local analyzer = memhack.debug.MemoryAnalyzer.get("pilot_xp")
-local result = analyzer:getMatchingPattern(pattern, nil, "xp_pattern")
+-- 3 captures: exact 0, then any value named $xp, then $xp again (must match)
+local result = analyzer:getMatchingPattern({0, "$xp", "$xp"}, nil, "xp_pattern")
 if result then
     analyzer:log("xp_pattern")
 end
