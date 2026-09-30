@@ -32,7 +32,7 @@ These are functions that draw from the data in the struct or set the data in the
 
 - [get](#get)
 - [set](#set)
-- [getStrLen](getStrLen)
+- [getStrLen](#getStrLen)
 - [getUnionType](#getUnionType)
 
 ## Constants and Globals
