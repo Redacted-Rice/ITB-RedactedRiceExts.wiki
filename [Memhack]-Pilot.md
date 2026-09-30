@@ -21,7 +21,7 @@ It has the standard [[memhack base struct| [memhack] base struct]] functions/fie
 | personality | [[ItBString &#124; [memhack] ItBString]] | 0x94 | Personality string of the pilot that determines what dialog is used E.g. "Original" |
 | sex | int (enum) | 0xC8 | Sex enum value of pilot. SEX_MALE (0), SEX_FEMALE(1), SEX_AI(2), SEX_VEK (3) |
 | lvlUpSkills | [[PilotLvlUpSkillsArray &#124; [memhack] PilotLvlUpSkillsArray ]] | 0xCC | Selected level up skills of the pilot |
-| power | [[Vector &#124; [Memhack] Vector]] | 0x24C | Innate skill power-core vector (`noSetter` on the field — use `getPowerList` / `setPowerList` / `setPowerListSlot`). Elements are `memhack.CORE_TYPE_*`. |
+| power | [[Vector &#124; [Memhack] Vector]] | 0x24C | Innate skill power-core vector (`noSetter` on the field - use `getPowerList` / `setPowerList` / `setPowerListSlot`). Elements are `memhack.CORE_TYPE_*`. |
 | prevTimelines | int | 0x27C | How many timelines they have been in |
 
 ### Data Functions
@@ -445,7 +445,7 @@ pilot:setLvlUpSkillsPtr(0x12345678)
 
 - `Vector` `Pilot:getPower()`
 
-Returns the innate skill power-core [[Vector | [Memhack] Vector]] at offset `0x24C` (`noSetter` on the field — modify via the list helpers below). Elements are Core Types defined in [[ Constants | [Memhack] Constants]].
+Returns the innate skill power-core [[Vector | [Memhack] Vector]] at offset `0x24C` (`noSetter` on the field - modify via the list helpers below). Elements are Core Types defined in [[ Constants | [Memhack] Constants]].
 
 Prefer `getPowerList` / `setPowerList` / `setPowerListSlot` for normal use.
 
