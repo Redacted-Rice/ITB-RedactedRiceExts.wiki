@@ -12,7 +12,6 @@ It has the standard [[memhack base struct| [memhack] base struct]] functions/fie
 
 | Field | Type | Offset | Description |
 | --- | --- | --- | --- |
-| vtable | int | 0x0 | Virtual function table pointer for this struct (used for validation) |
 | name | [[ItBString &#124; [memhack] ItBString]] | 0x14 | The displayed name of the Pilot in game. E.g. "Pilot_Original_Name" or "John Doe" |
 | xp | int | 0x30 | The current xp of the pilot |
 | levelUpXp | int | 0x34 | The amount of xp needed to level up |
@@ -22,6 +21,7 @@ It has the standard [[memhack base struct| [memhack] base struct]] functions/fie
 | personality | [[ItBString &#124; [memhack] ItBString]] | 0x94 | Personality string of the pilot that determines what dialog is used E.g. "Original" |
 | sex | int (enum) | 0xC8 | Sex enum value of pilot. SEX_MALE (0), SEX_FEMALE(1), SEX_AI(2), SEX_VEK (3) |
 | lvlUpSkills | [[PilotLvlUpSkillsArray &#124; [memhack] PilotLvlUpSkillsArray ]] | 0xCC | Selected level up skills of the pilot |
+| power | [[Vector &#124; [Memhack] Vector]] | 0x24C | Innate skill power-core vector (`noSetter` on the field — use `getPowerList` / `setPowerList` / `setPowerListSlot`). Elements are `memhack.CORE_TYPE_*`. |
 | prevTimelines | int | 0x27C | How many timelines they have been in |
 
 ### Data Functions
