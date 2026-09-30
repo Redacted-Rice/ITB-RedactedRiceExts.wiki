@@ -42,7 +42,8 @@ All base classes follow the same basic pattern:
 -- 1. Create the skill by calling :new()
 local mySkill = cplus_plus_ex.baseClasses.SomeBaseClass:new{
     id = "MySkillId",
-    name = "My Skill Name",
+    shortName = "My Skill",
+    fullName = "My Skill Name",
     description = "What the skill does",
     -- ... other properties ...
 }
@@ -52,10 +53,13 @@ function mySkill:methodToOverride(...)
     -- Your implementation
 end
 
--- 3. Call baseInit() in your mod's load() function
+-- 3. Register in init(). Call baseInit() in load()
+function mod:init()
+    cplus_plus_ex:registerSkill("Custom", mySkill)  -- category required first
+end
+
 function mod:load()
     mySkill:baseInit()
-    cplus_plus_ex:registerSkill(mySkill)
 end
 ```
 
