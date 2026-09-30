@@ -401,4 +401,5 @@ memhack.dll.scanner.DATA_TYPE.BOOL        -- "bool"
 memhack.dll.scanner.DATA_TYPE.STRING      -- "string"
 memhack.dll.scanner.DATA_TYPE.BYTE_ARRAY  -- "byte_array"
 memhack.dll.scanner.DATA_TYPE.STRUCT      -- "struct"
+memhack.dll.scanner.DATA_TYPE.ITB_STRING  -- "itb_string" (also accepts alias "itbstring")
 ```
