@@ -83,35 +83,32 @@ cplus_plus_ex:applySkillsToAllPilots()
 
 ## selectRandomSkill
 
-- `void` `cplus_plus_ex:selectRandomSkill(availableSkills, pilot, idx, selectedSkills)`
+- `string|false` `cplus_plus_ex:selectRandomSkill(availableSkills, pilot, idx, selectedSkills)`
 
 | Argument name | Type | Description |
 | --- | --- | --- |
-| `availableSkills` | table | Array like table of skills that can be chosen |
+| `availableSkills` | table | **Array** of skill ID strings (mutated: invalid candidates are removed). Prefer `getAssignableSkillIds()`. Do **not** pass `getEnabledSkillsSet()` (set has no array length for `ipairs`). |
 | `pilot` | Pilot | memhack Pilot struct |
-| `idx` | int | Idx of skill to assign (3+ for virtual skills) |
-| `selectedSkills` | table | Array like table of already selected skills |
+| `idx` | int | Index of skill to assign (1-2 normal, 3+ virtual) |
+| `selectedSkills` | table | Array-like table of already selected skill IDs; written at `idx` on success |
 
-Selects a random level up skill for the index based on passed skills and configured constraints. Appends selected skill to `selectedSkills`.
-You can pass 3+ for virtual level up skills to add additional to pilots.
-
-Returns true if a skill was assigned, false otherwise. Selected skill will be appended to `selectedSkills`.
+Selects a weighted random skill ID that passes constraints for `idx`. On success, sets `selectedSkills[idx]` and **returns the skill id string**. Returns `false` if none available.
 
 Example:
 
 ```lua
-local allSkills = cplus_plus_ex:getEnabledSkillsSet()
+local pool = cplus_plus_ex:getAssignableSkillIds()
 local pilot = Game:GetSquadPilots()[1]
--- Force a specific skill for idx 1
 local skills = {"Reactor"}
-if cplus_plus_ex:selectRandomSkill(allSkills, pilot, 2, skills) then
-   LOG("Selected second skill" .. skills[2])
+local chosen = cplus_plus_ex:selectRandomSkill(pool, pilot, 2, skills)
+if chosen then
+   LOG("Selected second skill: " .. skills[2])
 end
 ```
 
 ## selectRandomSkills
 
-- `void` `cplus_plus_ex:selectRandomSkills(availableSkills, pilot, count)`
+- `table` `cplus_plus_ex:selectRandomSkills(availableSkills, pilot, count)`
 
 | Argument name | Type | Description |
 | --- | --- | --- |
@@ -127,9 +124,9 @@ Returns an array like table of the skill IDs selected.
 Example:
 
 ```lua
-local allSkills = cplus_plus_ex:getEnabledSkillsSet()
+local pool = cplus_plus_ex:getAssignableSkillIds()
 local pilot = Game:GetSquadPilots()[1]
-local skills = cplus_plus_ex:selectRandomSkills(allSkills, pilot, 2)
+local skills = cplus_plus_ex:selectRandomSkills(pool, pilot, 2)
 LOG("Selected skill " .. skills[1] .. " and skill " .. skills[2])
 ```
 
@@ -207,21 +204,22 @@ Registers a skill source for virtual skills and allows defining behavior when th
 
 This is OPTIONAL and not required for skill sources. If not specified, it will default to re-rolling the skill. Sources MUST register with this to implement different behavior
 
-callback function signature: onSkillInvalidated(pilot, skillData, alreadyAssigned)
+callback function signature: `onSkillInvalidated(pilot, skillData, alreadyAssigned)`
+
 | Argument name | Type | Description |
 | --- | --- | --- |
 | `pilot` | Pilot | memhack Pilot struct |
-| `skillData` | Pilot | memhack Pilot struct |
-| `alreadyAssigned` | table | skills already assigned to the pilot |
+| `skillData` | table | Virtual skill entry: `{ id = string, source = string }` |
+| `alreadyAssigned` | table | Skills already assigned to the pilot |
 
-The callback returns the same skillId to keep it, nil to remove it, or a different skillId to replace it.
+The callback returns the same skill id to keep it, `nil` to remove it, or a different skill id to replace it.
 
 Returns true if successfully registered
 
 **Example:**
 
 ```lua
-# Forces nimble regardless
+-- Forces nimble regardless
 local function onSkillInvalidated(pilot, skillData, alreadyAssigned)
    return "RrNimble"
 end
@@ -287,31 +285,6 @@ local skills = {"Move", "Grid", "Reactor"}
 local count = cplus_plus_ex:addVirtualSkillsToPilot(pilot, skills)
 
 LOG(string.format("Successfully added %d out of %d virtual skills", count, #skills))
-```
-
-## applyVirtualSkillIdsToPilot
-
-- `bool` `cplus_plus_ex:applyVirtualSkillIdsToPilot(pilot, virtualSkills, defaultSource)`
-
-| Argument name | Type | Description |
-| --- | --- | --- |
-| `pilot` | Pilot | memhack Pilot struct |
-| `virtualSkills` | table | array of skillIds or skillData struts { id = string, source = string } (Can be mixed) |
-| `defaultSource` | string | Optional. Source to use if not specified in virtualSkills |
-
-Apply virtual skills to a pilot (replaces existing virtual skills in GAME). This is for loading from save data and replaces existing virtual skills instead of appending. Use this instead of addVirtualSkillsToPilot when loading skills that should replace existing ones
-
-Source is optional and can be used to track where it came from and define behavior if the skill no longer becomes valid for the run. See `registerVirtualSkillSource` for more info on source and behavior.
-
-Returns true if successfully applied
-
-**Example:**
-
-```lua
-local pilot = Game:GetSquadPilots()[1]
-
--- Add nimble as the virtual skill
-cplus_plus_ex:applyVirtualSkillIdsToPilot(pilot, {id="RrNimle", source="ManualOverride")})
 ```
 
 ## addRandomVirtualSkillsToPilot
