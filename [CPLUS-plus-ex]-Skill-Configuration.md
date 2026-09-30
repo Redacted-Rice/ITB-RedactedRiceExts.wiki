@@ -36,7 +36,8 @@ Updates configuration for a registered skill.
 | --- | --- | --- |
 | `enabled` | bool | Whether skill is available for selection |
 | `weight` | float | Probability weight (must be >= 0) |
-| `reusability` | int | See [Key Concept: Level Up Skill Reusubility](https://github.com/Redacted-Rice/ITB-RedactedRiceExts/wiki/%5BCPLUS-plus-ex%5D-Home#level-up-skill-reusability) |
+| `reusability` | int | See [Key Concept: Level Up Skill Reusability](https://github.com/Redacted-Rice/ITB-RedactedRiceExts/wiki/%5BCPLUS-plus-ex%5D-Home#level-up-skill-reusability) |
+| `slotRestriction` | int/enum | See [Key Concepts: Slot Restriction](https://github.com/Redacted-Rice/ITB-RedactedRiceExts/wiki/%5BCPLUS-plus-ex%5D-Home#slot-restrictions). One of `cplus_plus_ex.SLOT_RESTRICTION.*` |
 
 Example:
 
@@ -49,6 +50,10 @@ cplus_plus_ex:setSkillConfig("Health", {
 cplus_plus_ex:setSkillConfig("PowerfulSkill", {
     reusability = cplus_plus_ex.REUSABLILITY.PER_RUN,
     weight = 0.5
+})
+
+cplus_plus_ex:setSkillConfig("HotHeaded", {
+    slotRestriction = cplus_plus_ex.SLOT_RESTRICTION.FIRST_ONLY,
 })
 ```
 
