@@ -6,6 +6,8 @@ Generally not expected to be used by modders.
 
 Time traveler detect works by saving the essential data for all pilots to the modloader config file. On startup/entering the hanger, it will then use this data to either confirm the pilot is still in memory or to scan for the time traveler based on the stored data in modloader config.
 
+Persistence is keyed by [[Pilot UID | [CPLUS plus ex] Pilot UID]]. Virtual skills and virtual skill sources are already persisted by CPLUS+ under UID keys. `registerTimeTravelerData` is for any extra mod specific fields. See Drake or Warbot in the [Redacted Rice Mods](https://github.com/Redacted-Rice/ITB-RedactedRiceMods) as examples.
+
 ## Table of Contents
 
 - [getPotentialTimeTravelers](#getPotentialTimeTravelers)
@@ -43,21 +45,23 @@ end
 
 Registers data that should be stored for the time traveler. This can be used to persist extra needed data for time traveler pilots to keep their state correctly across runs. Virtual skills and virtual skill sources are already persisted by CPLUS+ - this is just any extra data needed. See sgt Drake or Warbot for actual examples.
 
-saveFn: function(pilotId) that returns value to save
-restoreFn: function(pilotId, value) that restores value
+saveFn: function(pilot) that returns value to save
+restoreFn: function(pilot, value) that restores value
+
+Data is stored under the pilot's UID. Legacy PilotID keys may still be read when restoring older saves.
 
 Returns true if successfully registered
 
 Example:
 
 ```lua
-local function saveData(pilotId)
-   if pilotId == MyPilot.id then
+local function saveData(pilot)
+   if pilot:getIdStr() == MyPilot.id then
       return MyPilot.MissionsCompleted
    end
 end 
-local function loadData(pilotId, value)
-   if pilotId == MyPilot.id then
+local function loadData(pilot, value)
+   if pilot:getIdStr() == MyPilot.id then
       MyPilot.MissionsCompleted = value
    end
 end 
