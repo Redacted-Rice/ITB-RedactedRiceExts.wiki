@@ -9,9 +9,10 @@ Base class for pilot skills that modify weapon damage and effects. Automatically
 ```lua
 local mySkill = cplus_plus_ex.baseClasses.SkillEffectModifier:new{
     id = "MyDamageSkill",
-    name = "Bonus Damage",
+    shortName = "Bonus Dmg",
+    fullName = "Bonus Damage",
     description = "Adds +1 damage to all attacks",
-    priority = 100  -- Optional: Lower values run first (default: 100)
+    priority = 100,  -- Optional: Lower values run first (default: 100)
     modifiesKillDamage = true,  -- Optional, default true. Set false to skip IsDeadly registration
 }
 
@@ -35,10 +36,12 @@ function mySkill:modifyKillDamage(source, attackingPawn, spaceDamage, indexes, t
     return currentDamage
 end
 
--- Register in your mod's load() function
+function mod:init()
+    cplus_plus_ex:registerSkill("Custom", mySkill)
+end
+
 function mod:load()
     mySkill:baseInit()
-    cplus_plus_ex:registerSkill(mySkill)
 end
 ```
 
@@ -99,7 +102,7 @@ end
 
 Optional. Called **after** all SpaceDamages in a pass have been processed by all modifiers.
 
-**Returns:** `nil`, a single `SpaceDamage`, or an array of `SpaceDamage` to append. Derived effects are modifier-processed again until the chain settles (see [[DamageModifierLib settle-before-add | [CPLUS plus ex] DamageModifierLib#Settle-before-add]]). Avoid infinite loops.
+**Returns:** `nil`, a single `SpaceDamage`, or an array of `SpaceDamage` to append. Derived effects are modifier-processed again until the chain settles (see [DamageModifierLib](https://github.com/Redacted-Rice/ITB-RedactedRiceMods/wiki/%5BLib%5D-DamageModifierLib) settle before add behavior). Avoid infinite loops.
 
 ```lua
 function mySkill:SkillEffectEvaluated(phase)
@@ -127,24 +130,21 @@ end
 
 ## Helper Methods
 
-### :getPawnAt(loc, pawnPositions)
+### :getPawnAt(loc)
 
-Gets the pawn at a location, accounting for pending moves in the weapon preview. If you don't use this then it will not account for pawns that
-move position as part of the skill effect
+Gets the pawn at a location, accounting for pending moves tracked by DamageModifierLib during the weapon preview. Prefer this over `Board:GetPawn` when checking tiles during skill builds.
 
 **Parameters:**
 - `loc` (Point): Location to check
-- `pawnPositions` (table): Internal position tracking table (passed to modifySpaceDamage internally)
 
 **Returns:** Pawn at that location, or nil
 
 **Example:**
 ```lua
 function mySkill:modifySpaceDamage(source, attackingPawn, phase, spaceDamage, indexes, targetPawn)
-    -- Check adjacent tiles for enemies
     for dir = DIR_START, DIR_END do
         local adjLoc = spaceDamage.loc + DIR_VECTORS[dir]
-        local adjPawn = self:getPawnAt(adjLoc, pawnPositions)
+        local adjPawn = self:getPawnAt(adjLoc)
         if adjPawn and adjPawn:IsEnemy() then
             -- Found an adjacent enemy
         end
@@ -152,7 +152,16 @@ function mySkill:modifySpaceDamage(source, attackingPawn, phase, spaceDamage, in
 end
 ```
 
-**Note:** You usually don't need to call this directly since `targetPawn` is provided. Use it when checking tiles other than `spaceDamage.loc`. 
+**Note:** You usually don't need to call this directly since `targetPawn` is provided. Use it when checking tiles other than `spaceDamage.loc`.
+
+### :getPawnSpace(pawn)
+
+Returns the current tracked board space for `pawn` during a skill build (DamageModifierLib move tracking). Useful when the pawn has already moved as part of the effect.
+
+**Parameters:**
+- `pawn` (Pawn): Pawn to resolve
+
+**Returns:** Point (or lib-defined equivalent) for the pawn's tracked space
 
 ## Constants
 
@@ -165,15 +174,17 @@ Indicate which pawn has the skill:
 
 ### Phase Constants
 
-Indicate the current weapon preview phase. Mainly intended to be converted to weaponPreview enums for displaying custom icons:
+Indicate the current weapon preview phase. These live on **DamageModifierLib**, not on `SkillEffectModifier`:
 
-- `SkillEffectModifier.PHASE_NONE = 0` - No preview active
-- `SkillEffectModifier.PHASE_SKILL_EFFECT = 1` - Normal weapon effect
-- `SkillEffectModifier.PHASE_TARGET_AREA = 2` - Target area selection
-- `SkillEffectModifier.PHASE_QUEUED_SKILL = 3` - Queued weapon effect
-- `SkillEffectModifier.PHASE_SECOND_TARGET_AREA = 4` - Second target selection
-- `SkillEffectModifier.PHASE_FINAL_EFFECT = 5` - Final effect (grapple, etc.)
-- `SkillEffectModifier.PHASE_QUEUED_FINAL_EFFECT = 6` - Queued final effect
+- `cplus_plus_ex.damageModifierLib.PHASE_NONE = 0`
+- `cplus_plus_ex.damageModifierLib.PHASE_SKILL_EFFECT = 1`
+- `cplus_plus_ex.damageModifierLib.PHASE_TARGET_AREA = 2`
+- `cplus_plus_ex.damageModifierLib.PHASE_QUEUED_SKILL = 3`
+- `cplus_plus_ex.damageModifierLib.PHASE_SECOND_TARGET_AREA = 4`
+- `cplus_plus_ex.damageModifierLib.PHASE_FINAL_EFFECT = 5`
+- `cplus_plus_ex.damageModifierLib.PHASE_QUEUED_FINAL_EFFECT = 6`
+
+`SkillEffectModifier` only defines source constants (`SOURCE_ATTACKER` / `SOURCE_TARGET`).
 
 ## Priority System
 
@@ -193,7 +204,8 @@ Set priority when creating your skill:
 ```lua
 local mySkill = cplus_plus_ex.baseClasses.SkillEffectModifier:new{
     id = "MySkill",
-    name = "My Skill",
+    shortName = "My Skill",
+    fullName = "My Skill",
     description = "Does something",
     priority = 50  -- Run before other skills
 }
@@ -201,21 +213,21 @@ local mySkill = cplus_plus_ex.baseClasses.SkillEffectModifier:new{
 
 ## Skill Definition Properties
 
-Registering with `SkillTrait:new{}`, you can include any of standard properties as supported by [[Skill Registration | [CPLUS plus ex] Skill Registration]]. See that page for full details on supported properties.
+Registering with `SkillEffectModifier:new{}`, you can include any of the standard properties as supported by [[Skill Registration | [CPLUS plus ex] Skill Registration]]. See that page for full details on supported properties.
 
 ## How It Works Internally
 
-The SkillEffectModifier system:
+`SkillEffectModifier` does **not** walk skill effects itself. Effect walking, push/move tracking, chaining, and `Board:IsDeadly` preview live in [DamageModifierLib](https://github.com/Redacted-Rice/ITB-RedactedRiceMods/wiki/%5BLib%5D-DamageModifierLib).
 
-1. Subscribes to `modapiext.events.onSkillBuild` and `onFinalEffectBuild`
-2. When a weapon is used, identifies all pawns with SkillEffectModifier skills
-3. For each skill+pawn combination:
-   - Calls `modifySpaceDamage()` for each SpaceDamage in the effect
-   - Tracks pawn movements to correctly identify targets
-   - Adds returned damages to the effect
-4. Repeats up to 10 times if skills add new damages (for chaining effects)
+On `setupEffect()`, this class bridges CPLUS+ pilot-skill state into that lib by subscribing to:
 
-You don't need to understand these internals to use the base class, but it explains why your modifications work automatically.
+1. `damageModifierLib.events.onSkillEffectModify` → calls `modifySpaceDamage(...)`
+2. `damageModifierLib.events.onEvaluatingDeadly` → calls `modifyKillDamage(...)` (unless `modifiesKillDamage = false`)
+3. `damageModifierLib.events.onSkillEffectEvaluated` → calls `SkillEffectEvaluated(phase)` and appends returned damages
+
+Subscriptions use the skill's `priority` (lower runs first). `clearEvents()` unsubscribes those handlers and then clears SkillActive events.
+
+You don't need these internals to use the base class; they explain why `getPawnAt` / settle-before-add behavior comes from the lib.
 
 ## Common Pitfalls
 
@@ -228,14 +240,3 @@ You don't need to understand these internals to use the base class, but it expla
 4. **Using Board:GetSpace**: This will not account for pushed pawns
 
 5. **Priority matters**: If your skill depends on another skill's modifications, set appropriate priorities.
-
-## Internal Details
-
-The base class:
-- Maintains a global registry of active skills
-- Only registers modapiext event handlers when at least one skill is active
-- Automatically unregisters handlers when no skills are active
-- Tracks pawn positions to handle move-then-attack weapons correctly
-- Limits chaining to 10 passes to prevent infinite loops
-
-You generally don't need to interact with these internals.
