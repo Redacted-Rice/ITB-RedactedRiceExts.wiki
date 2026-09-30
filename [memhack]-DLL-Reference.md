@@ -70,13 +70,15 @@ The memory interface provides functions for reading and writing different data t
 | `allocNullTermString(str)` | Allocate memory for string, returns pointer |
 | `freeNullTermString(address)` | Free memory allocated by `allocNullTermString` |
 | `isAccessAllowed(address, size, isWrite)` | Check if memory region is accessible |
+| `getAccessibleSize(address, isWrite)` | Returns how many bytes are accessible from `address` for read/write |
 | `getUserdataAddr(userdata)` | Get memory address of Lua userdata object |
 
 ### Constants
 
-| Constant | Value | Description |
+| Name | Value | Description |
 | --- | --- | --- |
-| `MAX_NULL_TERM_STRING_LENGTH` | Implementation-defined | Maximum string length for reading |
+| `MAX_NULL_TERM_STRING_LENGTH` | `2048` | Maximum null terminated string length for string read/write helpers |
+| `MAX_BYTE_ARRAY_LENGTH` | `65536` | Maximum byte array length for byte-array helpers |
 
 ## Process Operations
 
