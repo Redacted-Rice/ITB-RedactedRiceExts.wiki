@@ -10,9 +10,9 @@ See [[Skill State | [CPLUS plus ex] Skill State]] for APIs that look up skills b
 
 Vanilla Pilot ID alone is not unique across instances. CPLUS+ stores per pilot skill data under UID keys so:
 
-- Two pilots with the same `Pilot_X` id do not overwrite each other's data
-- Identity survives wrapper recreation (same saveVal pair -> same UID)
-- Skill assignment and virtual skills stay attached to the correct instance
+1. Two pilots with the same `Pilot_X` id do not overwrite each other's data
+2. Identity survives wrapper recreation (same saveVal pair -> same UID)
+3. Skill assignment and virtual skills stay attached to the correct instance
 
 ## Minting
 
@@ -70,9 +70,9 @@ Example: `Pilot_BeetleMech:4:9`
 
 ## Table of Contents
 
-- [pilot:getUidStr](#pilot:getUidStr)
-- [getAvailablePilotsWithUids](#getAvailablePilotsWithUids)
-- [ensureUniqueAmongAvailable](#ensureUniqueAmongAvailable)
+ - [pilot:getUidStr](#pilotgetUidStr)
+ - [getAvailablePilotsWithUids](#getAvailablePilotsWithUids)
+ - [ensureUniqueAmongAvailable](#ensureUniqueAmongAvailable)
 
 ## pilot:getUidStr()
 
