@@ -107,9 +107,11 @@ end
 
 | Argument name | Type | Description |
 | --- | --- | --- |
-| `objType` | string | Type to filter for: "Pilot" or "Skill" |
+| `objType` | string | Type filter passed to `StorageObject:isType` (e.g. `"Pilot"`, `"Skill"`) |
 
-Returns an array of all Pilot structs for items matching the specified type. Note: This returns the actual Pilot objects, not StorageObjects.
+For each matching `StorageObject`, inserts `storageObj:getPilot()` into the result array.
+
+**Important:** `getPilot()` is only meaningful for pilot entries. Filtering `"Skill"` still calls `getPilot()`, so results are typically `nil` entries. Prefer `getAll()` / `getRange()` and check `item:isPilot()` / `item:getType()` when you need skills or mixed storage contents.
 
 Example:
 
@@ -117,7 +119,9 @@ Example:
 local pilots = storage:getAllOfType("Pilot")
 LOG("Found " .. #pilots .. " pilots in storage")
 for _, pilot in ipairs(pilots) do
-    LOG("Pilot: " .. pilot:getName())
+    if pilot then
+        LOG("Pilot: " .. pilot:getNameStr())
+    end
 end
 ```
 
