@@ -7,7 +7,8 @@ Base class for pilot skills that add vanilla traits to pawns (e.g., "Jumper" or 
 ```lua
 local mySkill = cplus_plus_ex.baseClasses.SkillTrait:new{
     id = "MyCustomTrait",
-    name = "Custom Trait",
+    shortName = "Custom Trait",
+    fullName = "Custom Trait",
     description = "Adds a custom status effect",
     trait = "Custom_Status_Icon"  -- Optional: trait ID to display
 }
@@ -23,10 +24,12 @@ function mySkill:applyTrait(pawnId, pawn, isActive)
     end
 end
 
--- Register in your mod's load() function
+function mod:init()
+    cplus_plus_ex:registerSkill("Custom", mySkill)
+end
+
 function mod:load()
     mySkill:baseInit()
-    cplus_plus_ex:registerSkill(mySkill)
 end
 ```
 
