@@ -118,7 +118,7 @@ Game:SetGridPower(5)
 | --- | --- | --- |
 | `amount` | number | The amount to add (can be negative) |
 
-Adds the specified amount to the current grid power without playing animations or sound effects. Use negative values to decrease reputation.
+Adds the specified amount to the current grid power without playing animations or sound effects. Use negative values to decrease grid power.
 
 Example:
 
