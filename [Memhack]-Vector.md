@@ -1,10 +1,10 @@
 # Memhack Vector
 
-The Memhack Vector struct represents a standard C++ vector in game memory. This is a read-only wrapper.
+The Memhack Vector struct represents a standard C++ vector in game memory.
 
-It has the standard [[memhack base struct | [memhack] base struct]] functions/fields
+It has the standard [[memhack base struct | [memhack] base struct]] functions/fields.
 
-**Note**: Writing to vectors is not currently supported. The vector size is read-only and memory reallocation is not handled.
+**Note:** Element writes are supported via `setIntAt` / `setIntList` for int vectors. The vector **size/capacity is read-only** - growing or reallocating the vector is not supported. Writes that would require a different length fail.
 
 ## Table of Contents
 
