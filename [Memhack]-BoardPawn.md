@@ -1,6 +1,6 @@
 # Memhack BoardPawn
 
-The Memhack Pilot struct represents a pawn (BoardPawn) in game memory and provides access to its data.
+The Memhack BoardPawn struct represents a pawn (BoardPawn) in game memory and provides access to its data.
 
 It has the standard [[Base Struct | [Memhack] Base Struct]] functions/fields.
 
