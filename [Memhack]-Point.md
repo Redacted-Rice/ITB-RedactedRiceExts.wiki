@@ -10,8 +10,8 @@ It has the standard [[memhack base struct | [memhack] base struct]] functions/fi
 
 | Field | Type | Offset | Description |
 | --- | --- | --- | --- |
-| x| int | 0x0 | The coordinate |
-| y| int | 0x0 | The coordinate |
+| x | int | 0x0 | The x coordinate |
+| y | int | 0x4 | The y coordinate |
 
 ### Data Functions
 
