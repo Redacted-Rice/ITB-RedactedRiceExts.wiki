@@ -20,7 +20,8 @@ This struct uses parent tracking via the `_parent` field to maintain references 
 | coresBonus | int | 0x64 | Reactor cores bonus provided by the skill |
 | gridBonus | int | 0x68 | Grid power bonus provided by the skill |
 | moveBonus | int | 0x6C | Movement bonus provided by the skill |
-| saveVal | int | 0x70 | Value used in save file only 0-13 will save correctly |
+| saveVal | int | 0x70 | Value used in the save file. Does not directly change the skill effect (the ID does). Values outside 0-13 are still written to memory, but are clamped to 0-13 before `onGameEntered`. |
+
 
 ### Data Functions
 
@@ -365,7 +366,7 @@ skill:setMoveBonus(1)
 
 - `int` `PilotLvlUpSkill:getSaveVal()`
 
-Returns the save value used in save files. Valid values are 0-13 for vanilla skills. This does not directly change the skill's effect (the ID does that).
+Returns the save value used in save files. Vanilla skills use 0-13. This does not directly change the skill's effect (the ID does that).
 
 Example:
 
@@ -380,7 +381,7 @@ LOG("Save value: " .. saveVal)
 
 | Argument name | Type | Description |
 | --- | --- | --- |
-| `value` | int | The save value (0-13 for vanilla skills) |
+| `value` | int | Save value to write. Other values can be stored; they are clamped to 0-13 before `onGameEntered`. |
 
 Sets the save value used in save files. This does not change the skill's effect.
 
