@@ -16,6 +16,8 @@ CPLUS+ Ex is an extension that allows customizing the Pilot Level Up Skills (oft
   * [Groups](#Groups)
   * [Pilot UID](#Pilot-UID)
   * [Internal Skills](#Internal-Skills)
+* Included Libs 
+  * [DamageModifierLib](https://github.com/Redacted-Rice/ITB-RedactedRiceMods/wiki/%5BLib%5D-DamageModifierLib)
 
 ## Overview
 
