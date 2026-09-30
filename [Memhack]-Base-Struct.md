@@ -83,11 +83,11 @@ Some structs maintain parent relationships (e.g., a skill knows its owning pilot
 | Argument name | Type | Description |
 | --- | --- | --- |
 | `address` | number | Memory address of the struct |
-| `doValidate` | boolean | Optional - if true, validate the struct after creation and error if validation fails |
+| `doValidate` | boolean | Optional - if true, validate after creation. On failure logs an error and returns `nil` (Does not throw. Does not return an error string). |
 
 Creates a new memhack struct instance from a memory address. This is the constructor for all memhack structs.
 
-If `doValidate` is true, the struct will be validated immediately after creation. If validation fails, an error will be thrown.
+If `doValidate` is true, the struct is validated immediately after creation. If validation fails, an error is logged and `new` returns `nil`.
 
 Example:
 
@@ -95,8 +95,11 @@ Example:
 -- Create without validation
 local pilot = memhack.structs.Pilot.new(0x12345678, false)
 
--- Create with validation (will error if invalid)
+-- Create with validation (returns nil if invalid)
 local pilot = memhack.structs.Pilot.new(0x12345678, true)
+if not pilot then
+    LOG("Invalid pilot address")
+end
 
 -- Most commonly, validation is omitted and defaults to false
 local pilot = memhack.structs.Pilot.new(0x12345678)
@@ -211,7 +214,7 @@ Example:
 
 ```lua
 LOG(tostring(pilot))
--- Output: "Pilot@0x12345678"
+-- Output: multi line field dump from _toDebugString()
 ```
 
 ## _toDebugString
@@ -286,26 +289,27 @@ end
 
 ### StructSize
 
-- `number`
+- `number` `StructType:StructSize()` (method)
 
-The size in bytes of this struct type.
+Returns the size in bytes of this struct type.
 
 Example:
 
 ```lua
-LOG("Pilot struct size: " .. memhack.structs.Pilot.StructSize)
+LOG("Pilot struct size: " .. memhack.structs.Pilot:StructSize())
 ```
 
 ## getVtable
 
 - `number` `struct:getVtable()`
 
-Returns the vtable address for this struct. Only applicable to structs with vtables (like Pilot). Used for validation.
+Returns the vtable address for this struct. Only present on structs defined with a numeric vtable address argument to `structManager:define`. **Pilot does not currently use vtable validation** (custom `validatePilot` instead), so `getVtable` / `_vtableAddr` are not available on Pilot.
 
 Example:
 
 ```lua
-local vtable = pilot:getVtable()
+-- Only for structs that were defined with a vtable address:
+local vtable = someVtableStruct:getVtable()
 LOG(string.format("Vtable at: 0x%X", vtable))
 ```
 
