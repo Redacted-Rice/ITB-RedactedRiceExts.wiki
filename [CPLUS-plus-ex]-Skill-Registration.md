@@ -118,7 +118,7 @@ cplus_plus_ex:registerSkill("Custom", {
     fullName = "My_Skill_Name",
     description = "My_Skill_Desc",
     bonuses = {health = 2, move = 1},
-    reusability = cplus_plus_ex.REUSABLILITY.PER_PILOT,
+    defaultReusability = cplus_plus_ex.REUSABLILITY.PER_PILOT,
     weight = 1.0
 })
 ```
@@ -265,9 +265,10 @@ This includes info on the skill itself. It does NOT include what exclusions/incl
 Example:
 
 ```lua
--- Prevent redundant bonuses
-cplus_plus_ex:registerSkillToGroup("HealthPlus", "Add Health")
-cplus_plus_ex:registerSkillToGroup("Health", "Add Health")
+local info = cplus_plus_ex:getRegisteredSkillInfo("Health")
+if info then
+    LOG(info.id .. " category=" .. tostring(info.category))
+end
 ```
 
 ## isInternalSkill
