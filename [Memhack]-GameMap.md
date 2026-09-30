@@ -31,7 +31,8 @@ These are functions that draw from the data in the struct or set the data in the
 - [getUnknownObj1Ptr](#getUnknownObj1Ptr)
 - [getGridPower](#getGridPower)
 - [setGridPower](#setGridPower)
-- [getGridPower](#getVictoryScreen)
+- [getGridPower](#getgridpower)
+- [getVictoryScreen](#getvictoryscreen)
 - [getVictoryScreenPtr](#getVictoryScreenPtr)
 
 ## getResearchControl
@@ -58,8 +59,9 @@ Example:
 
 ```lua
 local pawnId = gameMap:getStrategySelectedPawn()
-if pawnId > 0 and pawnId < 2 then
-   LOG("Pawn " .. pawnId .. " is selected!")
+-- Valid mech ids are 0..2; -1 means none selected
+if pawnId >= 0 and pawnId <= 2 then
+    LOG("Pawn " .. pawnId .. " is selected!")
 end
 ```
 
