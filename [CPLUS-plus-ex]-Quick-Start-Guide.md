@@ -25,12 +25,12 @@ Add to `init()` function:
 
 ```lua
 function mod:init()
-    cplus_plus:registerSkill("Custom", {
+    cplus_plus_ex:registerSkill("Custom", {
         id = "MyCustomSkill",
         shortName = "My Skill", -- You can also use an ID string e.g. "MySkill_ShortName_Id"
         fullName = "Some Awesome Skill", -- You can also use an ID string e.g. "MySkill_FullName_Id"
         description = "This skill does some really really cool stuff and totally isn't just Skilled", -- You can also use an ID string e.g. "MySkill_Desc_Id"
-        reusability = cplus_plus.REUSABLILITY.PER_PILOT, -- Currently the lowest allowed reusubility setting
+        reusability = cplus_plus_ex.REUSABLILITY.PER_PILOT, -- Currently the lowest allowed reusability setting
         bonuses = {
             health = 2,  -- +2 HP
             move = 1     -- +1 movement
@@ -72,7 +72,7 @@ Optional, defaults to "default"
 
 Determines if the skill is allowed on pilots ("default") unless specifically excluded or if its disallowed on pilots ("inclusion") unless specifically allowed.
 
-See [Key Concpets: Exclusions and Inclusions](https://github.com/Redacted-Rice/ITB-RedactedRiceExts/wiki/%5BCPLUS-plus-ex%5D-Home#exclusions-and-inclusions) for more info
+See [Key Concepts: Exclusions and Inclusions](https://github.com/Redacted-Rice/ITB-RedactedRiceExts/wiki/%5BCPLUS-plus-ex%5D-Home#exclusions-and-inclusions) for more info
 
 ### reusability 
 optional, defaults to PER_PILOT (vanilla behavior)
@@ -81,16 +81,16 @@ Defines how skills can be assigned to pilots.
 
 ```lua
 -- Can be assigned multiple times to same pilot
-cplus_plus.REUSABLILITY.REUSABLE
+cplus_plus_ex.REUSABLILITY.REUSABLE
 
 -- Once per pilot (vanilla default)
-cplus_plus.REUSABLILITY.PER_PILOT
+cplus_plus_ex.REUSABLILITY.PER_PILOT
 
 -- Once per run across all pilots  
-cplus_plus.REUSABLILITY.PER_RUN
+cplus_plus_ex.REUSABLILITY.PER_RUN
 ```
 
-See [Key Concpets: Reusibility](https://github.com/Redacted-Rice/ITB-RedactedRiceExts/wiki/%5BCPLUS-plus-ex%5D-Home#level-up-skill-reusability) for more info
+See [Key Concepts: Reusibility](https://github.com/Redacted-Rice/ITB-RedactedRiceExts/wiki/%5BCPLUS-plus-ex%5D-Home#level-up-skill-reusability) for more info
 
 ### weight
 Optional. Defaults to 1.0
@@ -149,10 +149,10 @@ Prevent redundant or useless skills in `load()`:
 ```lua
 function mod:load()
     -- Skill-to-skill exclusion. These don't play nicely or have significant overlap
-    cplus_plus:registerSkillExclusion("FreeShield", "ShieldOnHit")
+    cplus_plus_ex:registerSkillExclusion("FreeShield", "ShieldOnHit")
     
     -- Pilot-specific exclusion. These don't play nicely or have significant overlap
-    cplus_plus:registerPilotSkillExclusions("Pilot_Zoltan", "FreeShield")
+    cplus_plus_ex:registerPilotSkillExclusions("Pilot_Zoltan", "FreeShield")
 end
 ```
 
@@ -163,7 +163,7 @@ Specifically allow skills in `load()`:
 ```lua
 function mod:load()    
     -- Pilot-specific inclusion. These maybe are too powerful or behave oddly on most pilots
-    cplus_plus:registerPilotSkillInclusions("Pilot_Entborg", "growth")
+    cplus_plus_ex:registerPilotSkillInclusions("Pilot_Entborg", "growth")
 end
 ```
 
@@ -175,12 +175,12 @@ Replace vanilla Health with improved version:
 
 ```lua
 function mod:init()
-    cplus_plus:registerSkill("Vanilla+", {
+    cplus_plus_ex:registerSkill("Vanilla+", {
         id = "HealthPlus",
         shortName = "Health_Plus_Short",
         fullName = "Health_Plus_Name",
         description = "Health_Plus_Desc",
-        reusability = cplus_plus.REUSABLILITY.REUSABLE,
+        reusability = cplus_plus_ex.REUSABLILITY.REUSABLE,
         bonuses = {health = 3},  -- +3 instead of +2
         weight = 1.0,
         enabled = true
@@ -192,12 +192,12 @@ function mod:load()
     modApi:setText("Health_Plus_Name", "Health +3")
     modApi:setText("Health_Plus_Desc", "Piloted Mech health is increased by 3")
     
-    -- Disable vanilla
-    cplus_plus:disableSkill("Health")
+    -- Disable vanilla (forceApply=true so it still works after config was loaded)
+    cplus_plus_ex:disableSkill("Health", true)
     
     -- Copy vanilla exclusions
-    cplus_plus:registerPilotSkillExclusions("Pilot_Zoltan", "HealthPlus")
-    cplus_plus:registerPilotSkillExclusions("Pilot_Rock", "HealthPlus")
+    cplus_plus_ex:registerPilotSkillExclusions("Pilot_Zoltan", "HealthPlus")
+    cplus_plus_ex:registerPilotSkillExclusions("Pilot_Rock", "HealthPlus")
 end
 ```
 
