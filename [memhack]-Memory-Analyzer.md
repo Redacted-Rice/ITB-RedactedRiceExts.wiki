@@ -59,6 +59,7 @@ This iterative process helps you map out structures field by field.
 | `analyzer:getChangedEvery(indices, resultId)` | Find bytes that changed every time |
 | `analyzer:getUnchanged(indices, resultId)` | Find bytes that never changed |
 | `analyzer:getCustomChanges(indices, func, resultId)` | Find bytes matching custom criteria |
+| `analyzer:getMatchingPattern(pattern, indices, resultId)` | Find bytes whose values match a pattern across captures |
 
 #### Value Analysis
 
@@ -110,7 +111,7 @@ Analyzer can be created in the code or via console. Depends on desired use as to
 ### MemoryAnalyzer.new
 
 ```lua
-local analyzer = memhack.Debug.MemoryAnalyzer.new(id, size, options)
+local analyzer = memhack.debug.MemoryAnalyzer.new(id, size, options)
 ```
 
 | Parameter | Type | Description |
@@ -133,30 +134,30 @@ local analyzer = memhack.Debug.MemoryAnalyzer.new(id, size, options)
 
 ```lua
 -- Simple analyzer for direct address
-local analyzer = memhack.Debug.MemoryAnalyzer.new("pawn", 128, {
+local analyzer = memhack.debug.MemoryAnalyzer.new("pawn", 128, {
     baseAddress = pawnAddress,
     alignment = 4
 })
 
 -- Analyzer without local var (i.e. in console)
 -- Reference will be stored in Memory Analyzer for later use
-memhack.Debug.MemoryAnalyzer.new("pilot", 256)
+memhack.debug.MemoryAnalyzer.new("pilot", 256)
 ```
 
 ### Managing Analyzers
 
 ```lua
 -- Retrieve existing analyzer
-local analyzer = memhack.Debug.MemoryAnalyzer.get("pawn")
+local analyzer = memhack.debug.MemoryAnalyzer.get("pawn")
 
 -- List all analyzer IDs
-local ids = memhack.Debug.MemoryAnalyzer.list()  -- Returns: {"pawn", "pilot", ...}
+local ids = memhack.debug.MemoryAnalyzer.list()  -- Returns: {"pawn", "pilot", ...}
 
 -- Remove analyzer
-memhack.Debug.MemoryAnalyzer.remove("pawn")
+memhack.debug.MemoryAnalyzer.remove("pawn")
 
 -- Enable/disable analyzer
-memhack.Debug.MemoryAnalyzer.get("pawn"):disable()  -- Prevents captures
+memhack.debug.MemoryAnalyzer.get("pawn"):disable()  -- Prevents captures
 analyzer:enable()   -- Re-enables captures
 ```
 
@@ -302,6 +303,28 @@ local result = analyzer:getCustomChanges(nil, function(captures, byteIdx)
 end)
 ```
 
+#### getMatchingPattern
+
+- `result|nil` `analyzer:getMatchingPattern(pattern, captureIndices, resultId)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `pattern` | table/string | Pattern describing expected value progression across captures |
+| `captureIndices` | table/nil | Optional subset of capture indices to consider |
+| `resultId` | string/nil | If set, stores the result under this id on the analyzer |
+
+Finds memory regions whose values across captures match `pattern`. Returns a result object (and optionally stores it as `resultId`).
+
+Example:
+
+```lua
+local analyzer = memhack.debug.MemoryAnalyzer.get("pilot_xp")
+local result = analyzer:getMatchingPattern(pattern, nil, "xp_pattern")
+if result then
+    analyzer:log("xp_pattern")
+end
+```
+
 ### Storing and Retrieving Results
 
 Results are stored in the Memory Analyzer Object and can be retrieved later from it like Memory Analyzers.
@@ -426,20 +449,20 @@ local filtered = analyzer:filterResult(result, {
 ### Finding Pilot Xp (via console commands)
 
 ```lua
-memhack.Debug.MemoryAnalyzer.new("pilot_xp", 0xff)
+memhack.debug.MemoryAnalyzer.new("pilot_xp", 0xff)
 
 -- Capture with pilot
-memhack.Debug.MemoryAnalyzer.get("pilot_xp"):capture(Game:GetSquadPilots()[1])
+memhack.debug.MemoryAnalyzer.get("pilot_xp"):capture(Game:GetSquadPilots()[1])
 
 -- ... Gain xp ...
 
 -- Recapture
-memhack.Debug.MemoryAnalyzer.get("pilot_xp"):capture(Game:GetSquadPilots()[1])
+memhack.debug.MemoryAnalyzer.get("pilot_xp"):capture(Game:GetSquadPilots()[1])
 
 -- Find what changed
-memhack.Debug.MemoryAnalyzer.get("pilot_xp"):getChangedEvery("xp_changes")
-memhack.Debug.MemoryAnalyzer.get("pilot_xp"):addChangedCapturesValues("xp_changes")
+memhack.debug.MemoryAnalyzer.get("pilot_xp"):getChangedEvery("xp_changes")
+memhack.debug.MemoryAnalyzer.get("pilot_xp"):addChangedCapturesValues("xp_changes")
 
 -- Look for a byte that matches the xps we captured with
-memhack.Debug.MemoryAnalyzer.get("pilot_xp"):log("xp_changes")
+memhack.debug.MemoryAnalyzer.get("pilot_xp"):log("xp_changes")
 ```
