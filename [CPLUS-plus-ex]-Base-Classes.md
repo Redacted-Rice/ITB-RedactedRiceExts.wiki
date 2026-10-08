@@ -53,13 +53,9 @@ function mySkill:methodToOverride(...)
     -- Your implementation
 end
 
--- 3. Register in init(). Call baseInit() in load()
+-- 3. Register in init()
 function mod:init()
     cplus_plus_ex:registerSkill("Custom", mySkill)  -- category required first
-end
-
-function mod:load()
-    mySkill:baseInit()
 end
 ```
 
