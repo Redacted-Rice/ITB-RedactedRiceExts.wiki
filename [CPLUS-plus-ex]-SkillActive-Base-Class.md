@@ -31,10 +31,6 @@ end
 function mod:init()
     cplus_plus_ex:registerSkill("Custom", mySkill)
 end
-
-function mod:load()
-    mySkill:baseInit()
-end
 ```
 
 ## Methods to Override
