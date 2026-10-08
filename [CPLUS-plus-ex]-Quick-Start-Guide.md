@@ -105,7 +105,7 @@ For most custom logic, use the [[Base Classes | [CPLUS plus ex] Base Classes]]:
 - [[SkillActive | [CPLUS plus ex] SkillActive Base Class]] - subscribe to game events while the skill is active
 - [[SkillEffectModifier | [CPLUS plus ex] SkillEffectModifier Base Class]] - mutate weapon `SpaceDamage` (built on [DamageModifierLib](https://github.com/Redacted-Rice/ITB-RedactedRiceMods/wiki/%5BLib%5D-DamageModifierLib))
 
-Pattern: create the skill object and `registerSkill` in `init()`, call `baseInit()` in `load()`.
+Pattern: create the skill object and `registerSkill` in `init()`.
 
 ```lua
 local mySkill = cplus_plus_ex.baseClasses.SkillActive:new{
@@ -123,10 +123,6 @@ end
 
 function mod:init()
     cplus_plus_ex:registerSkill("Custom", mySkill)
-end
-
-function mod:load()
-    mySkill:baseInit()
 end
 ```
 
