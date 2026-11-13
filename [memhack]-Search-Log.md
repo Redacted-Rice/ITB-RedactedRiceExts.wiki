@@ -11,6 +11,7 @@ Failures/More Work Needed
 - [Game Score](#Score)
 - [Console Commands](#Console-Commands)
 - [Pod Spawn Trigger](#Pod-Spawn-Trigger)
+- [Hangar Pawns](#Hangar-Pawns)
 
 # Successes
 
@@ -94,3 +95,7 @@ Some things I have found out:
 * Pod is not determined until at soonest deployment phase. If you save the game, make a copy, enter a mission and it spawns a pod then you close, restore the save and re-enter the same mission, it won't always spawn a pod
 * If you close the game during deployment, you are kicked back to island. Pod/game data not updated at that point at least
 * If you start a mission, wait for pod to start but close before it lands and reload the game, you will be back in the deployment phase and the save data will have a "pod" field if it's spawning a pod with the location. This indicates to me that it's determined as part of deployment phase
+
+## Hangar Pawns
+
+I was able to create a search using pawn type, move speed, and hp/move core pointer to find pawns in the hangar but it found more than one instance at times and there are no vanilla userdata objects that we can tie it to meaning it would need to be traced back to the exe like score and would have similar issues and so is being shelved
