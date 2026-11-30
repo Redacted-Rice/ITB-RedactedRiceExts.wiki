@@ -9,9 +9,7 @@ Mech FORGE does not change gameplay by itself but provides a framework for modde
 * [Overview](#Overview)
 * [Key Features](#Key-Features)
 * [Mech FORGE Functionality](#Mech-FORGE-Functionality)
-* [Key Concepts](#Key-Concepts)
-* Included Libs
-  * [[InGameToolTip | [Lib] InGameToolTip]]
+* [Key Concepts and Features](#Key-Concepts-and-Features)
 
 ## Overview
 
@@ -55,7 +53,7 @@ mech_forge.VANILLA_BONUSES.HEALTH   -- 2
 mech_forge.VANILLA_BONUSES.MOVE     -- 1
 ```
 
-## Key Concepts and features
+## Key Concepts and Features
 
 ### Mech type key
 
