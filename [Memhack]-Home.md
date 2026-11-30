@@ -12,11 +12,12 @@ The extension automatically tracks changes to some of these structures and fires
 - Seamless integration into the Game objects (like done for the main ItB modding extensions)
 - Direct memory access to pilot data, scores, reputation, and storage
 - Change tracking for Pilots and Pilot Level Up Skills with automatic hook firing
+- Detection/tracking of in between mission upgrade menu
 - Type-safe getters and setters for memory structures
 - Parent tracking to maintain object relationships
 - Memory Analyzer and Scanner for searching Game memory
-- Skill core sync and mech/pilot power core APIs
-- Hook priorities
+- Skill core sync and mech/pilot power core APIs (including weapons, weapon upgrades, mech upgrades, and powered pilot skills)
+- Hook priorities 
 
 ## Memhack Functionality
 
@@ -48,6 +49,7 @@ With the [[Memhack Struct Manager | [Memhack] Struct Manager]], the following st
 - [[Storage|[memhack] Storage]]
 - [[StorageObject|[memhack] StorageObject]]
 
+- [[CoreList | [Memhack] CoreList]]
 - [[ItBString|[memhack] ItBString]]
 - [[Point|[memhack] Point]]
 - [[Vector|[memhack] Vector]]
@@ -57,6 +59,7 @@ With the [[Memhack Struct Manager | [Memhack] Struct Manager]], the following st
 - [[Skill Core Sync | [Memhack] Skill Core Sync]] - keeps bonus cores consistent across load / mission start / end
 - [[State Tracker | [Memhack] State Tracker]] - set vs memory skill bonus values and change detection
 - [[Constants | [Memhack] Constants]] - Constants used by memhack
+- [[Upgrade Menu Tracker | [Memhack] Upgrade Menu Tracker]] - detects upgrade screen mech/pilot selection change
 
 ### Other Useful Stuff
 This is some other useful stuff included in Memhack that is probably not particularly relevant for an every day modder
