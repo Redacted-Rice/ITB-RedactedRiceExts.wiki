@@ -157,4 +157,4 @@ Note: No getter defined here. Use the vanilla armed weapon APIs to read.
 | --- | --- | --- |
 | `pawnType` | string | Mech type id string (`pawn:GetType()` style) |
 
-Writes the underlying `ItBString` mech type. Use vanilla `GetType()` to read. This can be used to swap the pawn type under the hood to allow for changing parameters that normally are not changeable, e.g. Armored
+Writes the underlying `ItBString` mech type. Use vanilla `GetType()` to read. This can be used to swap the pawn type under the hood to allow for changing parameters that normally are not changeable (e.g. Armored, IgnoreFire) by defining a second type that is identical except for the desired field and then swapping out the type of a specific pawn to enable/disable it
