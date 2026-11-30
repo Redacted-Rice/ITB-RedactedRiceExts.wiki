@@ -21,7 +21,7 @@ This page describes functions added to the `Game` class by memhack.
 - [GetPodRewardPilot](#GetPodRewardPilot)
 - [GetPerfectIslandRewardPilot](#GetPerfectIslandRewardPilot)
 - [IsUpgradeMenuOpen](#IsUpgradeMenuOpen)
-- [GetStrategySelectedPawn](#GetStrategySelectedPawn)
+- ~[GetStrategySelectedPawn](#GetStrategySelectedPawn)~
 - [GetUpgradeSelectedPawnId](#GetUpgradeSelectedPawnId)
 - [GetUpgradeSelectedPawn](#GetUpgradeSelectedPawn)
 - [GetSelectedPawn](#GetSelectedPawn)
