@@ -10,6 +10,8 @@ For full API detail see [[Registration | [Mech FORGE] Registration]]. For hook s
 
 - [Registering your upgrade](#Registering-your-upgrade)
 - [Adding callbacks](#Adding-callbacks)
+- [Custom ToolTips](#Custom-ToolTips)
+- [Multi-Core Upgrade](#Multi-Core-Upgrades)
 - [Testing your upgrade](#Testing-your-upgrade)
 - [Examples](#Examples)
 
@@ -92,4 +94,4 @@ mech_forge:registerMechUpgrade("MyCustomMech", mech_forge.VANILLA_UPGRADES.HEALT
 
 # Examples
 
-Redacted Rice Mod Pack (Star Wars Empire): AT-AT style Move row replacement ("Armored" upgrade) is the author reference implementation.
+The [Redacted Rice Star Wars Empire mod](https://github.com/Redacted-Rice/ITB-RedactedRiceMods/tree/main/RedactedRiceMods/mods/Squads/mods/StarWars) fully replaces all 3 mechs' upgrades for a total of 6 custom ones. You can use this as an example of how to use it as well.
