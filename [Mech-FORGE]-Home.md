@@ -40,8 +40,9 @@ Powered states are memhack core lists. Every slot in the row must be a non-`CORE
 
 ### API
 
-- [[Registration | [Mech FORGE] Registration]]
 - [[Events and Hooks | [Mech FORGE] Events and Hooks]]
+- [[Registration | [Mech FORGE] Registration]]
+- [[Utils| [Mech FORGE] Utils]]
 
 ### Constants
 
