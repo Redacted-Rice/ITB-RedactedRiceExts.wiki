@@ -23,9 +23,7 @@ Minimal registration:
 
 ```lua
 function mod:init()
-    mech_forge:registerMechUpgrade("MyCustomMech", mech_forge.VANILLA_UPGRADES.MOVE, {
-        label = "Armored Plating",
-    })
+    mech_forge:registerMechUpgrade("MyCustomMech", mech_forge.VANILLA_UPGRADES.MOVE, "Armored")
 end
 ```
 
@@ -40,8 +38,7 @@ However, you probably also want to add a custom effect too...
 `onPowered` and `onUnpowered` are optional as a pair (both or both omitted). `onCoreChanged` is optional on its own.
 
 ```lua
-mech_forge:registerMechUpgrade("MyCustomMech", mech_forge.VANILLA_UPGRADES.HEALTH, {
-    label = "Reinforced Hull",
+mech_forge:registerMechUpgrade("MyCustomMech", mech_forge.VANILLA_UPGRADES.HEALTH, "Armored", {
     onPowered = function(slot, pawn, pawnId, mechType, newList) LOG("Effect is Powered") end,
     onUnpowered = function(slot, pawn, pawnId, mechType, oldList) LOG("Effect no longer powered")  end,
 })
@@ -62,9 +59,8 @@ Additionally, Mech FORGE adds a tooltip to the upgrade slots so you can provide 
 Note: You can use a function for tooltip (and title even) if you want the text displayed to be dynamic
 
 ```lua
-mech_forge:registerMechUpgrade("MyCustomMech", mech_forge.VANILLA_UPGRADES.HEALTH, {
-    label = "Reinforced Hull",
-    tooltip = "MyMech_HealthUpgrade_Tooltip",
+mech_forge:registerMechUpgrade("MyCustomMech", mech_forge.VANILLA_UPGRADES.HEALTH, "Armored", {
+    tooltip = "MyMech_ArmorUpgrade_Tooltip",
     onPowered = function(slot, pawn, pawnId, mechType, newList) LOG("Effect is Powered") end,
     onUnpowered = function(slot, pawn, pawnId, mechType, oldList) LOG("Effect no longer powered")  end,
 })
@@ -77,9 +73,8 @@ Mech FORGE also allows multi-core upgrades. Up to 4 has been tested. This is a s
 Note: You likely will still see some flickering if trying to power an upgrade and you don't have enough cores. This is a Mech FORGE limitation of how it has to first detect and correct vanilla's 1 core only hardcoded checks.
 
 ```lua
-mech_forge:registerMechUpgrade("MyCustomMech", mech_forge.VANILLA_UPGRADES.HEALTH, {
-    label = "Reinforced Hull",
-    coreSlots = 1,
+mech_forge:registerMechUpgrade("MyCustomMech", mech_forge.VANILLA_UPGRADES.HEALTH, "Armored", {
+    coreSlots = 2,
     onPowered = function(slot, pawn, pawnId, mechType, newList) LOG("Effect is Powered") end,
     onUnpowered = function(slot, pawn, pawnId, mechType, oldList) LOG("Effect no longer powered")  end,
 })
