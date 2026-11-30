@@ -4,11 +4,11 @@
 
 The base game guards against multiple bonus cores on load, and skills are reapplied on load. Skill Core Sync handles that so mech hp/move cores, pilot innate power cores, and weapon power/upgrade cores stay consistent.
 
-**Most modders should not call this module directly.** Setting cores through the normal memhack APIs (for example `Pawn:SetHpCore` / `SetMoveCore`, pilot power lists, or weapon core writes) is enough. Skill Core Sync runs automatically on the events below and restores / rebuilds as needed.
+**Most modders should not call this module directly.** Setting cores through the normal memhack APIs (for example `Pawn:SetHpCores` / `SetMoveCores`, pilot power lists, or weapon core writes) is enough. Skill Core Sync runs automatically on the events below and restores / rebuilds as needed.
 
 ## Overview
 
-All sync work is gated: a pawn is only handled when `needsSkillCoreSync` finds any `CORE_TYPE_SKILL_BONUS` (2) across that pawn's hp core, move core, pilot power list, and weapon power/upgrade lists.
+All sync work is gated: a pawn is only handled when `needsSkillCoreSync` finds any `CORE_TYPE_SKILL_BONUS` (2) across that pawn's hp core list, move core list, pilot power list, and weapon power/upgrade lists.
 
 Subscribed automatically in `skillCoreSync.init()`:
 
@@ -28,9 +28,9 @@ Per pawn entry shape (only pawns that need sync are stored):
 
 ```lua
 snap[pawnId] = {
-    hpCore = int,       -- memhack.CORE_TYPE_*
-    moveCore = int,     -- memhack.CORE_TYPE_*
-    pilotPower = { ... },  -- CORE_TYPE_* list, or nil
+    hpCores = { ... },       -- list of memhack.CORE_TYPE_* (one per HP reactor slot)
+    moveCores = { ... },     -- list of memhack.CORE_TYPE_* (one per Move reactor slot)
+    pilotPower = { ... },    -- CORE_TYPE_* list, or nil
     weapons = {
         [1] = { power = {...}, upgrade1 = {...}, upgrade2 = {...} },
         [2] = { power = {...}, upgrade1 = {...}, upgrade2 = {...} },
@@ -56,11 +56,11 @@ Weapon list keys match `LIST_SPECS`: `power`, `upgrade1`, `upgrade2` (from memed
 
 | Argument name | Type | Description |
 | --- | --- | --- |
-| `pawnSnap` | table | Per-pawn snapshot (`hpCore`, `moveCore`, `pilotPower`, `weapons`) |
+| `pawnSnap` | table | Per-pawn snapshot (`hpCores`, `moveCores`, `pilotPower`, `weapons`) |
 | `tag` | string or nil | Optional debug label |
 | `pawnId` | int or nil | Optional pawn id for logging |
 
-Returns `true` when the pawn has any `memhack.CORE_TYPE_SKILL_BONUS` cores across mech hp/move, pilot power, and weapon lists. Used to skip sync for pawns that have no skill-bonus cores.
+Returns `true` when the pawn has any `memhack.CORE_TYPE_SKILL_BONUS` cores across mech hp/move lists, pilot power, and weapon lists. Used to skip sync for pawns that have no skill-bonus cores.
 
 ## getMissionSnapshot
 
