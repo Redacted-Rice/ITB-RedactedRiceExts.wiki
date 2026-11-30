@@ -105,15 +105,16 @@ end
 
 ## registerMechUpgrade
 
-- `boolean` `mech_forge:registerMechUpgrade(mechType, slot, config)`
+- `boolean` `mech_forge:registerMechUpgrade(mechType, slot, label, config)`
 
 | Argument name | Type | Description |
 | --- | --- | --- |
 | `mechType` | string | Mech type id (same as `pawn:GetType()`) to set upgrades for |
 | `slot` | string | Slot to overwrite with custom upgrade. `mech_forge.VANILLA_UPGRADES.HEALTH` or `mech_forge.VANILLA_UPGRADES.MOVE` |
+| `label` | string or function | Non empty string, localization/text id, or `function(pawn)` returning display name/title for the upgrade |
 | `config` | table | Upgrade configuration table (details below) |
 
-**When to call**: Register in your mod's `init()` function (not `load()`), after MechFORGE is available.
+**When to call**: Register in your mod's `init()` function (not `load()`), after Mech FORGE is available.
 
 Registers a custom upgrade for one mech type and one innate slot. Overwrites any previous registration for the same `mechType` + `slot` (logs a warning).
 
@@ -123,7 +124,6 @@ Any successful registration triggers automatic compensation for vanilla +2 HP / 
 
 | Field | Required | Type | Description |
 | --- | --- | --- | --- |
-| `label` | yes | string or function | Non-empty string, localization/text id, or `function(pawn)` returning display name/title for the upgrade |
 | `tooltip` | no | string or function | Hover text. Non-empty string/id or `function(pawn)`. If omitted, Mech FORGE uses a generic custom upgrade message |
 | `coreSlots` | no | int | Cores needed to power the upgrade. Default `1`. Must be a non-negative integer |
 | `onPowered` | no | function | Fires when the upgrade becomes fully powered. Should be paired with `onUnpowered` (both set or both omitted) |
@@ -147,8 +147,7 @@ Returns `false` and logs on validation failure; `true` on success.
 Example (all optional fields):
 
 ```lua
-mech_forge:registerMechUpgrade("MyMech", mech_forge.VANILLA_UPGRADES.MOVE, {
-    label = "Armored",
+mech_forge:registerMechUpgrade("MyMech", mech_forge.VANILLA_UPGRADES.MOVE, "Armored", {
     -- These support functions if desired or can just be a plain string or a string key
     tooltip = function(pawn) return "Tooltip for pawn " .. tostring(pawn:GetId()) end,
     coreSlots = 2,
