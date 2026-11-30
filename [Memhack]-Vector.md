@@ -33,7 +33,7 @@ These are functions that draw from the data in the struct or set the data in the
 - [getIntAt](#getIntAt)
 - [setIntAt](#setIntAt)
 - [getIntList](#getIntList)
-- [setIntList](#setIntList
+- [setIntList](#setIntList)
 - [setIntListResizingIfNeeded](#setIntListResizingIfNeeded)
 
 ### Constants
