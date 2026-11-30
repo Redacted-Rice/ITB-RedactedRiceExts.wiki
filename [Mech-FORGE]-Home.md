@@ -61,7 +61,7 @@ Registration uses the pawn type id string (`pawn:GetType()`), not the display na
 
 ### Slots
 
-Only the two vanilla UI rows are supported: Health and Move (`mech_forge.VANILLA_UPGRADES.*`).
+Only the two vanilla upgrades are supported: Health and Move (`mech_forge.VANILLA_UPGRADES.*`).
 
 ### coreSlots
 
