@@ -6,10 +6,18 @@ This page describes functions added to the `Pawn` (BoardPawn) class by memhack.
 
 - [GetMemhackObj](#GetMemhackObj)
 - [GetPilot](#GetPilot)
-- [GetHpCore](#GetHpCore)
-- [SetHpCore](#SetHpCore)
-- [GetMoveCore](#GetMoveCore)
-- [SetMoveCore](#SetMoveCore)
+- [GetHpCores](#GetHpCores)
+- [SetHpCores](#SetHpCores)
+- [IsHpPowered](#IsHpPowered)
+- [GetMoveCores](#GetMoveCores)
+- [SetMoveCores](#SetMoveCores)
+- [IsMovePowered](#IsMovePowered)
+- [AssignMechCore](#AssignMechCore)
+- [UnassignMechCore](#UnassignMechCore)
+- [GetRawMoveSpeed](#GetRawMoveSpeed)
+- [SetRawMoveSpeed](#SetRawMoveSpeed)
+- [SetArmedWeaponId](#SetArmedWeaponId)
+- [SetType](#SetType)
 
 ## GetMemhackObj
 
@@ -44,62 +52,109 @@ else
 end
 ```
 
-## GetHpCore
+## GetHpCores
 
-- `int or nil` `Pawn:GetHpCore()`
+- `table` `Pawn:GetHpCores()`
 
-Returns the innate mech HP core type (`memhack.CORE_TYPE_*`), or `nil` if the pointer is unavailable. See [[Constants | [Memhack] Constants]] for return values.
+Returns a 1-indexed Lua list of `memhack.CORE_TYPE_*` values for the mech **Health** innate upgrade slots.
 
 Example:
 
 ```lua
-local hpCore = Game:GetPawn(0):GetHpCore()
-if hpCore == memhack.CORE_TYPE_SKILL_BONUS then
-    LOG("HP core is a skill bonus core")
-end
+local cores = Game:GetPawn(0):GetHpCores()
+LOG("Found " .. #cores .. " cores for HP!")
 ```
 
-## SetHpCore
+## SetHpCores
 
-- `boolean` `Pawn:SetHpCore(value)`
+- `boolean` `Pawn:SetHpCores(values)`
 
 | Argument name | Type | Description |
 | --- | --- | --- |
-| `value` | int | `memhack.CORE_TYPE_*`|
+| `values` | table | 1-indexed list of `memhack.CORE_TYPE_*` |
 
-Writes the innate mech HP core type. Returns `false` if the pointer is null/zero, otherwise `true`. See [[Constants | [Memhack] Constants]] for `memhack.CORE_TYPE_*` details.
-
-Example:
-
-```lua
-Game:GetPawn(0):SetHpCore(memhack.CORE_TYPE_SKILL_BONUS)
-```
-
-## GetMoveCore
-
-- `int or nil` `Pawn:GetMoveCore()`
-
-Returns the innate mech move core type (`memhack.CORE_TYPE_*`), or `nil` if the pointer is unavailable. See [[Constants | [Memhack] Constants]] for return values.
+Writes the HP core list. May grow or shrink the underlying vector.
 
 Example:
 
 ```lua
-local moveCore = Game:GetPawn(0):GetMoveCore()
-LOG("Move core type: " .. tostring(moveCore))
+pawn:SetHpCores({ memhack.CORE_TYPE_SKILL_BONUS })
 ```
 
-## SetMoveCore
+## IsHpPowered
 
-- `boolean` `Pawn:SetMoveCore(value)`
+- `boolean` `Pawn:IsHpPowered()`
+
+`true` when every HP core slot is a powered core type (not `CORE_TYPE_NONE`). For multi-core upgrades, **all** slots must be powered.
+
+## GetMoveCores
+
+- `table` `Pawn:GetMoveCores()`
+
+Same as `GetHpCores` but for the **Move** innate upgrade.
+
+## SetMoveCores
+
+- `boolean` `Pawn:SetMoveCores(values)`
+
+Same as `SetHpCores` but for the **Move** innate upgrade.
+
+## IsMovePowered
+
+- `boolean` `Pawn:IsMovePowered()`
+
+Same as `IsHpPowered` but for the **Move** innate upgrade.
+
+## AssignMechCore
+
+- `int` `Pawn:AssignMechCore(coreType)`
 
 | Argument name | Type | Description |
 | --- | --- | --- |
-| `value` | int | `memhack.CORE_TYPE_*`|
+| `coreType` | int or nil | Optional `memhack.CORE_TYPE_*`. If omitted, picks by `CORE_PULL_ORDER`. |
 
-Writes the innate mech move core type. Returns `false` if the pointer is null/zero, otherwise `true`. See [[Constants | [Memhack] Constants]] for `memhack.CORE_TYPE_*` details.
+Moves one core from the pawn's unassigned pool to assigned. Returns the type moved, or `CORE_TYPE_NONE` on failure.
 
-Example:
+Wrapper for [[BoardPawn | [Memhack] BoardPawn]] `assignMechCore`.
 
-```lua
-Game:GetPawn(0):SetMoveCore(memhack.CORE_TYPE_SKILL_BONUS)
-```
+## UnassignMechCore
+
+- `int` `Pawn:UnassignMechCore(coreType)`
+
+Moves one core from assigned back to unassigned. Optional `coreType` same as assign.
+
+## GetRawMoveSpeed
+
+- `number` `Pawn:GetRawMoveSpeed()`
+
+Reads move speed directly from memory (can be negative). Vanilla `GetMoveSpeed()` clamps at 0. This does not clamp and is needed to read values < 0.
+
+## SetRawMoveSpeed
+
+- `void` `Pawn:SetRawMoveSpeed(moveSpeed)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `moveSpeed` | number | Raw move speed int |
+
+Sets move speed directly in memory (can be negative).
+
+## SetArmedWeaponId
+
+- `void` `Pawn:SetArmedWeaponId(value)`
+
+Sets armed weapon id at memhack offset (see [[Constants | [Memhack] Constants]] `ARMED_WEAPON_ID_*`).
+
+Note: No getter defined here. Use the vanilla armed weapon APIs to read.
+
+**Note:** Often only reliable when the pawn cannot move.
+
+## SetType
+
+- `void` `Pawn:SetType(pawnType)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `pawnType` | string | Mech type id string (`pawn:GetType()` style) |
+
+Writes the underlying `ItBString` mech type. Use vanilla `GetType()` to read. This can be used to swap the pawn type under the hood to allow for changing parameters that normally are not changeable, e.g. Armored
