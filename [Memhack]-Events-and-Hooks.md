@@ -6,6 +6,8 @@ memhack fires events when game state changes. These events automatically track s
 
 - [pilotChanged](#pilotchanged)
 - [pilotLvlUpSkillChanged](#pilotlvlupskillchanged)
+- [upgradeSelectedPawnChanged](#upgradeselectedpawnchanged)
+- [upgradeSelectedPilotChanged](#upgradeselectedpilotchanged)
 
 ## Events/Hooks Implementation Details
 
@@ -186,4 +188,57 @@ end)
 memhack.events.onPilotLvlUpSkillChanged:subscribe(function(pilot, skill, changes)
     -- same callback shape
 end)
+```
+
+## upgradeSelectedPawnChanged
+
+**Event**: `memhack.events.onUpgradeSelectedPawnChanged:subscribe(callback)`  
+**Hook**: `memhack:addUpgradeSelectedPawnChangedHook(callback)`
+
+Fired when the player changes which mech is selected on the between mission upgrade screen, or when that selection is set/cleared (opening/closing UI).
+
+Tracked on each frame via [[Upgrade Menu Tracker | [Memhack] Upgrade Menu Tracker]].
+
+### Event Arguments
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `vPawn` | Pawn or nil | Newly selected vanilla `Pawn` userdata, or `nil` when selection cleared |
+| `oldVPawn` | Pawn or nil | Previous selection, or `nil` on first selection after open |
+
+### Using the Event
+
+```lua
+memhack:addUpgradeSelectedPawnChangedHook(function(vPawn, oldVPawn)
+    if vPawn then
+        LOG("Upgrade screen now showing pawn " .. vPawn:GetType())
+    else
+        LOG("Upgrade selection cleared")
+    end
+end)
+```
+
+## upgradeSelectedPilotChanged
+
+**Event**: `memhack.events.onUpgradeSelectedPilotChanged:subscribe(callback)`  
+**Hook**: `memhack:addUpgradeSelectedPilotChangedHook(callback)`
+
+Fired when the pilot on the currently selected upgrade screen mech changes, or when selection is cleared. Also fires when the mech selection changes (pilot on the new mech is included even if pawn id changed).
+
+### Event Arguments
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `vPawn` | Pawn or nil | Selected vanilla `Pawn` userdata, or `nil` when selection cleared |
+| `pilot` | Pilot or nil | Pilot on that mech, or `nil` if no pilot / no selection |
+| `oldPilot` | Pilot or nil | Pilot on the previous selection, or `nil` if none |
+
+### Using the Event
+
+```lua
+memhack.events.onUpgradeSelectedPilotChanged:subscribe(function(vPawn, pilot, oldPilot)
+    if pilot then
+        LOG("Hangar pilot: " .. pilot:getNameStr())
+    end
+end, 50)
 ```
