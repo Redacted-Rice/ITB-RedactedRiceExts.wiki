@@ -12,22 +12,93 @@ It has the standard [[Base Struct | [Memhack] Base Struct]] functions/fields.
 
 | Field | Type | Offset | Description |
 | --- | --- | --- | --- |
-| pilot | pointer ([[Pilot \| [Memhack] Pilot]]) | 0x980 | Smart pointer to the pilot currently in this pawn (`noSetter`) |
-| moveCore | pointer (int) | 0xC4C | Pointer to the innate mech move core int (`noSetter`) |
-| hpCore | pointer (int) | 0xC5C | Pointer to the innate mech hp core int (`noSetter`) |
+| armedWeaponId | int | 0x40 | Armed weapon slot id (`memhack.ARMED_WEAPON_ID_*`) |
+| selected | bool | 0x4C | In-mission selection flag (`hideGetter` / `hideSetter` -> `_getSelected` / `_setSelected`) |
+| pawnType | ItBString | 0x94 | Mech type id string |
+| pilot | pointer (Pilot) | 0x980 | Smart pointer to pilot currently in this pawn |
+| moveSpeed | int | 0x990 | Raw move speed in memory (can be negative) |
+| moveCores | CoreList | 0xC4C | Move innate upgrade core list (inline struct) |
+| hpCores | CoreList | 0xC5C | Health innate upgrade core list (inline struct) |
+| coresNormalUnassigned | int | 0xF68 | Normal cores in unassigned pool |
+| coresNormalAssigned | int | 0xF6C | Normal cores in assigned pool |
+| coresSkillBonusUnassigned | int | 0xF70 | Skill bonus cores unassigned |
+| coresSkillBonusAssigned | int | 0xF74 | Skill bonus cores assigned |
+| coresNormalUndoableUnassigned | int | 0xF78 | Undoable cores unassigned |
+| coresNormalUndoableAssigned | int | 0xF7C | Undoable cores assigned |
 
-Core int values are [[Constants | [Memhack] Constants]]: `memhack.CORE_TYPE_NORMAL` (1), `CORE_TYPE_SKILL_BONUS` (2), or `CORE_TYPE_UNDOABLE` (3).
+Core and Weapon Id values are defined in [[Constants | [Memhack] Constants]].
 
 ### Data Functions
 
+- [getArmedWeaponId](#getArmedWeaponId)
+- [setArmedWeaponId](#setArmedWeaponId)
+- [getPawnType](#getPawnType)
+- [getPawnTypeStr](#getPawnTypeStr)
+- [setPawnType](#setPawnType)
 - [getPilot](#getPilot)
 - [getPilotPtr](#getPilotPtr)
-- [getMoveCore](#getMoveCore)
-- [setMoveCore](#setMoveCore)
-- [getMoveCorePtr](#getMoveCorePtr)
-- [getHpCore](#getHpCore)
-- [setHpCore](#setHpCore)
-- [getHpCorePtr](#getHpCorePtr)
+- [setPilotPtr](#setPilotPtr)
+- [getMoveSpeed](#getMoveSpeed)
+- [setMoveSpeed](#setMoveSpeed)
+- [getHpCores](#getHpCores)
+- [getMoveCores](#getMoveCores)
+- [Reactor pool counts](#Reactor-pool-counts)
+- [assignMechCore](#assignMechCore)
+- [unassignMechCore](#unassignMechCore)
+- [toVanilla](#toVanilla)
+
+Note: There is no `setHpCores`/`setMoveCores` on BoardPawn. Use `getHpCores():setIntList(...)` / `setIntListResizingIfNeeded(...)` or `Pawn:SetHpCores()` / `SetMoveCores()`.
+
+## getArmedWeaponId
+
+- `int` `BoardPawn:getArmedWeaponId()`
+
+Returns armed weapon id. See [[Constants | [Memhack] Constants]] `memhack.ARMED_WEAPON_ID_*`.
+
+Example:
+
+```lua
+local mem = Game:GetPawn(0):GetMemhackObj()
+LOG("Armed weapon id: " .. mem:getArmedWeaponId())
+```
+
+## setArmedWeaponId
+
+- `void` `BoardPawn:setArmedWeaponId(value)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `value` | int | `memhack.ARMED_WEAPON_ID_*` |
+
+Writes armed weapon id. See [[Constants | [Memhack] Constants]] `memhack.ARMED_WEAPON_ID_*`.
+
+## getPawnType
+
+- `ItBString` `BoardPawn:getPawnType()`
+
+Returns mech type as [[ItBString | [Memhack] ItBString]]. Use `getPawnTypeStr()` for Lua string.
+
+## getPawnTypeStr
+
+- `string` `BoardPawn:getPawnTypeStr()`
+
+Returns the pawn type string as a Lua string.
+
+Example:
+
+```lua
+LOG(Game:GetPawn(0):GetMemhackObj():getPawnTypeStr())
+```
+
+## setPawnType
+
+- `void` `BoardPawn:setPawnType(str)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `str` | string or ItBString | Mech type id |
+
+Sets mech type string.
 
 ## getPilot
 
@@ -53,82 +124,105 @@ end
 
 Returns the raw pointer value at offset `0x980`. Prefer `getPilot()` unless you need the raw address.
 
-## getMoveCore
+## setPilotPtr
 
-- `int or nil` `BoardPawn:getMoveCore()`
-
-Reads the int at the `moveCore` pointer. Returns a `memhack.CORE_TYPE_*` value, or `nil` if the pointer is null/zero.
-
-Prefer `Pawn:GetMoveCore()`.
-
-Example:
-
-```lua
-local moveCore = Game:GetPawn(0):GetMoveCore()
-if moveCore == memhack.CORE_TYPE_SKILL_BONUS then
-    LOG("Move core is a skill bonus core")
-end
-```
-
-## setMoveCore
-
-- `boolean` `BoardPawn:setMoveCore(value)`
+- `void` `BoardPawn:setPilotPtr(ptr)`
 
 | Argument name | Type | Description |
 | --- | --- | --- |
-| `value` | int | `memhack.CORE_TYPE_NORMAL`, `CORE_TYPE_SKILL_BONUS`, or `CORE_TYPE_UNDOABLE` |
+| `ptr` | int | Address of pilot memory |
 
-Writes the move-core int through the `moveCore` pointer. Returns `false` if the pointer is null/zero, otherwise `true`.
+Writes the pilot pointer field only. Does not duplicate or otherwise modify the pilot itself. Advanced use cases only.
 
-Prefer `Pawn:SetMoveCore(value)`.
+## getMoveSpeed
 
-Example:
+- `int` `BoardPawn:getMoveSpeed()`
 
-```lua
-Game:GetPawn(0):SetMoveCore(memhack.CORE_TYPE_SKILL_BONUS)
-```
+Raw memory move speed that can return negative values. Not clamped to >= 0 like the vanilla equivalent
 
-## getMoveCorePtr
+Prefer `Pawn:GetRawMoveSpeed()`.
 
-- `int` `BoardPawn:getMoveCorePtr()`
+## setMoveSpeed
 
-Returns the raw pointer at offset `0xC4C` (address of the move-core int). Prefer `getMoveCore()` / `setMoveCore()`.
-
-## getHpCore
-
-- `int or nil` `BoardPawn:getHpCore()`
-
-Reads the int at the `hpCore` pointer. Returns a `memhack.CORE_TYPE_*` value, or `nil` if the pointer is null/zero.
-
-Prefer `Pawn:GetHpCore()`.
-
-Example:
-
-```lua
-local hpCore = Game:GetPawn(0):GetHpCore()
-LOG("HP core type: " .. tostring(hpCore))
-```
-
-## setHpCore
-
-- `boolean` `BoardPawn:setHpCore(value)`
+- `void` `BoardPawn:setMoveSpeed(value)`
 
 | Argument name | Type | Description |
 | --- | --- | --- |
-| `value` | int | `memhack.CORE_TYPE_NORMAL`, `CORE_TYPE_SKILL_BONUS`, or `CORE_TYPE_UNDOABLE` |
+| `value` | int | Raw move speed |
 
-Writes the hp-core int through the `hpCore` pointer. Returns `false` if the pointer is null/zero, otherwise `true`.
+Sets the move speed of the pawn. Allows negative values.
 
-Prefer `Pawn:SetHpCore(value)`.
+## getHpCores
+
+- `CoreList` `BoardPawn:getHpCores()`
+
+Returns Health [[CoreList | [Memhack] CoreList]] which can then be modified as needed.
 
 Example:
 
 ```lua
-Game:GetPawn(0):SetHpCore(memhack.CORE_TYPE_SKILL_BONUS)
+local list = Game:GetPawn(0):GetMemhackObj():getHpCores():setIntAt(1, memhack.CORE_TYPE_NORMAL)
 ```
 
-## getHpCorePtr
+## getMoveCores
 
-- `int` `BoardPawn:getHpCorePtr()`
+- `CoreList` `BoardPawn:getMoveCores()`
 
-Returns the raw pointer at offset `0xC5C` (address of the hp-core int). Prefer `getHpCore()` / `setHpCore()`.
+Returns Move [[CoreList | [Memhack] CoreList]] which can then be modified as needed.
+
+Example:
+
+```lua
+local list = Game:GetPawn(0):GetMemhackObj():getMoveCores():setIntAt(1, memhack.CORE_TYPE_NORMAL)
+```
+
+## Reactor pool counts
+
+Six auto generated int fields track how many cores of each type sit in the pawn's **assigned** vs **unassigned** pools for each core type. Used by `assignMechCore` / `unassignMechCore` and hangar core UI.
+
+| Getter / setter pair | Offset field |
+| --- | --- |
+| `getCoresNormalUnassigned` / `setCoresNormalUnassigned` | `coresNormalUnassigned` |
+| `getCoresNormalAssigned` / `setCoresNormalAssigned` | `coresNormalAssigned` |
+| `getCoresSkillBonusUnassigned` / `setCoresSkillBonusUnassigned` | `coresSkillBonusUnassigned` |
+| `getCoresSkillBonusAssigned` / `setCoresSkillBonusAssigned` | `coresSkillBonusAssigned` |
+| `getCoresNormalUndoableUnassigned` / `setCoresNormalUndoableUnassigned` | `coresNormalUndoableUnassigned` |
+| `getCoresNormalUndoableAssigned` / `setCoresNormalUndoableAssigned` | `coresNormalUndoableAssigned` |
+
+Each getter returns `int`. Each setter takes `count` (`int`). Prefer moving cores with `assignMechCore` / `unassignMechCore` (or `Pawn:AssignMechCore` / `UnassignMechCore`) rather than hand editing counts.
+
+Example:
+
+```lua
+local mem = Game:GetPawn(0):GetMemhackObj()
+LOG("Unassigned normal cores: " .. mem:getCoresNormalUnassigned())
+```
+
+## assignMechCore
+
+- `int` `BoardPawn:assignMechCore(coreType)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `coreType` | int or nil | Optional `memhack.CORE_TYPE_*`. If omitted, uses `memhack.CORE_PULL_ORDER`. |
+
+Moves one core from unassigned to assigned pool. Returns type moved, or `CORE_TYPE_NONE` on failure.
+
+## unassignMechCore
+
+- `int` `BoardPawn:unassignMechCore(coreType)`
+
+Same optional `coreType` as assign. Moves one core assigned -> unassigned.
+
+## toVanilla
+
+- `Pawn or nil` `BoardPawn:toVanilla()`
+
+Attempts to find vanilla `Pawn` userdata with the same address (scans `Board:GetPawns` then `Game:GetPawn(0..2)`). Returns nil if not found.
+
+Example:
+
+```lua
+local mem = Game:GetPawn(0):GetMemhackObj()
+local vPawn = mem:toVanilla()
+```
