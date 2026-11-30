@@ -20,7 +20,12 @@ This page describes functions added to the `Game` class by memhack.
 - [GetAvailablePilots](#GetAvailablePilots)
 - [GetPodRewardPilot](#GetPodRewardPilot)
 - [GetPerfectIslandRewardPilot](#GetPerfectIslandRewardPilot)
+- [IsUpgradeMenuOpen](#IsUpgradeMenuOpen)
 - [GetStrategySelectedPawn](#GetStrategySelectedPawn)
+- [GetUpgradeSelectedPawnId](#GetUpgradeSelectedPawnId)
+- [GetUpgradeSelectedPawn](#GetUpgradeSelectedPawn)
+- [GetSelectedPawn](#GetSelectedPawn)
+- [SetSelectedPawn](#SetSelectedPawn)
 
 ## GetMemhackObj
 
@@ -270,17 +275,77 @@ if rewardPilot then
 end
 ```
 
-## GetStrategySelectedPawn
+## IsUpgradeMenuOpen
 
-- `int` `Game:GetStrategySelectedPawn()`
+- `boolean` `Game:IsUpgradeMenuOpen()`
 
-Returns the currently selected player pawn id in the strategy menu (between missions) or nil if none are selected
+Returns `true` when the between mission upgrade UI is active. Implemented as a selected pawn id on the upgrade UI (`GetUpgradeSelectedPawnId() ~= nil`).
 
 Example:
 
 ```lua
-local pawnId = Game:GetStrategySelectedPawn()
-if pawnId then
-    LOG("Selected strategy menu pawn: " .. pawnId)
+if Game:IsUpgradeMenuOpen() then
+    LOG("Player is on the mech upgrade screen")
 end
+```
+
+## GetStrategySelectedPawn
+
+**Deprecated:** `Game:GetStrategySelectedPawn()` has been migrated to `Game:GetUpgradeSelectedPawnId()`. Prefer that instead.
+
+## GetUpgradeSelectedPawnId
+
+- `int or nil` `Game:GetUpgradeSelectedPawnId()`
+
+Returns squad pawn id `0`-`2` for the mech currently highlighted on the upgrade screen, or `nil` if none.
+
+Example:
+
+```lua
+local pawnId = Game:GetUpgradeSelectedPawnId()
+if pawnId then LOG("Pawn " .. pawnId .. " is currently selected in the upgrade UI") end
+```
+
+## GetUpgradeSelectedPawn
+
+- `Pawn or nil` `Game:GetUpgradeSelectedPawn()`
+
+Returns the `Pawn` userdata for the upgrade screen selection, or `nil`.
+
+Example:
+
+```lua
+local pawn = Game:GetUpgradeSelectedPawn()
+if pawn and pawn:GetPilot() then
+    LOG(pawn:GetPilot():getNameStr())
+end
+```
+
+## GetSelectedPawn
+
+- `Pawn or nil` `Game:GetSelectedPawn()`
+
+Returns the **in mission** selected board pawn or `nil` if none is selected or the game is not in a mission.
+
+Example:
+
+```lua
+local pawn = Game:GetSelectedPawn()
+if pawn then LOG("Pawn " .. pawn:GetId() .. " is currently selected in the mission") end
+```
+
+## SetSelectedPawn
+
+- `void` `Game:SetSelectedPawn(pawn)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `pawn` | Pawn userdata | Board pawn to select in mission |
+
+Sets the in mission selected pawn via memhack. Logs an error if the pawn is invalid. Sets the value but has no effect if not in a mission.
+
+Example:
+
+```lua
+Game:SetSelectedPawn(Board:GetPawn(1))
 ```
