@@ -69,6 +69,8 @@ The memory interface provides functions for reading and writing different data t
 | --- | --- |
 | `allocNullTermString(str)` | Allocate memory for string, returns pointer |
 | `freeNullTermString(address)` | Free memory allocated by `allocNullTermString` |
+| `allocByteArray(byteLen)` | Allocate a raw byte buffer in game heap, returns pointer (0 on failure) |
+| `freeByteArray(address)` | Free memory allocated by `allocByteArray` when Lua owns the allocation |
 | `isAccessAllowed(address, size, isWrite)` | Check if memory region is accessible |
 | `getAccessibleSize(address, isWrite)` | Returns how many bytes are accessible from `address` for read/write |
 | `getUserdataAddr(userdata)` | Get memory address of Lua userdata object |
@@ -78,6 +80,7 @@ The memory interface provides functions for reading and writing different data t
 | Name | Value | Description |
 | --- | --- | --- |
 | `MAX_NULL_TERM_STRING_LENGTH` | `2048` | Maximum null terminated string length for string read/write helpers |
+| `STRING_BUFFER_SEGMENT_SIZE` | `16` | C++ string small buffer segment size (used by [[ItBString | [Memhack] ItBString]]) |
 | `MAX_BYTE_ARRAY_LENGTH` | `65536` | Maximum byte array length for byte-array helpers |
 
 ## Process Operations
