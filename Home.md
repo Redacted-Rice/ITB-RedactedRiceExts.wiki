@@ -18,7 +18,7 @@ CPLUS+ Ex is an extension that allows customizing the Pilot Level Up Skills (oft
 
 # MechFORGE
 
-[[MechFORGE Home | [MechFORGE] Home]]
+[[Mech FORGE Home | [Mech FORGE] Home]]
 
-MechFORGE lets squad mods replace or customize the vanilla **Health** and **Move** innate mech upgrades. It does nothing directly for the player itself but is a framework for modders to use.
+Mech FORGE lets squad mods replace or customize the vanilla **Health** and **Move** innate mech upgrades. It does nothing directly for the player itself but is a framework for modders to use.
 
