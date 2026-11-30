@@ -28,10 +28,13 @@ These are functions that draw from the data in the struct or set the data in the
 - [getPtrsRange](#getPtrsRange)
 - [getPtrsAll](#getPtrsAll)
 - [getIntSize](#getIntSize)
+- [getIntCapacity](#getIntCapacity)
+- [intListMatches](#intListMatches)
 - [getIntAt](#getIntAt)
 - [setIntAt](#setIntAt)
 - [getIntList](#getIntList)
-- [setIntList](#setIntList)
+- [setIntList](#setIntList
+- [setIntListResizingIfNeeded](#setIntListResizingIfNeeded)
 
 ### Constants
 
@@ -149,6 +152,18 @@ Constant representing the size of a pointer in bytes (4 bytes for 32-bit).
 
 Returns the number of int elements. Uses the same 4-byte stride as `PTR_SIZE` / `INT_SIZE` on this build (`(next - head) / INT_SIZE`). Used for int-backed vectors such as [[Pilot | [Memhack] Pilot]] innate power lists.
 
+## getIntCapacity
+
+- `number` `Vector:getIntCapacity()`
+
+Element capacity for int vectors: `(capacityPtr - head) / INT_SIZE`. This is >= size and represents the max number of entries that can be used for the currently allocated memory block backing the vector.
+
+## intListMatches
+
+- `boolean` `Vector:intListMatches(values)`
+
+Returns whether the vector ints equal the 1-indexed Lua table `values` (length and elements) without exporting the vector to a table first.
+
 ## getIntAt
 
 - `number` `Vector:getIntAt(index)`
@@ -200,6 +215,27 @@ local vec = pilot:getPower()
 local list = vec:getIntList()
 list[1] = memhack.CORE_TYPE_SKILL_BONUS
 vec:setIntList(list)
+```
+
+## setIntListResizingIfNeeded
+
+- `boolean` `Vector:setIntListResizingIfNeeded(values)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| `values` | table | 1-indexed int list. `#values` becomes the new logical size |
+
+If the new size fits current capacity, updates in place. Otherwise allocates via `memhack.dll.memory.allocByteArray`, updates head/next/capacity, copies values, and frees any previous memhack owned head tracked allocation for this vector.
+
+Returns `false` on invalid args or allocation failure.
+
+**Important:** Only blocks allocated through this resize path are freed by memhack. Game owned vector memory will be leaked but this should be negligible.
+
+Example:
+
+```lua
+local list = pawn:GetMemhackObj():getHpCores()
+list:setIntListResizingIfNeeded({ memhack.CORE_TYPE_NORMAL, memhack.CORE_TYPE_NORMAL })
 ```
 
 ## PTR_SIZE
